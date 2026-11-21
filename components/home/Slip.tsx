@@ -10,11 +10,11 @@ const STAGES = [
     ],
   },
   {
-    when: "The Card Blueprint Reading ($99)",
+    when: "Card Blueprint Daily ($20/month)",
     rows: [
-      { what: "Pay inline on this page & download Suggested Questions (.pdf)", value: "instant" },
-      { what: "48-hour pass after purchase to ask any questions you want", value: "up to 3" },
-      { what: "Cass reviews your spread & delivers by email or text message", value: "almost all <24h" },
+      { what: "Today's card, your week, your period and your year", value: "always on" },
+      { what: "Ask any questions you want, every day", value: "up to 40" },
+      { what: "Alerts when your cards meet your people's cards", value: "included" },
     ],
   },
 ] as const;
@@ -42,8 +42,8 @@ export function Slip() {
             </div>
           ))}
           <p className="slip-total">
-            <span>Suggested Questions Guide + up to 3 questions over 48h</span>
-            <span className="tnum">$99</span>
+            <span>Your cards, your people, up to 40 questions a day</span>
+            <span className="tnum">$20/mo</span>
           </p>
         </div>
       </div>

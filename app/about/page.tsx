@@ -14,7 +14,7 @@ export const dynamic = "force-static";
 export const metadata: Metadata = {
   title: "About Card Blueprints & Cassidy Rice",
   description:
-    "About Card Blueprints and founder Cassidy Rice: free card tools, a published method you can check, and The Card Blueprint Reading ($99).",
+    "About Card Blueprints and founder Cassidy Rice: free card tools, a published method you can check, and Card Blueprint Daily ($20/month).",
   alternates: { canonical: "/about" },
 };
 
@@ -84,7 +84,7 @@ export default function AboutPage() {
           Do the math.
         </p>
         <p>
-          I offer one personal written reading directly on this site—no leaving the page. The Card Blueprint Reading ($99) gives you an instant download of Suggested Questions right after payment, plus 48 hours of access from purchase to submit up to 3 questions of your own—whether solo timing on your active 52-day planetary windows or two-person compatibility with both people&rsquo;s birthdays. You choose email or text message delivery at checkout, and every answer is personally reviewed and approved by me within 48 hours—almost all in under 24 hours.
+          I sell one thing: Card Blueprint Daily ($20/month). It is an app built on the same engine as this site. It knows today&rsquo;s card, your week, your active 52-day planetary window and your year, and it answers up to 40 questions a day from that exact spread. Add the people who matter and it flags the days your cards meet theirs. The answers are written by AI from my engine and my card text, not by me personally. Cancel anytime.
         </p>
         <p>
           Start with the card your birthday maps to. Then compare it with the cards
@@ -138,8 +138,8 @@ export default function AboutPage() {
           . General questions, corrections, and support for other purchases receive a reply within {CONTACT_RESPONSE}.
         </p>
         <p className="font-serif text-lg leading-relaxed text-brand-ink">
-          Questions about your Card Blueprint Reading go to{" "}
-          <a href={`mailto:${READING_SUPPORT_EMAIL}`} className="underline">{READING_SUPPORT_EMAIL}</a>. {READING_RESPONSE_TIME} Every response is personally reviewed and approved by Cass.
+          Questions about Card Blueprint Daily, or a past reading order, go to{" "}
+          <a href={`mailto:${READING_SUPPORT_EMAIL}`} className="underline">{READING_SUPPORT_EMAIL}</a>. {READING_RESPONSE_TIME}
         </p>
       </section>
 
@@ -198,7 +198,7 @@ export default function AboutPage() {
         <p className="font-serif text-lg leading-relaxed text-brand-ink">
           A written reading gives you something to come back to. Underline what fits. Argue with what does not. Notice what changes in a real conversation. I personally prepare your reading and review every follow-up response.
         </p>
-        <Link href="/#readings" className="ink-button large-button">Choose your reading</Link>
+        <Link href="/#readings" className="ink-button large-button">See Card Blueprint Daily</Link>
       </section>
 
       <section className="mt-12 max-w-3xl space-y-4">

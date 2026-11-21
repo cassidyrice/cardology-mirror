@@ -225,7 +225,7 @@ export default function CalculatorPage() {
         <p className="mt-5 text-sm leading-relaxed text-brand-ink-soft">Want more? Your result links to your current 52-day period and your whole year. Your free card meaning is always there. It is not going anywhere, unlike some people.</p>
       </InView>
 
-      <p className="mt-6 max-w-2xl text-sm leading-relaxed text-brand-ink-soft">Your card is a starting point. Read its meaning. Try the exercise. Or <Link href="/#readings" className="editorial-link">get a personal reading from Cass</Link>. The calculation runs in your browser; your birthday is kept in this tab to continue between tools.</p>
+      <p className="mt-6 max-w-2xl text-sm leading-relaxed text-brand-ink-soft">Your card is a starting point. Read its meaning. Try the exercise. Or <Link href="/#readings" className="editorial-link">ask your cards in Card Blueprint Daily</Link>. The calculation runs in your browser; your birthday is kept in this tab to continue between tools.</p>
 
       <section id="what-is-a-birth-card" className="mt-8 max-w-2xl scroll-mt-10">
         <h2>What is a birth card in Cardology?</h2>

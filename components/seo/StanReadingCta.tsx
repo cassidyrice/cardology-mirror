@@ -1,11 +1,11 @@
-import { CARD_BLUEPRINT_READING_HREF } from "@/lib/readings-nav";
+import { DAILY_APP_DAILY_QUESTIONS, DAILY_APP_HREF, DAILY_APP_NAME, DAILY_APP_PRICE, DAILY_APP_URL } from "@/lib/daily-app";
 import type { QuestionTrack } from "@/lib/question-reading-facts";
 
-export const CALCULATOR_QUESTION_CTA_HREF = CARD_BLUEPRINT_READING_HREF;
+export const CALCULATOR_QUESTION_CTA_HREF = DAILY_APP_HREF;
 
 /**
- * Zero-leave paid next step: opens the on-page Card Blueprint Reading ($99) drawer
- * right over the current page (never leaves the site, zero Stan Store links).
+ * Paid next step under the calculators: Card Blueprint Daily, the subscription app.
+ * (Name kept from the Stan Store era so callers and tests don't churn.)
  */
 export function StanReadingCta({
   className = "",
@@ -19,17 +19,17 @@ export function StanReadingCta({
     <div className={`calc-stan ${className}`} data-testid="calculator-stan-cta">
       <p className="calc-stan-line">
         {withPartner
-          ? "Want Cass on both spreads? Book The Card Blueprint Reading ($99) — get the Suggested Questions download immediately plus 48 hours to ask up to 3 questions by email or text."
-          : "Want Cass on your spread? Book The Card Blueprint Reading ($99) — get the Suggested Questions download immediately plus 48 hours to ask up to 3 questions by email or text."}
+          ? `Want both spreads read, any day you ask? ${DAILY_APP_NAME} (${DAILY_APP_PRICE}) reads the two of you together. Up to ${DAILY_APP_DAILY_QUESTIONS} questions a day.`
+          : `Want your spread read, any day you ask? ${DAILY_APP_NAME} (${DAILY_APP_PRICE}) answers from the cards you hold that day. Up to ${DAILY_APP_DAILY_QUESTIONS} questions a day.`}
       </p>
       <div className="flex flex-wrap gap-2.5">
         <a
-          href={CARD_BLUEPRINT_READING_HREF}
-          data-open-question-track={withPartner ? "chemistry-check" : "card-blueprint-reading"}
+          href={DAILY_APP_URL}
+          data-daily-app-link
           data-placement="calculator-cta-primary"
           className="accent-button large-button flex-1 text-center"
         >
-          Book The Card Blueprint Reading · $99
+          Open {DAILY_APP_NAME} · {DAILY_APP_PRICE}
         </a>
       </div>
     </div>

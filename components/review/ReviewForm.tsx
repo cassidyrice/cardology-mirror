@@ -67,17 +67,16 @@ export function ReviewForm() {
         <p className="mt-2 text-sm text-brand-ink-soft">{copied ? "Copied. It's on your clipboard." : "Tap the code to copy it."}</p>
         <a
           href={REVIEW_STORE_URL}
-          data-open-question-track="card-blueprint-reading"
           data-placement="review-thankyou"
           onClick={copyCode}
           className="mt-5 block w-full bg-brand-ink px-5 py-4 text-center text-base font-semibold text-brand-ivory"
         >
-          Copy code and ask my next question
+          Copy code and see Card Blueprint Daily
         </a>
         <ol className="mt-5 list-decimal space-y-1 pl-5 text-sm leading-relaxed text-brand-ink-soft">
-          <li>The button copies your code and opens the inline reading drawer right here.</li>
-          <li>Complete your intake for The Card Blueprint Reading ($99).</li>
-          <li>In inline checkout, tap &ldquo;Add promotion code&rdquo; and paste {code}.</li>
+          <li>The button copies your code and takes you to Card Blueprint Daily.</li>
+          <li>Create your account and tap Subscribe.</li>
+          <li>At checkout, tap &ldquo;Add promotion code&rdquo; and paste {code}.</li>
           <li>Lost it? Come back here. The code stays on this page until you close it.</li>
         </ol>
       </section>

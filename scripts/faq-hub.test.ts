@@ -59,8 +59,8 @@ test("/faq renders every question and an FAQPage graph with the same answers", (
   expect(markup).not.toContain("stan.store");
   expect(markup).toContain(READING_RESPONSE_TIME);
   expect(markup).toContain(READING_FOLLOW_UP);
-  expect(markup).toContain("The Card Blueprint Reading ($99)");
-  expect(markup).toContain("Suggested Questions");
+  expect(markup).toContain("Card Blueprint Daily");
+  expect(markup).toContain("$20 a month");
 
   const answers = visibleAnswers(markup);
   expect(answers.size).toBe(items.length);

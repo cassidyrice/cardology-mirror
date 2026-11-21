@@ -121,10 +121,10 @@ export default function PeriodMeaningToolPage() {
           .
         </p>
         <p className="mt-3 text-sm leading-relaxed text-brand-ink-soft">
-          Would rather have a human read your cards than look them up by hand at 1am?
-          That is the{" "}
+          Would rather ask than look your cards up by hand at 1am?
+          That is{" "}
           <Link href="/#readings" className="underline underline-offset-4">
-            Personal readings
+            Card Blueprint Daily
           </Link>
           .
         </p>

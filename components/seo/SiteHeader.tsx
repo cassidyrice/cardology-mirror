@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useEffect, useRef, type KeyboardEvent, type MouseEvent } from "react";
 
 import { trackClientFunnelEvent } from "@/components/analytics/AnalyticsCapture";
-import { GlobalQuestionCheckoutModal } from "@/components/checkout/QuestionReadingDrawer";
 import { READINGS_NAV } from "@/lib/readings-nav";
 import {
   BIRTHDAY_DIRECTORY_PATH,
@@ -206,13 +205,12 @@ export function SiteHeader() {
               </details>
 
               <div className="blueprint-menu-readings">
-                <p>Personal readings · Email or text</p>
+                <p>The app · Ask your cards daily</p>
                 {READINGS_NAV.map((reading) => (
                   <a
                     href={reading.href}
                     key={reading.id}
                     data-reading-link
-                    data-open-question-track={reading.id}
                     data-placement="header-mobile-menu"
                   >
                     <span>{reading.title}</span>
@@ -229,7 +227,6 @@ export function SiteHeader() {
           </details>
         </div>
       </header>
-      <GlobalQuestionCheckoutModal />
     </>
   );
 }

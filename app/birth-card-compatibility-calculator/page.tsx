@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { QuestionReadingComposer } from "@/components/checkout/QuestionReadingDrawer";
+import { DailyAppCta } from "@/components/offers/DailyAppCta";
 import { SeoShell, StageCard } from "@/components/seo/SeoShell";
 
 import "@/app/compat.css";
@@ -118,12 +118,7 @@ export default function CompatibilityCalculatorPage() {
       <CompatibilityCalculator />
 
       <div className="my-8">
-        <QuestionReadingComposer
-          defaultTrack="card-blueprint-reading"
-          defaultWithPartner
-          placement="compat-calculator-inline"
-          compact
-        />
+        <DailyAppCta placement="compat-calculator-inline" withPartner />
       </div>
 
       <section className="compat-panel" aria-label="Quick answer">
@@ -139,13 +134,12 @@ export default function CompatibilityCalculatorPage() {
           not grade your relationship or tell you how it ends.{" "}
           <a
             href="/#readings"
-            data-open-question-track="card-blueprint-reading"
             data-placement="compat-calculator-copy"
             className="editorial-link"
           >
-            The Card Blueprint Reading, $99,
+            Card Blueprint Daily, $20/month,
           </a>{" "}
-          lets you include both birthdays, download Suggested Questions immediately after payment, and ask up to 3 questions over 48 hours—delivered by email or text.
+          keeps both birthdays on file, flags the days your cards collide, and answers up to 40 questions a day about the two of you.
         </p>
       </section>
 

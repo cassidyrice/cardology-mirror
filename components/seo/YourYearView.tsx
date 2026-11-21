@@ -214,7 +214,7 @@ export function YourYearView({ seeds }: { seeds: PeriodCardSeed[] }) {
 
           <p className="bp-quiet">
             Same birthday, same sequence every year. Want to time a decision inside one of these windows?{" "}
-            <Link href="/#readings">Ask in a reading</Link>.
+            <Link href="/#readings">Ask in Card Blueprint Daily</Link>.
           </p>
         </>
       )}

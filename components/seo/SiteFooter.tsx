@@ -76,7 +76,7 @@ export function SiteFooter({ bare = false }: { bare?: boolean }) {
                   {coreLabel(item)}
                 </Link>
                 {item.id === "calculator" ? <small>Free</small> : null}
-                {item.id === "reading" ? <small>$99 · up to 3 questions</small> : null}
+                {item.id === "reading" ? <small>$20/month · up to 40 questions a day</small> : null}
               </li>
             ))}
           </ul>
@@ -121,13 +121,12 @@ export function SiteFooter({ bare = false }: { bare?: boolean }) {
               </ul>
             </div>
             <div>
-              <p className="footer-group-name">Personal readings</p>
+              <p className="footer-group-name">The app</p>
               <ul>
                 {READINGS_NAV.map((reading) => (
                   <li key={reading.id}>
                     <a
                       href={reading.href}
-                      data-open-question-track={reading.id}
                       data-placement="footer-readings"
                     >
                       {reading.title}, {reading.price}

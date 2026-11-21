@@ -29,12 +29,13 @@ test("footer preserves library disclosure, support, policy and purchase-access d
   for (const path of ['/birth-card-calculator','/what-is-cardology','/birth-card','/born-on/','/compatibility/','/faq','/contact','/my-purchases','/privacy-policy','/terms-of-service','/refund-policy']) expect(html).toContain(`href="${path}"`);
   for (const offer of READINGS_NAV) expect(html).toContain(`href="${offer.href}"`);
 });
-test("one unified on-page offer ($99 Card Blueprint Reading) with Suggested Questions, 48h 3-question pass, and email/text delivery", () => {
-  expect(READINGS_NAV.map(x => [x.id, x.price])).toEqual([["card-blueprint-reading", "$99"]]);
+test("one offer on the home page: Card Blueprint Daily ($20/month), linking out to the app", () => {
+  expect(READINGS_NAV.map(x => [x.id, x.price])).toEqual([["card-blueprint-daily", "$20/month"]]);
   const html = render(ManualReadingOffers);
-  expect(html).toContain('id="card-blueprint-reading"');
-  expect(html).toContain('data-order-reading="card-blueprint-reading"');
-  expect(html).toContain("Suggested Questions Guide (.pdf)");
+  expect(html).toContain('id="card-blueprint-daily"');
+  expect(html).toContain('href="https://app.cardblueprints.com"');
+  expect(html).toContain("questions a day");
+  expect(html).not.toMatch(/data-open-question-track|\$99|Suggested Questions/);
   expect(html).not.toContain("/downloads/card-blueprint-suggested-questions.pdf");
   expect(html).toContain(READING_FOLLOW_UP);
   expect(html).toContain(`mailto:${READING_SUPPORT_EMAIL}`);
