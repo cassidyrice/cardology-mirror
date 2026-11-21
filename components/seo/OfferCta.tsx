@@ -1,22 +1,22 @@
 import Link from "next/link";
 
-/** Shared on-page Card Blueprint Reading ($99) invitation. Opens inline checkout without leaving the page. */
+import { DAILY_APP_DAILY_QUESTIONS, DAILY_APP_NAME, DAILY_APP_PRICE, DAILY_APP_URL } from "@/lib/daily-app";
+
+/** Shared Card Blueprint Daily invitation. A plain link out to the app. */
 export function OfferCta({ className = "" }: { className?: string }) {
   return (
     <aside className={`blueprint-next-step ${className}`}>
-      <p className="qr-eyebrow">The Card Blueprint Reading · $99 · Email or Text</p>
+      <p className="qr-eyebrow">
+        {DAILY_APP_NAME} · {DAILY_APP_PRICE}
+      </p>
       <h2>Ask the questions you actually came here with.</h2>
       <p>
-        Pay once on this page ($99), get an instant download of Suggested Questions, and take 48 hours after purchase to ask up to 3 questions — solo timing, work, blind spots, or two-person chemistry. Personally reviewed by Cass and delivered within 48 hours (almost all under 24 hours).
+        The app knows today&rsquo;s card, your week, your 52-day period and your year. Ask a real question. Get a plain
+        answer from your exact spread. Up to {DAILY_APP_DAILY_QUESTIONS} questions a day. Cancel anytime.
       </p>
       <div className="flex flex-wrap items-center gap-4">
-        <a
-          href="/#readings"
-          data-open-question-track="card-blueprint-reading"
-          data-placement="offer-cta-primary"
-          className="ink-button large-button"
-        >
-          The Card Blueprint Reading · $99
+        <a href={DAILY_APP_URL} data-daily-app-link data-placement="offer-cta-primary" className="ink-button large-button">
+          Open {DAILY_APP_NAME} · {DAILY_APP_PRICE}
         </a>
         <Link href="/birth-card-calculator" className="editorial-link">
           Find your card free

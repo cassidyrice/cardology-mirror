@@ -1017,3 +1017,7 @@ html { scroll-padding-top: var(--space-2xl); }
   font-size: var(--step-small);
   cursor: pointer;
 }
+
+/* Card Blueprint Daily offer row (home) */
+ul.offer-includes { list-style: disc; padding-left: 1.2em; display: grid; gap: 0.25em; }
+.daily-app-cta { margin-block: var(--space-lg, 2rem); }

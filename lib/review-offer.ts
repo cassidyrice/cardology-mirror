@@ -1,4 +1,4 @@
-// Review thank-you offer — 50% off promo code usable directly in on-page Stripe Embedded Checkout.
+// Review thank-you offer: promo code for Card Blueprint Daily checkout (needs the same code enabled on the Stripe payment link).
 export const REVIEW_DISCOUNT_CODE = "THANKYOU50";
 export const REVIEW_DISCOUNT_PERCENT = 50;
 export const REVIEW_STORE_URL = "/#readings";
@@ -7,7 +7,7 @@ export const REVIEW_NAME_MAX = 40;
 
 export type ReviewInput = { firstName: string; rating: number; comment: string; reading: string; consent: boolean };
 
-const READINGS = ["The Card Blueprint Reading", "Chemistry Check", "12-Month Timing Map", "Other"];
+const READINGS = ["Card Blueprint Daily", "The Card Blueprint Reading", "Chemistry Check", "12-Month Timing Map", "Other"];
 export const REVIEW_READINGS = READINGS;
 
 /** Returns a clean review or an error string. Strips anything that looks like contact info. */

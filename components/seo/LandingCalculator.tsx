@@ -131,11 +131,10 @@ export function LandingCalculator() {
             Free lookup first — or{" "}
             <a
               href="/#readings"
-              data-open-question-track="card-blueprint-reading"
               data-placement="home-hero-skip"
               className="editorial-link"
             >
-              book The Card Blueprint Reading right on this page
+              go straight to Card Blueprint Daily
             </a>
             .
           </p>

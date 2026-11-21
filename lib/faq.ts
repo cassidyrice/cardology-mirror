@@ -145,8 +145,8 @@ export const FAQ_SECTIONS: readonly FaqSection[] = [
     items: [
       {
         id: "personal-readings",
-        question: "What personal readings do you offer?",
-        answer: "One unified reading ordered directly on the page: The Card Blueprint Reading ($99). Right after payment you get an instant download of Suggested Questions, plus 48 hours of access from purchase to submit up to 3 questions of your own—solo timing or two-person compatibility with a second birthday. You choose email or text message delivery at checkout. Cass personally reviews and approves every answer within 48 hours, with almost all delivered in under 24 hours.",
+        question: "What do you sell?",
+        answer: "One thing: Card Blueprint Daily, an app for $20 a month. It knows today's card, your week, your 52-day period and your year, and answers up to 40 questions a day from that exact spread. Add the people who matter and it flags the days your cards meet theirs. Answers are written by AI from the Card Blueprints engine and card text. Cancel anytime from inside the app. The $99 Card Blueprint Reading is no longer sold; past orders are still honored.",
         links: READINGS_NAV.map(reading => ({ href: reading.href, label: `${reading.title} · ${reading.price}` })),
       },
       {
@@ -158,7 +158,7 @@ export const FAQ_SECTIONS: readonly FaqSection[] = [
       {
         id: "order-help",
         question: "How do I get help with an order or a past purchase?",
-        answer: `For order administration, refunds, delivery issues, or corrections, email ${CONTACT_EMAIL} and include the purchase email. Questions about The Card Blueprint Reading go to ${READING_SUPPORT_EMAIL}. ${READING_RESPONSE_TIME}`,
+        answer: `For order administration, refunds, delivery issues, or corrections, email ${CONTACT_EMAIL} and include the purchase email. Questions about Card Blueprint Daily or a past reading go to ${READING_SUPPORT_EMAIL}. ${READING_RESPONSE_TIME}`,
         links: [
           { href: "/contact", label: "Contact" },
           { href: "/refund-policy", label: "Refund policy" },

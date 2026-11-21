@@ -6,13 +6,13 @@ export const FAQ_NAV_LABEL = "FAQ";
 export const FAQ_NAV_PATH = "/faq";
 
 /** How loud a money-path link is. lead = free calculator (first). offer = The
- *  Card Blueprint Reading (the heavy control). guide and help stay in the same row. */
+ *  Card Blueprint Daily app (the heavy control). guide and help stay in the same row. */
 export const MONEY_PATH_WEIGHTS = ["lead", "guide", "offer", "help"] as const;
 export type MoneyPathWeight = (typeof MONEY_PATH_WEIGHTS)[number];
 
 /** One click from every page. No submenu, no second hop.
  *  Order is the offer lock: free calculator, then the explainer, then the
- *  paid reading, then FAQ. */
+ *  paid app, then FAQ. */
 export const MONEY_PATHS = [
   {
     id: "calculator",
@@ -28,7 +28,7 @@ export const MONEY_PATHS = [
   },
   {
     id: "reading",
-    label: "Card Blueprint Reading · $99",
+    label: "Card Blueprint Daily · $20/mo",
     href: "/#readings",
     weight: "offer",
   },

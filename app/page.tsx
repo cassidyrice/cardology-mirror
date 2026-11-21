@@ -5,17 +5,17 @@ import { BlueprintHero } from "@/components/bp/BlueprintHero";
 import { Gem, type GemSuit } from "@/components/bp/Gem";
 import { PlanetGlyph } from "@/components/bp/PlanetGlyph";
 import { FreeBars } from "@/components/home/FreeBars";
-import { ReadingSample } from "@/components/offers/ReadingSample";
 import { ManualReadingOffers } from "@/components/offers/ManualReadingOffers";
 import { SiteFooter } from "@/components/seo/SiteFooter";
 import { SiteHeader } from "@/components/seo/SiteHeader";
+import { DAILY_APP_URL } from "@/lib/daily-app";
 import { PLANET_ORDER, type PlanetName } from "@/lib/types";
 
 import "./landing.css";
 
-const HOME_TITLE = "Card Blueprints: Free Birth Card Lookup & Personal Cardology Readings";
+const HOME_TITLE = "Card Blueprints: Free Birth Card Lookup & the Card Blueprint Daily App";
 const HOME_DESCRIPTION =
-  "Find your playing-card birth card free in seconds. Order The Card Blueprint Reading ($99) inline—Suggested Questions plus up to 3 questions over 48 hours.";
+  "Find your playing-card birth card free in seconds. Then ask your cards anything with Card Blueprint Daily ($20/month): up to 40 questions a day from your exact spread.";
 
 export const metadata: Metadata = {
   title: { absolute: HOME_TITLE },
@@ -68,6 +68,20 @@ export default function Home() {
       <SiteHeader />
       <main id="main-content" tabIndex={-1} className="flex flex-1 flex-col">
         <BlueprintHero />
+
+        <section id="readings" className="bp-section bp-readings" aria-labelledby="home-reading-title">
+          <div className="bp-rule-head">
+            <span className="bp-label">Card Blueprint Daily · $20/month</span>
+          </div>
+          <h2 id="home-reading-title" className="bp-h2">
+            Ask your cards anything. Every day.
+          </h2>
+          <p className="bp-lead">
+            One app, built on your exact spread. It knows today&rsquo;s card, your week, your 52-day period and your
+            year. Ask up to 40 questions a day. Add the people who matter and it tells you when your cards collide.
+          </p>
+          <ManualReadingOffers />
+        </section>
 
         <section id="how-it-works" className="bp-section" aria-labelledby="home-find-birth-card">
           <div className="bp-rule-head">
@@ -122,25 +136,6 @@ export default function Home() {
           </ol>
         </section>
 
-        <section id="readings" className="bp-section bp-readings" aria-labelledby="home-reading-title">
-          <div className="bp-rule-head">
-            <span className="bp-label">The Card Blueprint Reading · $99</span>
-          </div>
-          <h2 id="home-reading-title" className="bp-h2">
-            Ask up to three questions. Get written answers from your exact spread.
-          </h2>
-          <p className="bp-lead">
-            Pay once and get the Suggested Questions guide right away, then a 48-hour pass to ask up to 3
-            questions: your own timing, or two people. Cass reviews each answer against your spread and sends it
-            by email or text within 48 hours.
-          </p>
-          <ManualReadingOffers />
-        </section>
-
-        <section className="home-reading-desk" aria-labelledby="home-sample-title">
-          <ReadingSample />
-        </section>
-
         <section className="free" aria-labelledby="home-free-title">
           <FreeBars />
         </section>
@@ -159,8 +154,8 @@ export default function Home() {
               <a href="#home-birthdate" className="bp-button">
                 Find my card
               </a>
-              <a href="#ask-question-inline" className="bp-button bp-button--line">
-                Book a reading · $99
+              <a href={DAILY_APP_URL} data-daily-app-link data-placement="home-bottom-cta" className="bp-button bp-button--line">
+                Open the app · $20/month
               </a>
             </div>
           </div>

@@ -5,19 +5,20 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { StanReadingCta } from "../components/seo/StanReadingCta";
 import { READINGS_NAV } from "../lib/readings-nav";
 
-test("calculator result CTA opens on-page drawer for the $99 Card Blueprint Reading", () => {
+test("calculator result CTA links to Card Blueprint Daily, the $20/month app", () => {
   const html = renderToStaticMarkup(createElement(StanReadingCta));
-  expect(html).toContain("$99");
-  expect(html).toContain("The Card Blueprint Reading");
-  expect(html).toContain("Suggested Questions");
-  expect(html).not.toMatch(/\$26|\$39/);
+  expect(html).toContain("$20/month");
+  expect(html).toContain("Card Blueprint Daily");
+  expect(html).toContain('href="https://app.cardblueprints.com"');
+  expect(html).not.toContain("data-open-question-track");
+  expect(html).not.toMatch(/\$26|\$39|\$99/);
   expect(html).not.toMatch(/<h[1-6]/);
   expect(html).not.toContain("stan.store");
 });
 
 test("zero stan.store URLs remain anywhere in app, components, or lib", () => {
   expect(READINGS_NAV.map((r) => [r.id, r.price, r.href])).toEqual([
-    ["card-blueprint-reading", "$99", "/#readings"],
+    ["card-blueprint-daily", "$20/month", "/#readings"],
   ]);
   const files = ["app", "components", "lib"].flatMap((dir) =>
     readdirSync(dir, { recursive: true, encoding: "utf8" })

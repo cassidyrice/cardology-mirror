@@ -8,7 +8,7 @@ import {
   trackClientFunnelEventOnce,
 } from "@/components/analytics/AnalyticsCapture";
 import { CardBack } from "@/components/cards/CardBack";
-import { QuestionReadingComposer } from "@/components/checkout/QuestionReadingDrawer";
+import { DailyAppCta } from "@/components/offers/DailyAppCta";
 import { setStage } from "@/components/home/Stage";
 import { ShareBirthResultButton } from "@/components/share/ShareCardCanvas";
 import { buildCycle, formatRange } from "@/components/timing/cycle";
@@ -265,15 +265,7 @@ export function Reveal({ reveal, birthdate, onReset }: RevealProps) {
 
       {!isJoker && secondCode !== "Joker" ? (
         <div className="verdict-offer" {...rise()}>
-          <QuestionReadingComposer
-            key={secondReveal ? `pair-${secondDate}` : "solo"}
-            defaultTrack="card-blueprint-reading"
-            defaultWithPartner={Boolean(secondReveal)}
-            initialBirth1={birthdate}
-            initialBirth2={secondReveal ? secondDate : ""}
-            placement="home-reveal-inline"
-            compact
-          />
+          <DailyAppCta placement="home-reveal-inline" withPartner={Boolean(secondReveal)} />
         </div>
       ) : null}
 

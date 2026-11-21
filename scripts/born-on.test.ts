@@ -38,14 +38,13 @@ test("sample born-on pages keep Worker metadata and render inside the shared hea
   }
 });
 
-test("all 367 birthday pages offer the $99 Card Blueprint Reading inline with zero Stan Store", () => {
+test("all 367 birthday pages offer Card Blueprint Daily ($20/month) with zero Stan Store and no retired reading", () => {
   for (const slug of ["", ...bornOnSlugs()]) {
     const body = bornOnPage(slug)!.body;
-    expect(body).toContain("The Card Blueprint Reading · $99");
-    expect(body).toContain("Suggested Questions");
-    expect(body).toContain("limit 3 questions per order");
-    expect(body).toContain("within 48 hours");
-    expect(body).toContain("under 24 hours");
+    expect(body).toContain("Card Blueprint Daily · $20/month");
+    expect(body).toContain("up to 40 questions a day");
+    expect(body).toContain('href="/#readings"');
+    expect(body).not.toMatch(/\$99|Card Blueprint Reading|data-open-question-track/);
     expect(body).not.toMatch(/Family Snapshot|Collector Pack|free-course/);
     expect(body).not.toMatch(/\$(24|26|39|97|137|179)\b|you \+ 3 family|inbox within 7 days/);
     expect(body).not.toContain("stan.store");

@@ -40,7 +40,7 @@ const faqs = [
   },
   {
     q: "Can I get a personal reading?",
-    a: "Yes. The Card Blueprint Reading ($99) includes an instant Suggested Questions download after payment and 48 hours of access to submit up to 3 questions of your own—solo timing or two-person compatibility—personally reviewed by Cass and delivered by email or text message.",
+    a: "Yes. Card Blueprint Daily ($20/month) is an app that answers up to 40 questions a day from your exact spread, about your own timing or two-person compatibility. Cancel anytime.",
   },
 ];
 
@@ -159,7 +159,7 @@ export default function BirthCardIndex() {
           Find your birth card free
         </Link>
       </p>
-      <p className="prose-reading mb-6 text-sm text-brand-ink-soft">Read the card as a set of possible patterns. A strength. A pitfall. A question you keep dodging. For a closer look at one of your relationships, <Link href="/#readings" className="editorial-link">choose a personal reading with Cass</Link>.</p>
+      <p className="prose-reading mb-6 text-sm text-brand-ink-soft">Read the card as a set of possible patterns. A strength. A pitfall. A question you keep dodging. For a closer look at one of your relationships, <Link href="/#readings" className="editorial-link">ask about it in Card Blueprint Daily</Link>.</p>
       <p className="card-byline">
         By{" "}
         <Link href="/about" className="editorial-link">
