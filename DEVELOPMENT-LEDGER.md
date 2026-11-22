@@ -1,6 +1,6 @@
 # Development ledger
 
-Last updated: **2026-10-18T16:27:44Z**. This is a current-state index; PRs remain the authoritative code history. A draft PR, passing check or approval to implement is not approval to merge or deploy.
+Last updated: **2026-11-22T00:10:00Z**. This is a current-state index; PRs remain the authoritative code history. A draft PR, passing check or approval to implement is not approval to merge or deploy.
 
 ## Workstreams
 
@@ -10,6 +10,7 @@ Last updated: **2026-10-18T16:27:44Z**. This is a current-state index; PRs remai
 | Desktop report builder | A | `review/report-builder-verified-20261018` · [#184](https://github.com/cassidyrice/cardology-mirror/pull/184) | `aa16fed7a518f4c745c4da77669f0b6bde61dc17` | Reviewed; draft, not released |
 | Private hosted tools | B | `feat/private-report-tools` · [#186](https://github.com/cassidyrice/cardology-mirror/pull/186) | `6c1f088e7ad318fbeb3eb0856e14f0e0e3160473` | Blocked for hosting; locally verified |
 | Hosted one-person Timing repair | B | `feat/private-individual-timing` (local) · PR unverified/not opened at snapshot | **Unverified for the repair**; tested baseline is `6c1f088e7ad318fbeb3eb0856e14f0e0e3160473` | Working |
+| Card Blueprint Daily (the only product for sale) | Cass + Claude | Site: `feat/daily-app-only-product`, merged to `main` as `78a3268839b9f479dc66b4363b2bbe4e423ec2a3`. App: separate repo `cassidyrice/cardblueprint-daily` | Site `78a3268` (`bun run test` passed) | Deployed 2026-11-21; app live at `https://app.cardblueprints.com`; end-to-end paid checkout not yet confirmed |
 | Stan one-person Timing correction | A | External listing; branch/PR not applicable | Git commit not applicable; external revision ID unverified | Published and verified live |
 
 Responsible tasks: **A** — storefront/desktop integration and Stan task `01a14d9a-c11d-72a3-8b8c-ec99154bd0c2`; **B** — hosted tools/Timing task `01a14da9-558e-724f-afe2-9285cc7600d6`. These identify the work owners, not approval grants.
@@ -26,8 +27,9 @@ Responsible tasks: **A** — storefront/desktop integration and Stan task `01a14
 
 | Surface | Verified live revision / state | Rollback revision | Evidence time (UTC) |
 | --- | --- | --- | --- |
-| Public Pages site | `e48a1dbde6caf45233e9ff5f0b284f608f73b47a` | `550221b656fb6d4459303c86d19edbf587e70cc1` (main before PR #196) | 2026-10-22T23:00:49Z |
-| Separate `cardology-unlock` Worker | **Unverified** | **Unverified** | Not verified in this update |
+| Public Pages site | `78a3268839b9f479dc66b4363b2bbe4e423ec2a3` (Card Blueprint Daily is the only offer) | `0737768` (main before the Daily merge; restores the $99 reading offer) | 2026-11-21T23:58:00Z |
+| Separate `cardology-unlock` Worker | **Unverified**. Source on `main` now sells Card Blueprint Daily; not shipped (`npm run ship`) | **Unverified** | Not verified in this update |
+| Card Blueprint Daily app (Worker `cardblueprint-daily`) | Deployed by Cass from a local checkout; `https://app.cardblueprints.com/api/me` answered | **Unverified** | 2026-11-21T23:36:00Z |
 | Private hosted tools | Not deployed by these workstreams; live revision **unverified** | **Unverified** | 2026-10-18T16:27:44Z |
 
 The Pages value came from an HTTP 200 [live version stamp](https://cardblueprints.com/version.txt?development-ledger=20261018T162453Z), not an inference from `main`. The older `ops/DEPLOY-SOURCE.md` record does not establish the current Worker or rollback revisions. No storefront, desktop or private-tools PR above was deployed by this work.

@@ -12,7 +12,7 @@ export const dynamic = "force-static";
 export const metadata: Metadata = {
   title: "Privacy Policy | Card Blueprints",
   description:
-    "Learn what Card Blueprints collects for personalized reports, checkout, analytics, free tools, and privacy requests.",
+    "Learn what Card Blueprints collects for the Card Blueprint Daily app, checkout, analytics, free tools, and privacy requests.",
   alternates: { canonical: "/privacy-policy" },
   robots: { index: true, follow: true },
 };
@@ -58,11 +58,36 @@ export default function PrivacyPolicy() {
           <h2 className="font-serif text-2xl text-brand-ink">What we collect and why</h2>
           <div className="mt-3 space-y-4">
             <div className="border-t border-brand-line pt-4">
-              <h3 className="font-bold text-brand-ink">The Card Blueprint Reading &amp; 48-hour Reading Pass</h3>
+              <h3 className="font-bold text-brand-ink">Card Blueprint Daily (the app)</h3>
               <p className="mt-1">
-                The Card Blueprint Reading ($99) is purchased directly on this site
-                through embedded Stripe Checkout without leaving the page. We
-                collect your birth date(s), optional first name(s), any questions
+                Card Blueprint Daily runs at app.cardblueprints.com. To create
+                an account we collect your first name, email address, a
+                password (stored only as a salted hash, never in readable
+                form), and your birth date, which is what your cards are
+                calculated from. If you add people to your list, we store the
+                name, birth date, and optional relationship label you enter for
+                each one; only add people whose details you are comfortable
+                entering. We store the questions you ask and the answers you
+                receive so your chat history is there when you come back, a
+                count of questions per day, and your subscription status with
+                the Stripe customer and subscription identifiers needed to keep
+                it in step with your payments. All of this is kept in a
+                Cloudflare D1 database. To answer a question, your question,
+                the cards calculated for you, and the names and birth dates on
+                your people list are sent to Anthropic&rsquo;s Claude API, which
+                generates the answer. Payment is taken on Stripe&rsquo;s hosted
+                checkout; we never see your card number. The app sets one
+                sign-in cookie to keep you logged in. You can clear your chat
+                history or delete your account, people list, and history at any
+                time from the Account screen in the app.
+              </p>
+            </div>
+            <div className="border-t border-brand-line pt-4">
+              <h3 className="font-bold text-brand-ink">The Card Blueprint Reading &amp; 48-hour Reading Pass (past orders)</h3>
+              <p className="mt-1">
+                The Card Blueprint Reading ($99) is no longer sold. It was purchased directly on this site
+                through embedded Stripe Checkout without leaving the page. For those orders we
+                collected your birth date(s), optional first name(s), any questions
                 you submit at checkout or during your 48-hour Reading Pass window
                 (up to 3 questions per order), your email address, and—only if
                 you choose text message delivery—your mobile phone number and
@@ -232,7 +257,8 @@ export default function PrivacyPolicy() {
         <section>
           <h2 className="font-serif text-2xl text-brand-ink">How we use your information</h2>
           <ul className="mt-3 space-y-2">
-            <li className="border-t border-brand-line pt-2">To prepare The Card Blueprint Reading from the birth dates and questions you submit (up to 3 questions within 48 hours of purchase), review and approve each answer, and deliver it by email or text message (and to keep your Reading Pass, Suggested Questions download, and past purchase links working).</li>
+            <li className="border-t border-brand-line pt-2">To run Card Blueprint Daily: calculate your cards, answer the questions you ask, show alerts for the people on your list, and manage your subscription.</li>
+            <li className="border-t border-brand-line pt-2">To prepare The Card Blueprint Reading (past orders) from the birth dates and questions you submit (up to 3 questions within 48 hours of purchase), review and approve each answer, and deliver it by email or text message (and to keep your Reading Pass, Suggested Questions download, and past purchase links working).</li>
             <li className="border-t border-brand-line pt-2">To send your purchase confirmation and delivery updates by email or opted-in SMS.</li>
             <li className="border-t border-brand-line pt-2">To support and honor legacy phone orders during their original access windows.</li>
             <li className="border-t border-brand-line pt-2">To follow up on questions or support requests about a purchase, if you ask.</li>
@@ -252,7 +278,13 @@ export default function PrivacyPolicy() {
           </p>
           <ul className="mt-3 space-y-2">
             <li className="border-t border-brand-line pt-2">
-              <strong>Stripe</strong> — embedded on-page payment processing.{" "}
+              <strong>Anthropic</strong> — the Claude API generates answers inside Card Blueprint Daily from your question and card data.{" "}
+              <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener noreferrer" className="text-brand-oxblood underline underline-offset-4">
+                Anthropic Privacy Policy
+              </a>
+            </li>
+            <li className="border-t border-brand-line pt-2">
+              <strong>Stripe</strong> — payment processing.{" "}
               <a href="https://stripe.com/privacy" target="_blank" rel="noopener noreferrer" className="text-brand-oxblood underline underline-offset-4">
                 Stripe Privacy Policy
               </a>

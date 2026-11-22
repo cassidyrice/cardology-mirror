@@ -12,7 +12,7 @@ export const dynamic = "force-static";
 export const metadata: Metadata = {
   title: "Terms of Service | Card Blueprints",
   description:
-    "Terms for The Card Blueprint Reading, 48-hour Reading Pass, past purchases, and free Cardology tools.",
+    "Terms for Card Blueprint Daily, past purchases, and free Cardology tools.",
   alternates: { canonical: "/terms-of-service" },
   robots: { index: true, follow: true },
 };
@@ -47,8 +47,8 @@ export default function TermsOfService() {
           <h2 className="font-serif text-2xl text-brand-ink">What the service is</h2>
           <p className="mt-3">
             Card Blueprints offers free Cardology tools and educational pages,
-            plus one personal written reading—The Card Blueprint Reading—sold
-            directly on this site through embedded Stripe Checkout. Card lookups
+            plus one paid product: Card Blueprint Daily, a subscription app at
+            app.cardblueprints.com, paid for through Stripe. Card lookups
             use fixed formulas and tables: the same birthday always produces the
             same card. Cardology is an esoteric reflection framework;
             interpretations are not facts about you.
@@ -59,15 +59,22 @@ export default function TermsOfService() {
           <h2 className="font-serif text-2xl text-brand-ink">Paid products</h2>
           <ul className="mt-3 space-y-2">
             <li className="border-t border-brand-line pt-2">
-              <strong>The Card Blueprint Reading ($99)</strong> — a one-time
-              purchase with no renewal. Immediately after payment you receive a
-              download of the Suggested Questions Guide plus a 48-hour Reading
-              Pass window from purchase to submit up to 3 questions per order
-              (solo timing or two-person compatibility with a second birthday).
-              Every submitted question is personally reviewed and approved by
-              Cass and delivered privately by email or text message within 48
-              hours (almost all in under 24 hours). Interpretive, not advice: it
-              does not predict events and does not replace a professional.
+              <strong>Card Blueprint Daily ($20 per month)</strong> — a
+              subscription that renews every month until you cancel. It lets you
+              ask up to 40 questions a day inside the app. Answers are generated
+              by an AI model from the Card Blueprints engine and card text for
+              your birthday and the date you ask; they are not written or
+              reviewed by a person and can be wrong. Interpretive, not advice:
+              it does not predict events and does not replace a professional.
+              You must be 18 or older. One account per person; do not share
+              your sign-in. Cancel any time from the Account screen in the app;
+              access continues to the end of the period you paid for.
+            </li>
+            <li className="border-t border-brand-line pt-2">
+              <strong>The Card Blueprint Reading ($99)</strong> is no longer
+              sold. Orders placed before retirement keep their original terms:
+              the Suggested Questions Guide, the 48-hour Reading Pass for up to
+              3 questions per order, and delivery by email or text message.
             </li>
             <li className="border-t border-brand-line pt-2">
               Reading Pass links, sign-in links, and past report links use
