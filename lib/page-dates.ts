@@ -38,9 +38,9 @@ export const PAGE_UPDATED_DATES: Record<(typeof MARKETING_PATHS)[number], string
   "/shadow-karma-guide": "2026-07-02",
   "/karma-cards": "2026-09-01",
   "/explore": "2026-11-10",
-  "/privacy-policy": "2026-11-10",
-  "/refund-policy": "2026-11-10",
-  "/terms-of-service": "2026-11-10",
+  "/privacy-policy": "2026-11-21",
+  "/refund-policy": "2026-11-21",
+  "/terms-of-service": "2026-11-21",
 };
 
 /** Shared reviewed date for all 52 birth-card meaning pages (and Joker). */

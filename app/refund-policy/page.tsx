@@ -12,7 +12,7 @@ export const dynamic = "force-static";
 export const metadata: Metadata = {
   title: "Refund Policy | Card Blueprints",
   description:
-    "Refund terms for The Card Blueprint Reading, past purchases, and legacy orders.",
+    "Refund and cancellation terms for Card Blueprint Daily, past purchases, and legacy orders.",
   alternates: { canonical: "/refund-policy" },
   robots: { index: true, follow: true },
 };
@@ -38,15 +38,28 @@ export default function RefundPolicy() {
       <div className="max-w-3xl space-y-8 text-base leading-relaxed text-brand-ink">
         <section className="border border-brand-line bg-brand-paper-deep p-5">
           <p className="font-serif text-lg text-brand-ink">
-            Card Blueprints offers one personal written reading directly on this
-            site via Stripe: The Card Blueprint Reading ($99), which includes an
-            instant Suggested Questions download after payment and 48 hours of
-            access to submit up to 3 questions, delivered by email or text
-            message within 48 hours of each submission (almost all in under 24
-            hours). If an answer is not delivered within 48 hours of submission,
-            or if something is wrong with your order, email us with the address
-            you used at checkout and we will review it personally and make it
-            right or refund you in full.
+            Card Blueprints sells one product: Card Blueprint Daily, a
+            subscription app billed at $20 per month through Stripe. You can
+            cancel at any time from the Account screen in the app (Manage or
+            cancel subscription). Cancelling stops the next renewal, and you
+            keep access until the end of the month you already paid for. We do
+            not refund partial months. If you were charged in error, charged
+            after cancelling, or the app did not work for you, email us within
+            14 days of the charge with the address you used at checkout and we
+            will review it personally and make it right or refund that charge.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="font-serif text-2xl text-brand-ink">The Card Blueprint Reading (no longer sold)</h2>
+          <p className="mt-3">
+            The $99 Card Blueprint Reading is retired. Orders placed before
+            retirement keep the terms they were sold under: an instant
+            Suggested Questions download, 48 hours to submit up to 3 questions,
+            and answers delivered within 48 hours of each submission. If an
+            answer was not delivered in that time, or something is wrong with
+            your order, email us with the address you used at checkout and we
+            will make it right or refund you in full.
           </p>
         </section>
 
@@ -104,7 +117,7 @@ export default function RefundPolicy() {
 
         <div className="border-t border-brand-line pt-6">
           <Link href="/#readings" className="text-brand-oxblood underline underline-offset-4">
-            ← Back to The Card Blueprint Reading
+            ← Back to Card Blueprint Daily
           </Link>
         </div>
       </div>
