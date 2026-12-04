@@ -1037,3 +1037,13 @@ html { scroll-padding-top: var(--space-2xl); }
 /* Card Blueprint Daily offer row (home) */
 ul.offer-includes { list-style: disc; padding-left: 1.2em; display: grid; gap: 0.25em; }
 .daily-app-cta { margin-block: var(--space-lg, 2rem); }
+
+/* Phone header: the Try the app button and Menu must fit beside the brand without overflowing. */
+@media (max-width: 40rem) {
+  .blueprint-header-inner { gap: var(--space-sm); }
+  .blueprint-header-inner .bp-lockup-tag { display: none; }
+}
+@media (max-width: 33rem) {
+  /* The link keeps its accessible name; only the visible wordmark drops, leaving the gem. */
+  .blueprint-header-inner .bp-lockup-text { display: none; }
+}
