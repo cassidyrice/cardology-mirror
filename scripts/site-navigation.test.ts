@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { SiteHeader, WEBSITE_NAV } from "../components/seo/SiteHeader";
 import { SiteFooter } from "../components/seo/SiteFooter";
 import { ManualReadingOffers } from "../components/offers/ManualReadingOffers";
+import { DAILY_APP_URL } from "../lib/daily-app";
 import { READINGS_NAV, READING_FOLLOW_UP, READING_SUPPORT_EMAIL } from "../lib/readings-nav";
 
 const render = (component: Parameters<typeof createElement>[0]) => renderToStaticMarkup(createElement(component));
@@ -15,9 +16,12 @@ test("desktop and mobile navigation expose real links to the library dropdown, t
   expect(html).toContain("52 cards · 366 dates · 1,378 pairs");
   for (const link of WEBSITE_NAV) expect(html.split(`href="${link.href}"`).length - 1).toBeGreaterThanOrEqual(2);
   for (const offer of READINGS_NAV) {
-    expect(html.split(`href="${offer.href}"`).length - 1).toBe(2);
+    expect(html.split(`href="${offer.href}"`).length - 1).toBe(1);
     expect(html).toContain(offer.price);
   }
+  // "Try the app" goes straight to the app on desktop and on phones.
+  expect(html.split(`href="${DAILY_APP_URL}"`).length - 1).toBe(2);
+  expect(html).toContain("Try the app");
   expect(html).not.toContain('/checkout/');
   expect(html).not.toContain('stan.store');
   expect(html).not.toMatch(/Personal Card Blueprint|One Question Reading/);

@@ -30,6 +30,7 @@ export const WATCHED_EVENTS = [
   ...FUNNEL_STEPS,
   "calculator_started",
   "reading_cta_clicked",
+  "app_link_clicked",
   "reveal_shown",
   "checkout_error",
   "card_shared",

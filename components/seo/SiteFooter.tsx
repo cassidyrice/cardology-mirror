@@ -48,7 +48,7 @@ function coreHref(item: MoneyPath): string {
 
 function coreLabel(item: MoneyPath): string {
   if (item.id === "calculator") return BIRTH_CARD_CALCULATOR_LABEL;
-  if (item.id === "reading") return "Personal readings";
+  if (item.id === "reading") return "Card Blueprint Daily";
   return item.label;
 }
 

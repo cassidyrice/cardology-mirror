@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, type KeyboardEvent, type MouseEvent } from "react";
 
 import { trackClientFunnelEvent } from "@/components/analytics/AnalyticsCapture";
+import { DAILY_APP_URL } from "@/lib/daily-app";
 import { READINGS_NAV } from "@/lib/readings-nav";
 import {
   BIRTHDAY_DIRECTORY_PATH,
@@ -12,7 +13,6 @@ import {
   VIDEO_PATH,
 } from "@/lib/site";
 import { BrandLogo } from "./BrandLogo";
-import { HeaderReadingsMenu } from "./HeaderReadingsMenu";
 
 export const WEBSITE_NAV = [
   { href: "/birth-card-calculator", label: "Find your card" },
@@ -56,6 +56,15 @@ export const LIBRARY_DROPDOWN_SECTIONS = [
     ],
   },
 ] as const;
+
+/** One red button straight to the app, on every screen size (audit 2026-12-03). */
+function TryAppLink({ placement }: { placement: string }) {
+  return (
+    <a href={DAILY_APP_URL} className="blueprint-try-app" data-try-app data-daily-app-link data-placement={placement}>
+      Try the app
+    </a>
+  );
+}
 
 export function SiteHeader() {
   const header = useRef<HTMLElement>(null);
@@ -164,9 +173,11 @@ export function SiteHeader() {
               </div>
             </details>
 
-            <HeaderReadingsMenu />
+            <TryAppLink placement="header-desktop" />
           </nav>
 
+          <div className="blueprint-mobile-actions">
+          <TryAppLink placement="header-mobile" />
           {/* Native disclosure may open before hydration; preserve that user choice. */}
           <details className="blueprint-mobile-menu" suppressHydrationWarning>
             <summary>
@@ -225,6 +236,7 @@ export function SiteHeader() {
               </Link>
             </nav>
           </details>
+          </div>
         </div>
       </header>
     </>

@@ -77,7 +77,13 @@ export default function PrivacyPolicy() {
                 your people list are sent to Anthropic&rsquo;s Claude API, which
                 generates the answer. Payment is taken on Stripe&rsquo;s hosted
                 checkout; we never see your card number. The app sets one
-                sign-in cookie to keep you logged in. You can clear your chat
+                sign-in cookie to keep you logged in. If you tap through to the
+                app from this site after finding your card, your birth date (and
+                the sample question you tapped, if any) is sent to the app in
+                the request body, never in a web address, to fill in the
+                sign-up form. The app holds it for up to ten minutes in a cookie
+                on app.cardblueprints.com and deletes it once the form has read
+                it; it is saved only if you create an account. You can clear your chat
                 history or delete your account, people list, and history at any
                 time from the Account screen in the app.
               </p>
@@ -151,7 +157,9 @@ export default function PrivacyPolicy() {
               <p className="mt-1">
                 The birth card calculator, compatibility calculator, and period
                 tools run entirely in your browser. No birth date you enter into
-                these tools is transmitted to our servers or stored.
+                these tools is transmitted to our servers or stored, unless you
+                tap through to Card Blueprint Daily, which sends it to the app
+                to fill in sign-up as described above.
               </p>
             </div>
             <div className="border-t border-brand-line pt-4">

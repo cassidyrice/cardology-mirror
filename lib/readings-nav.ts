@@ -18,8 +18,11 @@ export const CHEMISTRY_CHECK_HREF = CARD_BLUEPRINT_READING_HREF;
 export const READING_FOLLOW_UP =
   "Card Blueprint Daily answers from your exact Cardology spread, computed for the day you ask.";
 export const READING_SUPPORT_EMAIL = "52xseven@mail.grokbot.com";
-export const READING_RESPONSE_TIME =
-  "Email replies usually arrive within 48 hours. Past reading orders are still answered.";
+export const READING_REPLY_TIME = "Email replies usually arrive within 48 hours.";
+/** Full line for the FAQ and contact pages; the home page shows only READING_REPLY_TIME. */
+export const READING_RESPONSE_TIME = `${READING_REPLY_TIME} Past reading orders are still answered.`;
+/** What the app gives free, and what costs money. Matches the app's own paywall. */
+export const DAILY_APP_FREE_LINE = `Your cards and your people list are free. Asking questions is ${DAILY_APP_PRICE}. Cancel anytime.`;
 
 export type ManualReading = {
   id: "card-blueprint-daily";

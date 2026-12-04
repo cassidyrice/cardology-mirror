@@ -6,6 +6,7 @@ import { useMemo, useRef } from "react";
 import { trackClientFunnelEventOnce } from "@/components/analytics/AnalyticsCapture";
 import { buildCycle } from "@/components/timing/cycle";
 import { birthCardSlug } from "@/lib/birth-card-calculator";
+import { DAILY_APP_NAME, DAILY_APP_PRICE, DAILY_APP_URL } from "@/lib/daily-app";
 import { parseCard, todayISO } from "@/lib/cards";
 import { buildReading } from "@/lib/reading";
 import type { PlanetName } from "@/lib/types";
@@ -16,12 +17,33 @@ import { CardSpecimen } from "./CardSpecimen";
 import { Gem, gemSuitFromCode } from "./Gem";
 import { PlanetGlyph } from "./PlanetGlyph";
 
-const EXAMPLE_BIRTHDATE = "1990-02-17";
+// A birthday people recognize: Taylor Swift, Dec 13, 1989 (lib/famous-birthdays.json, Wikidata Q26876).
+const EXAMPLE_BIRTHDATE = "1989-12-13";
+const EXAMPLE_LABEL = "Example · Taylor Swift, Dec 13";
 const SHORT = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" });
 
 function label(code: string | null | undefined): string {
   if (!code) return "";
   return code === "Joker" ? "The Joker" : parseCard(code)?.label ?? code;
+}
+
+/** One question per period, in the period's own register. Sample wording a visitor can tap to ask. */
+const PERIOD_QUESTION: Record<PlanetName, string> = {
+  Mercury: "What decision should I stop sitting on?",
+  Venus: "What is this stretch doing to my relationship?",
+  Mars: "Why am I clashing with people lately?",
+  Jupiter: "Is this a good time to ask for more money?",
+  Saturn: "What is this stretch trying to teach me?",
+  Uranus: "Should I make the change I keep thinking about?",
+  Neptune: "What should I let go of right now?",
+};
+
+function askQuestions(planet: PlanetName, periodEnds: string): string[] {
+  return [
+    "Is this a good week to push at work?",
+    PERIOD_QUESTION[planet],
+    `What should I focus on before ${periodEnds}?`,
+  ];
 }
 
 function firstSentence(text: string | undefined): string {
@@ -115,8 +137,8 @@ export function BlueprintHero() {
           Your birthday is a playing card. <span className="bp-red">Find yours.</span>
         </h1>
         <p className="bp-lead">
-          Cardology maps every birthday to one card in a standard 52-card deck, then charts your year
-          through seven planetary periods. A lens for reflection, not a prediction.
+          See your card, what drives you and what this stretch of your year is asking of you. A lens for
+          reflection, not a prediction.
         </p>
         <div className="bp-panel bp-reg">
           <BirthdayField
@@ -124,7 +146,7 @@ export function BlueprintHero() {
             label="Your birthday"
             value={ready ? birthdate : ""}
             onValid={onValid}
-            hint="Your card appears as soon as the date is complete. Nothing is saved or sent."
+            hint="Your card appears as soon as the date is complete. It stays in this tab."
           />
         </div>
       </div>
@@ -144,7 +166,7 @@ export function BlueprintHero() {
             <div className="bp-readout-head">
               <CardSpecimen code={readout.birthCard} size="lg" />
               <div className="bp-readout-title">
-                <p className="bp-label">{isExample ? "Example · February 17" : "Your birth card"}</p>
+                <p className="bp-label">{isExample ? EXAMPLE_LABEL : "Your birth card"}</p>
                 <p className="bp-h2">{label(readout.birthCard)}</p>
                 {readout.title ? <p className="bp-red bp-title-line">{readout.title}</p> : null}
                 {readout.line ? <p className="bp-quiet">{readout.line}</p> : null}
@@ -189,6 +211,42 @@ export function BlueprintHero() {
                 </div>
               ) : null}
             </dl>
+
+            {isExample ? null : (
+              <div className="bp-panel bp-ask" role="group" aria-labelledby="home-ask-lead">
+                <p id="home-ask-lead" className="bp-ask-lead">
+                  You&rsquo;re in your {readout.planet} period until {readout.periodEnds}. Ask what it means for your
+                  week, your work or someone in your life.
+                </p>
+                <ul className="bp-ask-chips" aria-label="Tap a question to ask it">
+                  {askQuestions(readout.planet, readout.periodEnds).map((question) => (
+                    <li key={question}>
+                      <a
+                        href={DAILY_APP_URL}
+                        className="bp-chip"
+                        data-daily-app-link
+                        data-placement="home-result-ask"
+                        data-question={question}
+                      >
+                        {question}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  href={DAILY_APP_URL}
+                  className="bp-button bp-ask-go"
+                  data-daily-app-link
+                  data-placement="home-result-ask-button"
+                >
+                  Ask {DAILY_APP_NAME}
+                </a>
+                <p className="bp-quiet bp-ask-fine">
+                  Opens sign-up with your birthday filled in. Your cards are free; asking is {DAILY_APP_PRICE}, cancel
+                  anytime.
+                </p>
+              </div>
+            )}
 
             <nav className="bp-next" aria-label="Go further">
               <Link href={`/birth-card/${birthCardSlug(readout.birthCard) ?? ""}`}>Full profile →</Link>

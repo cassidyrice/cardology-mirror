@@ -28,6 +28,7 @@ export const CLIENT_FUNNEL_EVENTS = [
   "elroy_email_submitted",
   "elroy_micro_reading_viewed",
   "elroy_blueprint_clicked",
+  "app_link_clicked",
 ] as const;
 
 export const SERVER_FUNNEL_EVENTS = [

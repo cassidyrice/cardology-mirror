@@ -8,7 +8,7 @@ export const FALLBACK_PAGE_UPDATED = "2026-07-12";
  * bylines and sitemap lastmod — change here only.
  */
 export const PAGE_UPDATED_DATES: Record<(typeof MARKETING_PATHS)[number], string> = {
-  "/": "2026-11-10",
+  "/": "2026-12-04",
   "/about": "2026-11-10",
   "/videos": "2026-11-10",
   "/blog": "2026-07-12", // sitemap uses newest post date; value unused at runtime
@@ -38,7 +38,7 @@ export const PAGE_UPDATED_DATES: Record<(typeof MARKETING_PATHS)[number], string
   "/shadow-karma-guide": "2026-07-02",
   "/karma-cards": "2026-09-01",
   "/explore": "2026-11-10",
-  "/privacy-policy": "2026-11-21",
+  "/privacy-policy": "2026-12-04",
   "/refund-policy": "2026-11-21",
   "/terms-of-service": "2026-11-21",
 };
