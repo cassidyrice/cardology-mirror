@@ -31,7 +31,7 @@ test("sample born-on pages keep Worker metadata and render inside the shared hea
     expect(meta.title).toEqual({ absolute: title });
     expect(meta.alternates?.canonical).toBe(page.canonical);
     const html = renderToStaticMarkup(createElement(BornOnPageView, { page }));
-    expect(html).toContain("data-readings-menu");
+    expect(html).toContain("data-try-app");
     expect(html).toContain('href="/#readings"');
     expect(html).toContain('type="application/ld+json"');
     expect(html).toContain(page.body.slice(0, 200));

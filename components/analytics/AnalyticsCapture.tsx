@@ -10,6 +10,7 @@ import {
   type FunnelContext,
   type TrafficChannel,
 } from "@/lib/analytics";
+import { openAppWithBirthday } from "@/lib/app-handoff";
 import { mapFunnelEventToGa4 } from "@/lib/ga4";
 import { sendGaEvent } from "@/components/analytics/GoogleAnalytics";
 import { sendPosthogEvent } from "@/components/analytics/PostHogBoundary";
@@ -80,6 +81,29 @@ export function AnalyticsCapture() {
     return () => {
       document.removeEventListener("submit", attachCheckoutAttribution, true);
     };
+  }, []);
+
+  // Every link to Card Blueprint Daily carries data-daily-app-link. Count the
+  // tap, then, when this tab already has a birthday, open the app with it
+  // (and the tapped question, if any) so sign-up starts prefilled.
+  useEffect(() => {
+    function onAppLinkClick(event: MouseEvent) {
+      if (event.defaultPrevented || event.button !== 0) return;
+      const link =
+        event.target instanceof Element
+          ? event.target.closest("a[data-daily-app-link]")
+          : null;
+      if (!(link instanceof HTMLAnchorElement)) return;
+      sendEvent("app_link_clicked", {
+        placement: link.dataset.placement || "unlabelled",
+      });
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (link.target && link.target !== "_self") return;
+      if (openAppWithBirthday(link.dataset.question || "")) event.preventDefault();
+    }
+
+    document.addEventListener("click", onAppLinkClick);
+    return () => document.removeEventListener("click", onAppLinkClick);
   }, []);
 
   return null;

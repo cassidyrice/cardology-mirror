@@ -74,7 +74,7 @@ test("no-JS calculator POST 303s like the Worker", async () => {
 test("sample compatibility pages render inside the shared header with Readings", () => {
   for (const page of [compatIndexPage(), compatPage("ace-of-hearts")!, compatPage("ace-of-hearts-and-2-of-hearts")!]) {
     const html = renderToStaticMarkup(createElement(WorkerPageView, { page, kind: "compatibility" }));
-    expect(html).toContain("data-readings-menu");
+    expect(html).toContain("data-try-app");
     expect(html).toContain(page.body.slice(0, 200));
   }
   expect(compatPage("ace-of-hearts-and-2-of-hearts")!.title).toBe("Ace of Hearts & 2 of Hearts Compatibility: Chosen Bond");

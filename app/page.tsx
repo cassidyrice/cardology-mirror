@@ -8,7 +8,7 @@ import { FreeBars } from "@/components/home/FreeBars";
 import { ManualReadingOffers } from "@/components/offers/ManualReadingOffers";
 import { SiteFooter } from "@/components/seo/SiteFooter";
 import { SiteHeader } from "@/components/seo/SiteHeader";
-import { DAILY_APP_URL } from "@/lib/daily-app";
+import { DAILY_APP_PRICE, DAILY_APP_URL } from "@/lib/daily-app";
 import { PLANET_ORDER, type PlanetName } from "@/lib/types";
 
 import "./landing.css";
@@ -76,10 +76,6 @@ export default function Home() {
           <h2 id="home-reading-title" className="bp-h2">
             Ask your cards anything. Every day.
           </h2>
-          <p className="bp-lead">
-            One app, built on your exact spread. It knows today&rsquo;s card, your week, your 52-day period and your
-            year. Ask up to 40 questions a day. Add the people who matter and it tells you when your cards collide.
-          </p>
           <ManualReadingOffers />
         </section>
 
@@ -87,7 +83,7 @@ export default function Home() {
           <div className="bp-rule-head">
             <span className="bp-label">How it works</span>
           </div>
-          <div className="bp-split">
+          <div className="bp-split bp-split--solo">
             <div className="bp-split-copy">
               <h2 id="home-find-birth-card" className="bp-h2">
                 How do I find my birth card?
@@ -102,10 +98,16 @@ export default function Home() {
                 <span className="bp-mono">55 − (2 × month + day)</span>
               </p>
               <p className="bp-quiet bp-mono">
-                Feb 17 → 55 − (4 + 17) = 34 → 34th card → <span className="bp-red">8 of Diamonds</span>
+                Dec 13 → 55 − (24 + 13) = 18 → 18th card → <span className="bp-red">5 of Clubs</span>
               </p>
               <Link href="/methodology">Check the math</Link>
             </div>
+          </div>
+
+          <details className="bp-fold">
+            <summary>
+              <span>The four suits and the seven periods</span>
+            </summary>
             <ul className="bp-deck" aria-label="The four suits and the Joker">
               {SUITS.map((s) => (
                 <li key={s.suit}>
@@ -122,9 +124,8 @@ export default function Home() {
                 <span className="bp-quiet">December 31 only</span>
               </li>
             </ul>
-          </div>
 
-          <ol className="bp-periods" aria-label="The seven periods of a year">
+            <ol className="bp-periods" aria-label="The seven periods of a year">
             {PLANET_ORDER.map((planet, i) => (
               <li key={planet}>
                 <PlanetGlyph planet={planet} size={26} />
@@ -133,7 +134,8 @@ export default function Home() {
                 <span className="bp-label">Day {String(i * 52).padStart(3, "0")}</span>
               </li>
             ))}
-          </ol>
+            </ol>
+          </details>
         </section>
 
         <section className="free" aria-labelledby="home-free-title">
@@ -155,9 +157,10 @@ export default function Home() {
                 Find my card
               </a>
               <a href={DAILY_APP_URL} data-daily-app-link data-placement="home-bottom-cta" className="bp-button bp-button--line">
-                Open the app · $20/month
+                Start free in the app
               </a>
             </div>
+            <p className="bp-quiet bp-cta-fine">Your cards and your people list are free. Asking questions is {DAILY_APP_PRICE}.</p>
           </div>
         </section>
       </main>

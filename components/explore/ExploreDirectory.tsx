@@ -63,7 +63,7 @@ const GROUPS: ExploreGroup[] = [
     ],
   },
   {
-    title: "Personal readings",
+    title: "The app",
     links: READINGS_NAV.map(reading => ({ label: `${reading.title} (${reading.price})`, href: reading.href })),
   },
   {

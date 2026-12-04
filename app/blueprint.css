@@ -190,6 +190,21 @@ html { scroll-padding-top: var(--space-2xl); }
 .blueprint-readings-menu strong,
 .blueprint-menu-readings strong { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink); }
 .blueprint-mobile-menu { display: none; }
+.blueprint-mobile-actions { display: none; align-items: center; gap: var(--space-sm); }
+.blueprint-try-app {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  border: 1px solid var(--red);
+  border-radius: var(--radius-ui);
+  background: var(--red);
+  color: var(--paper);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.blueprint-try-app:hover, .blueprint-try-app:focus-visible { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 /* Chrome keeps a closed disclosure's box in layout; take it out so no hidden row can scroll. */
 .blueprint-library-menu:not([open]) > .blueprint-library-panel,
 .blueprint-readings-menu:not([open]) > nav,
@@ -481,6 +496,7 @@ html { scroll-padding-top: var(--space-2xl); }
 
 @media (max-width: 1199px) {
   .blueprint-desktop-nav { display: none; }
+  .blueprint-mobile-actions { display: flex; }
   .blueprint-mobile-menu { display: block; }
   .blueprint-mobile-menu summary {
     display: inline-flex;

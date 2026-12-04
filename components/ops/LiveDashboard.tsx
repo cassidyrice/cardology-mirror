@@ -33,6 +33,7 @@ const STEP_LABEL: Record<string, string> = {
   checkout_started: "Checkouts",
   purchase_completed: "Paid",
   reading_cta_clicked: "Reading CTA",
+  app_link_clicked: "App link taps",
   checkout_error: "Checkout errors",
   card_shared: "Shares",
 };

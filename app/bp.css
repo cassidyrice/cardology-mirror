@@ -320,3 +320,56 @@ body {
 .bp-specimen--xl .bp-specimen-index { font-size: 40px; top: 14px; left: 16px; }
 .bp-specimen--xl .bp-specimen-index.is-flipped { top: auto; left: auto; bottom: 14px; right: 16px; }
 .shell-stage-pair .bp-specimen--xl .bp-specimen-index { font-size: 28px; }
+
+/* ---------- ask box under the home result (audit 2026-12-03) ---------- */
+.bp-ask { display: flex; flex-direction: column; gap: var(--space-sm); border-color: var(--red); }
+.bp-ask-lead { margin: 0; font-size: var(--step-lead); line-height: 1.35; color: var(--ink); }
+.bp-ask-chips { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin: 0; padding: 0; list-style: none; }
+.bp-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: var(--step-small);
+  text-decoration: none;
+  background: var(--paper);
+}
+.bp-chip:hover, .bp-chip:focus-visible { border-color: var(--red); color: var(--red); }
+.bp-ask-go { align-self: flex-start; }
+.bp-ask-fine { margin: 0; }
+
+/* ---------- app section: copy + drawn phone (audit 2026-12-03) ---------- */
+.bp-readings .offer-menu.bp-app { max-width: 64rem; }
+.bp-app-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); gap: var(--space-2xl); align-items: start; }
+.bp-app-name, .bp-app-name:hover { text-decoration: none; color: var(--ink); }
+.bp-app-uses { margin: var(--space-md) 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--space-sm); max-width: 40ch; }
+.bp-app-uses strong { font-weight: 600; }
+.bp-phone { margin: 0; display: flex; flex-direction: column; gap: var(--space-xs); }
+.bp-phone-frame {
+  display: flex;
+  flex-direction: column;
+  min-height: 26rem;
+  border: 1px solid var(--ink);
+  border-radius: 28px;
+  background: var(--paper);
+  padding: var(--space-md);
+  gap: var(--space-sm);
+}
+.bp-phone-top { display: flex; justify-content: space-between; gap: var(--space-sm); font-size: var(--step-small); border-bottom: 1px solid var(--line-strong, var(--ink)); padding-bottom: var(--space-xs); }
+.bp-phone-top .bp-mono { color: var(--red); }
+.bp-phone-log { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: var(--space-sm); }
+.bp-bubble { margin: 0; padding: 0.6rem 0.8rem; border: 1px solid var(--ink); border-radius: 14px 14px 14px 4px; font-size: var(--step-small); line-height: 1.4; max-width: 92%; background: var(--paper); }
+.bp-bubble--me { align-self: flex-end; border-radius: 14px 14px 4px 14px; background: var(--ink); color: var(--paper); }
+.bp-phone-input { border: 1px solid var(--ink-faint); border-radius: 999px; padding: 0.5rem 0.9rem; color: var(--ink-faint); font-size: var(--step-small); }
+.bp-split--solo { grid-template-columns: minmax(0, 1fr); }
+.bp-fold { margin-top: var(--space-xl); }
+.bp-fold > summary { cursor: pointer; display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.bp-fold[open] > summary { margin-bottom: var(--space-lg); }
+.bp-cta-fine { margin: 0; }
+@media (max-width: 60rem) {
+  .bp-app-row { grid-template-columns: minmax(0, 1fr); }
+  .bp-phone { max-width: 22rem; }
+}
