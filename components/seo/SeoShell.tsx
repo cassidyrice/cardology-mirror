@@ -2,6 +2,7 @@ import { CardSpecimen } from "@/components/bp/CardSpecimen";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { AnalogAlgorithmVideo } from "@/components/seo/AnalogAlgorithmVideo";
 import { SiteFooter } from "@/components/seo/SiteFooter";
 import { SiteHeader } from "@/components/seo/SiteHeader";
 import {
@@ -71,6 +72,7 @@ export function SeoShell({
       </main>
 
       <div className={`relative mx-auto w-full px-5 pb-16 sm:px-8 lg:px-12 ${stage ? "max-w-[var(--container)]" : "max-w-5xl"}`}>
+        <AnalogAlgorithmVideo />
         <SiteFooter bare />
       </div>
     </div>
