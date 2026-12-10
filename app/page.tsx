@@ -195,15 +195,15 @@ export default function Home() {
                 <iframe
                   className="h-full w-full"
                   src="https://www.youtube-nocookie.com/embed/bcA9H7HbZ1U"
-                  title="Birth Cards Deep Dive"
+                  title="Birth Cards: Full Breakdown"
                   loading="lazy"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen
                 />
               </div>
               <div className="p-4">
-                <span className="bp-label bp-red">03 · Deep Dive</span>
-                <h3 className="mt-1 text-base font-bold text-[#0E0E10]">Birth Cards Deep Dive</h3>
+                <span className="bp-label bp-red">03 · Birth Cards</span>
+                <h3 className="mt-1 text-base font-bold text-[#0E0E10]">Birth Cards: Full Breakdown</h3>
                 <p className="mt-1 text-sm text-black/65">
                   A complete look at Birth Cards, shadows, sweet spots, and how to read your own blueprint.
                 </p>
