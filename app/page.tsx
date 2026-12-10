@@ -79,6 +79,65 @@ export default function Home() {
           <ManualReadingOffers />
         </section>
 
+        <section id="how-it-works" className="bp-section" aria-labelledby="home-find-birth-card">
+          <div className="bp-rule-head">
+            <span className="bp-label">How it works</span>
+          </div>
+          <div className="bp-split bp-split--solo">
+            <div className="bp-split-copy">
+              <h2 id="home-find-birth-card" className="bp-h2">
+                How do I find my birth card?
+              </h2>
+              <p>
+                Your birthday maps to one playing card in a 52-card deck. It is a fixed mirror, not a prediction:
+                the same date always gives the same card. Month and day set the card; your birth year adds the
+                timing, seven 52-day planetary periods that start on each birthday.
+              </p>
+              <p className="bp-formula">
+                <span className="bp-label">Solar value</span>
+                <span className="bp-mono">55 − (2 × month + day)</span>
+              </p>
+              <p className="bp-quiet bp-mono">
+                Dec 13 → 55 − (24 + 13) = 18 → 18th card → <span className="bp-red">5 of Clubs</span>
+              </p>
+              <Link href="/methodology">Check the math</Link>
+            </div>
+          </div>
+
+          <details className="bp-fold">
+            <summary>
+              <span>The four suits and the seven periods</span>
+            </summary>
+            <ul className="bp-deck" aria-label="The four suits and the Joker">
+              {SUITS.map((s) => (
+                <li key={s.suit}>
+                  <span className="bp-label">{s.range}</span>
+                  <Gem suit={s.suit} size={48} />
+                  <span className="bp-deck-name">{s.name}</span>
+                  <span className="bp-quiet">{s.theme}</span>
+                </li>
+              ))}
+              <li>
+                <span className="bp-label">00</span>
+                <span className="bp-deck-joker" aria-hidden="true">★</span>
+                <span className="bp-deck-name">Joker</span>
+                <span className="bp-quiet">December 31 only</span>
+              </li>
+            </ul>
+
+            <ol className="bp-periods" aria-label="The seven periods of a year">
+            {PLANET_ORDER.map((planet, i) => (
+              <li key={planet}>
+                <PlanetGlyph planet={planet} size={26} />
+                <span className="bp-deck-name">{planet}</span>
+                <span className="bp-quiet">{PERIOD_THEME[planet]}</span>
+                <span className="bp-label">Day {String(i * 52).padStart(3, "0")}</span>
+              </li>
+            ))}
+            </ol>
+          </details>
+        </section>
+
         <section id="watch-the-system" className="bp-section" aria-labelledby="home-videos-title">
           <div className="bp-rule-head">
             <span className="bp-label">Watch the system · full videos</span>
@@ -153,64 +212,6 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="how-it-works" className="bp-section" aria-labelledby="home-find-birth-card">
-          <div className="bp-rule-head">
-            <span className="bp-label">How it works</span>
-          </div>
-          <div className="bp-split bp-split--solo">
-            <div className="bp-split-copy">
-              <h2 id="home-find-birth-card" className="bp-h2">
-                How do I find my birth card?
-              </h2>
-              <p>
-                Your birthday maps to one playing card in a 52-card deck. It is a fixed mirror, not a prediction:
-                the same date always gives the same card. Month and day set the card; your birth year adds the
-                timing, seven 52-day planetary periods that start on each birthday.
-              </p>
-              <p className="bp-formula">
-                <span className="bp-label">Solar value</span>
-                <span className="bp-mono">55 − (2 × month + day)</span>
-              </p>
-              <p className="bp-quiet bp-mono">
-                Dec 13 → 55 − (24 + 13) = 18 → 18th card → <span className="bp-red">5 of Clubs</span>
-              </p>
-              <Link href="/methodology">Check the math</Link>
-            </div>
-          </div>
-
-          <details className="bp-fold">
-            <summary>
-              <span>The four suits and the seven periods</span>
-            </summary>
-            <ul className="bp-deck" aria-label="The four suits and the Joker">
-              {SUITS.map((s) => (
-                <li key={s.suit}>
-                  <span className="bp-label">{s.range}</span>
-                  <Gem suit={s.suit} size={48} />
-                  <span className="bp-deck-name">{s.name}</span>
-                  <span className="bp-quiet">{s.theme}</span>
-                </li>
-              ))}
-              <li>
-                <span className="bp-label">00</span>
-                <span className="bp-deck-joker" aria-hidden="true">★</span>
-                <span className="bp-deck-name">Joker</span>
-                <span className="bp-quiet">December 31 only</span>
-              </li>
-            </ul>
-
-            <ol className="bp-periods" aria-label="The seven periods of a year">
-            {PLANET_ORDER.map((planet, i) => (
-              <li key={planet}>
-                <PlanetGlyph planet={planet} size={26} />
-                <span className="bp-deck-name">{planet}</span>
-                <span className="bp-quiet">{PERIOD_THEME[planet]}</span>
-                <span className="bp-label">Day {String(i * 52).padStart(3, "0")}</span>
-              </li>
-            ))}
-            </ol>
-          </details>
-        </section>
 
         <section className="free" aria-labelledby="home-free-title">
           <FreeBars />
