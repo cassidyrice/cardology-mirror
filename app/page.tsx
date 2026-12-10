@@ -79,6 +79,80 @@ export default function Home() {
           <ManualReadingOffers />
         </section>
 
+        <section id="watch-the-system" className="bp-section" aria-labelledby="home-videos-title">
+          <div className="bp-rule-head">
+            <span className="bp-label">Watch the system · full videos</span>
+          </div>
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <h2 id="home-videos-title" className="bp-h2">
+              See the app and the 52-card engine.
+            </h2>
+            <a href={DAILY_APP_URL} className="bp-label underline underline-offset-4">
+              Open Card Blueprint Daily ({DAILY_APP_PRICE}) ↗
+            </a>
+          </div>
+          <div className="grid gap-6 md:grid-cols-3">
+            <article className="flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white">
+              <div className="aspect-video w-full bg-[#0E0E10]">
+                <iframe
+                  className="h-full w-full"
+                  src="https://www.youtube-nocookie.com/embed/2hofvsk4JAM"
+                  title="Card Blueprints App"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+              </div>
+              <div className="p-4">
+                <span className="bp-label bp-red">01 · The App</span>
+                <h3 className="mt-1 text-base font-bold text-[#0E0E10]">Card Blueprints App</h3>
+                <p className="mt-1 text-sm text-black/65">
+                  Full walkthrough of your daily card, 52-day chapters, family map, and AI companion.
+                </p>
+              </div>
+            </article>
+            <article className="flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white">
+              <div className="aspect-video w-full bg-[#0E0E10]">
+                <video
+                  className="h-full w-full object-contain"
+                  controls
+                  playsInline
+                  preload="metadata"
+                  poster="/videos/the-analog-algorithm-poster.png"
+                >
+                  <source src="/videos/the-analog-algorithm.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <div className="p-4">
+                <span className="bp-label bp-red">02 · The Engine</span>
+                <h3 className="mt-1 text-base font-bold text-[#0E0E10]">The Analog Algorithm</h3>
+                <p className="mt-1 text-sm text-black/65">
+                  How the 52-card matrix, 90-year spreads, and five simultaneous timescales fit together.
+                </p>
+              </div>
+            </article>
+            <article className="flex flex-col overflow-hidden rounded-xl border border-black/10 bg-white">
+              <div className="aspect-video w-full bg-[#0E0E10]">
+                <iframe
+                  className="h-full w-full"
+                  src="https://www.youtube-nocookie.com/embed/bcA9H7HbZ1U"
+                  title="Birth Cards Deep Dive"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+              </div>
+              <div className="p-4">
+                <span className="bp-label bp-red">03 · Deep Dive</span>
+                <h3 className="mt-1 text-base font-bold text-[#0E0E10]">Birth Cards Deep Dive</h3>
+                <p className="mt-1 text-sm text-black/65">
+                  A complete look at Birth Cards, shadows, sweet spots, and how to read your own blueprint.
+                </p>
+              </div>
+            </article>
+          </div>
+        </section>
+
         <section id="how-it-works" className="bp-section" aria-labelledby="home-find-birth-card">
           <div className="bp-rule-head">
             <span className="bp-label">How it works</span>

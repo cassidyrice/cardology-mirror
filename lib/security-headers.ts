@@ -31,7 +31,7 @@ export const SECURITY_HEADERS: ReadonlyArray<readonly [string, string]> = [
       "connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://www.googletagmanager.com https://challenges.cloudflare.com https://*.posthog.com https://api.stripe.com https://r.stripe.com https://m.stripe.network https://checkout.stripe.com https://q.stripe.com",
       "img-src 'self' data: https://img.youtube.com https://i.ytimg.com https://www.google-analytics.com https://www.googletagmanager.com https://*.posthog.com https://*.stripe.com",
       "worker-src 'self' blob: data:",
-      "frame-src https://challenges.cloudflare.com https://js.stripe.com https://*.js.stripe.com https://hooks.stripe.com https://checkout.stripe.com",
+      "frame-src https://challenges.cloudflare.com https://js.stripe.com https://*.js.stripe.com https://hooks.stripe.com https://checkout.stripe.com https://www.youtube-nocookie.com https://www.youtube.com",
       "style-src 'self' 'unsafe-inline'",
       `report-uri ${CSP_REPORT_PATH}`,
     ].join("; "),
