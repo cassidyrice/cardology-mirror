@@ -16,7 +16,7 @@ export function BornOnPageView({ page, slug }: { page: BornOnPage; slug?: string
       ? <StageCard slug="joker" label="The Joker" />
       : undefined;
   return (
-    <SeoShell stage={stage}>
+    <SeoShell stage={stage} pageGroup="birthday_page">
       {page.jsonld ? (
         <script
           type="application/ld+json"

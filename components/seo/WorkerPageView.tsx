@@ -24,7 +24,7 @@ export function WorkerPageView({
       </div>
     ) : undefined;
   return (
-    <SeoShell stage={stage}>
+    <SeoShell stage={stage} pageGroup={kind === "compatibility" ? "pair_page" : "tool_page"}>
       {page.jsonld ? (
         <script
           type="application/ld+json"

@@ -203,7 +203,7 @@ function CardMeaningPage({ card }: { card: CardSeo }) {
         </Link>
       </p>
       <ShadowLayer code={card.code} />
-      <OfferCta className="mt-8" />
+      <OfferCta className="mt-8" utmCampaign="card_page" />
 
       <Section title="When it shows up in a reading">
         <p>{generalReadingText(card)}</p>

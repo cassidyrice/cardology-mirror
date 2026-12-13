@@ -61,8 +61,8 @@ export function SiteFooter({ bare = false }: { bare?: boolean }) {
   return (
     <footer className={bare ? "site-footer is-bare" : "site-footer"}>
       <div className="site-footer-inner">
-        <Link href="/" aria-label="card blueprints home" className="footer-mast">
-          card blueprints
+        <Link href="/" aria-label="Card Blueprints home" className="footer-mast">
+          Card Blueprints
         </Link>
         <nav aria-label="Core">
           <ul className="footer-core">
@@ -133,11 +133,6 @@ export function SiteFooter({ bare = false }: { bare?: boolean }) {
                     </a>
                   </li>
                 ))}
-                <li>
-                  <Link href="/my-purchases" rel="nofollow">
-                    My purchases
-                  </Link>
-                </li>
               </ul>
             </div>
             <div>

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, type KeyboardEvent, type MouseEvent } from "react";
 
 import { trackClientFunnelEvent } from "@/components/analytics/AnalyticsCapture";
-import { DAILY_APP_URL } from "@/lib/daily-app";
+import { dailyAppUtmUrl } from "@/lib/daily-app";
 import { READINGS_NAV } from "@/lib/readings-nav";
 import {
   BIRTHDAY_DIRECTORY_PATH,
@@ -58,9 +58,16 @@ export const LIBRARY_DROPDOWN_SECTIONS = [
 ] as const;
 
 /** One red button straight to the app, on every screen size (audit 2026-12-03). */
-function TryAppLink({ placement }: { placement: string }) {
+function TryAppLink({ placement }: { placement: "header-desktop" | "header-mobile" }) {
+  const utmContent = placement === "header-mobile" ? "header_mobile" : "header_desktop";
   return (
-    <a href={DAILY_APP_URL} className="blueprint-try-app" data-try-app data-daily-app-link data-placement={placement}>
+    <a
+      href={dailyAppUtmUrl("nav", utmContent)}
+      className="blueprint-try-app"
+      data-try-app
+      data-daily-app-link
+      data-placement={placement}
+    >
       Try the app
     </a>
   );
@@ -230,10 +237,6 @@ export function SiteHeader() {
                 ))}
               </div>
               <Link href="/faq">Questions &amp; answers</Link>
-              <Link href="/contact">Contact Cass</Link>
-              <Link href="/my-purchases" rel="nofollow">
-                My purchases
-              </Link>
             </nav>
           </details>
           </div>

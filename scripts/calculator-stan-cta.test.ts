@@ -5,15 +5,41 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { StanReadingCta } from "../components/seo/StanReadingCta";
 import { READINGS_NAV } from "../lib/readings-nav";
 
-test("calculator result CTA links to Card Blueprint Daily, the $20/month app", () => {
+test("default StanReadingCta links to Card Blueprint Daily with UTM tags", () => {
   const html = renderToStaticMarkup(createElement(StanReadingCta));
   expect(html).toContain("$20/month");
   expect(html).toContain("Card Blueprint Daily");
-  expect(html).toContain('href="https://app.cardblueprints.com"');
+  expect(html).toContain(
+    'href="https://app.cardblueprints.com/?utm_source=cardblueprints&amp;utm_medium=site&amp;utm_campaign=tool_page&amp;utm_content=result"',
+  );
   expect(html).not.toContain("data-open-question-track");
   expect(html).not.toMatch(/\$26|\$39|\$99/);
   expect(html).not.toMatch(/<h[1-6]/);
   expect(html).not.toContain("stan.store");
+});
+
+test("calculator result pitch block renders personalized card copy, variants, Joker override, and UTM tags", () => {
+  const htmlA = renderToStaticMarkup(
+    createElement(StanReadingCta, {
+      calculatorCard: { cardName: "8 of Diamonds", variant: "a" },
+    }),
+  );
+  expect(htmlA).toContain("Your 8 of Diamonds, day by day");
+  expect(htmlA).toContain("See my 8 of Diamonds in the app");
+  expect(htmlA).toContain("Free account. The daily AI companion is $20/month.");
+  expect(htmlA).toContain("The Analog Algorithm Video Course (6 free lessons)");
+  expect(htmlA).toContain("data-skip-handoff");
+  expect(htmlA).toContain("utm_campaign=calculator_result&amp;utm_content=headline_a");
+  expect(htmlA).toContain("utm_campaign=calculator_result&amp;utm_content=course_link");
+  expect(htmlA).not.toMatch(/<h[1-6]/);
+
+  const htmlJoker = renderToStaticMarkup(
+    createElement(StanReadingCta, {
+      calculatorCard: { cardName: "The Joker", isJoker: true, variant: "b" },
+    }),
+  );
+  expect(htmlJoker).toContain("The Joker, day by day");
+  expect(htmlJoker).toContain("See The Joker in the app");
 });
 
 test("zero stan.store URLs remain anywhere in app, components, or lib", () => {

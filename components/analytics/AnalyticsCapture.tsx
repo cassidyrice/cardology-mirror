@@ -97,6 +97,7 @@ export function AnalyticsCapture() {
       sendEvent("app_link_clicked", {
         placement: link.dataset.placement || "unlabelled",
       });
+      if (link.hasAttribute("data-skip-handoff")) return;
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       if (link.target && link.target !== "_self") return;
       if (openAppWithBirthday(link.dataset.question || "")) event.preventDefault();

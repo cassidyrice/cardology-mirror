@@ -265,7 +265,12 @@ export function Reveal({ reveal, birthdate, onReset }: RevealProps) {
 
       {!isJoker && secondCode !== "Joker" ? (
         <div className="verdict-offer" {...rise()}>
-          <DailyAppCta placement="home-reveal-inline" withPartner={Boolean(secondReveal)} />
+          <DailyAppCta
+            placement="home-reveal-inline"
+            withPartner={Boolean(secondReveal)}
+            utmCampaign="home"
+            utmContent="reveal_inline"
+          />
         </div>
       ) : null}
 

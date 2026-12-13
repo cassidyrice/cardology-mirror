@@ -1,6 +1,6 @@
-import { DAILY_APP_PRICE, DAILY_APP_URL } from "@/lib/daily-app";
+import { DAILY_APP_PRICE, dailyAppUtmUrl } from "@/lib/daily-app";
 
-export function AnalogAlgorithmVideo() {
+export function AnalogAlgorithmVideo({ utmCampaign = "tool_page" }: { utmCampaign?: string }) {
   return (
     <section
       aria-labelledby="analog-algo-video-heading"
@@ -35,7 +35,7 @@ export function AnalogAlgorithmVideo() {
               See how the 52-card matrix, 90-year spreads, and five simultaneous timescales map out your cards.
             </p>
             <a
-              href={DAILY_APP_URL}
+              href={dailyAppUtmUrl(utmCampaign, "video_block")}
               data-daily-app-link
               data-placement="seo-analog-video"
               className="mt-1 inline-flex w-fit items-center rounded-lg bg-[#0E0E10] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#B30D29]"

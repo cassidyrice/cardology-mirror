@@ -118,7 +118,12 @@ export default function CompatibilityCalculatorPage() {
       <CompatibilityCalculator />
 
       <div className="my-8">
-        <DailyAppCta placement="compat-calculator-inline" withPartner />
+        <DailyAppCta
+          placement="compat-calculator-inline"
+          withPartner
+          utmCampaign="compat_calculator"
+          utmContent="inline"
+        />
       </div>
 
       <section className="compat-panel" aria-label="Quick answer">
@@ -234,7 +239,7 @@ export default function CompatibilityCalculatorPage() {
       </section>
 
       <section aria-label="Next step">
-      <StanReadingCta />
+      <StanReadingCta utmCampaign="compat_calculator" utmContent="result" />
       </section>
       </div>
     </SeoShell>

@@ -5,10 +5,11 @@ import { BlueprintHero } from "@/components/bp/BlueprintHero";
 import { Gem, type GemSuit } from "@/components/bp/Gem";
 import { PlanetGlyph } from "@/components/bp/PlanetGlyph";
 import { FreeBars } from "@/components/home/FreeBars";
+import { TestimonialsSection } from "@/components/home/TestimonialsSection";
 import { ManualReadingOffers } from "@/components/offers/ManualReadingOffers";
 import { SiteFooter } from "@/components/seo/SiteFooter";
 import { SiteHeader } from "@/components/seo/SiteHeader";
-import { DAILY_APP_PRICE, DAILY_APP_URL } from "@/lib/daily-app";
+import { DAILY_APP_PRICE, dailyAppUtmUrl } from "@/lib/daily-app";
 import { PLANET_ORDER, type PlanetName } from "@/lib/types";
 
 import "./landing.css";
@@ -79,6 +80,8 @@ export default function Home() {
           <ManualReadingOffers />
         </section>
 
+        <TestimonialsSection />
+
         <section id="how-it-works" className="bp-section" aria-labelledby="home-find-birth-card">
           <div className="bp-rule-head">
             <span className="bp-label">How it works</span>
@@ -146,7 +149,7 @@ export default function Home() {
             <h2 id="home-videos-title" className="bp-h2">
               See the app and the 52-card engine.
             </h2>
-            <a href={DAILY_APP_URL} className="bp-label underline underline-offset-4">
+            <a href={dailyAppUtmUrl("home", "analog_section")} className="bp-label underline underline-offset-4">
               Open Card Blueprint Daily ({DAILY_APP_PRICE}) ↗
             </a>
           </div>
@@ -231,7 +234,12 @@ export default function Home() {
               <a href="#home-birthdate" className="bp-button">
                 Find my card
               </a>
-              <a href={DAILY_APP_URL} data-daily-app-link data-placement="home-bottom-cta" className="bp-button bp-button--line">
+              <a
+                href={dailyAppUtmUrl("home", "bottom_cta")}
+                data-daily-app-link
+                data-placement="home-bottom-cta"
+                className="bp-button bp-button--line"
+              >
                 Start free in the app
               </a>
             </div>

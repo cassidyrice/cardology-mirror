@@ -6,7 +6,7 @@ import { useMemo, useRef } from "react";
 import { trackClientFunnelEventOnce } from "@/components/analytics/AnalyticsCapture";
 import { buildCycle } from "@/components/timing/cycle";
 import { birthCardSlug } from "@/lib/birth-card-calculator";
-import { DAILY_APP_NAME, DAILY_APP_PRICE, DAILY_APP_URL } from "@/lib/daily-app";
+import { DAILY_APP_NAME, DAILY_APP_PRICE, dailyAppUtmUrl } from "@/lib/daily-app";
 import { parseCard, todayISO } from "@/lib/cards";
 import { buildReading } from "@/lib/reading";
 import type { PlanetName } from "@/lib/types";
@@ -137,8 +137,8 @@ export function BlueprintHero() {
           Your birthday is a playing card. <span className="bp-red">Find yours.</span>
         </h1>
         <p className="bp-lead">
-          See your card, what drives you and what this stretch of your year is asking of you. A lens for
-          reflection, not a prediction.
+          Discover the playing card tied to your birthday, what naturally drives you, and what this stretch of your
+          year is inviting you to notice—a warm, grounded lens for self-reflection, not a prediction.
         </p>
         <div className="bp-panel bp-reg">
           <BirthdayField
@@ -148,6 +148,37 @@ export function BlueprintHero() {
             onValid={onValid}
             hint="Your card appears as soon as the date is complete. It stays in this tab."
           />
+        </div>
+        <div className="bp-offer-strip site-app-home-card" aria-label="Card Blueprint Daily app">
+          <div className="bp-offer-strip-copy">
+            <span className="bp-label bp-red">Card Blueprint Daily · {DAILY_APP_PRICE}</span>
+            <p className="bp-offer-strip-meta">
+              Your birth card, 90-spread math, Lifetime Karma shadow work, and daily AI companion.
+            </p>
+            <a
+              href={dailyAppUtmUrl("home", "hero_offer_strip")}
+              className="site-app-hero-btn"
+              data-daily-app-link
+              data-placement="home-hero-offer-strip"
+            >
+              Open {DAILY_APP_NAME} ↗
+            </a>
+          </div>
+          <a
+            href={dailyAppUtmUrl("home", "hero_app_preview")}
+            data-daily-app-link
+            data-placement="home-hero-app-preview"
+            className="site-app-hero-frame site-app-hero-frame--compact"
+            aria-label="Preview Card Blueprint Daily app"
+          >
+            <img
+              src="/images/app-dashboard.png"
+              alt="Card Blueprint Daily app preview"
+              className="site-app-hero-img"
+              loading="eager"
+              decoding="async"
+            />
+          </a>
         </div>
       </div>
 
@@ -222,7 +253,7 @@ export function BlueprintHero() {
                   {askQuestions(readout.planet, readout.periodEnds).map((question) => (
                     <li key={question}>
                       <a
-                        href={DAILY_APP_URL}
+                        href={dailyAppUtmUrl("home", "result_ask")}
                         className="bp-chip"
                         data-daily-app-link
                         data-placement="home-result-ask"
@@ -234,7 +265,7 @@ export function BlueprintHero() {
                   ))}
                 </ul>
                 <a
-                  href={DAILY_APP_URL}
+                  href={dailyAppUtmUrl("home", "result_ask_button")}
                   className="bp-button bp-ask-go"
                   data-daily-app-link
                   data-placement="home-result-ask-button"

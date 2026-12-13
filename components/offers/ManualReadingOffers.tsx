@@ -1,4 +1,4 @@
-import { DAILY_APP_NAME, DAILY_APP_URL } from "@/lib/daily-app";
+import { DAILY_APP_NAME, dailyAppUtmUrl } from "@/lib/daily-app";
 import {
   DAILY_APP_FREE_LINE,
   READINGS_NAV,
@@ -13,27 +13,33 @@ const USES: Array<{ name: string; line: string }> = [
   { name: "Your people", line: "Add their birthdays and see the days your cards collide." },
 ];
 
-/** A drawn phone with one sample exchange, so visitors can picture the app. Sample wording, labelled as such. */
-function PhoneExample() {
+/** Real app preview media slot: screenshot placeholder (/images/app-dashboard.png) with room for an optional short looping video. */
+function AppPreviewMedia() {
   return (
-    <figure className="bp-phone">
-      <figcaption className="bp-label">Example conversation</figcaption>
-      <div className="bp-phone-frame">
-        <div className="bp-phone-top" aria-hidden="true">
-          <span>{DAILY_APP_NAME}</span>
-          <span className="bp-mono">Mars period</span>
-        </div>
-        <div className="bp-phone-log">
-          <p className="bp-bubble bp-bubble--me">
-            My coworker keeps taking credit for my work. Do I bring it up this week?
-          </p>
-          <p className="bp-bubble">
-            You&rsquo;re in your Mars period, the stretch for drive, effort and conflict, so this feels louder
-            than it is. Bring it up. Use facts and one example, not a list. Say it in person, not by email.
-          </p>
-        </div>
-        <div className="bp-phone-input" aria-hidden="true">Ask anything&hellip;</div>
+    <figure className="bp-app-media">
+      <figcaption className="bp-label">Inside {DAILY_APP_NAME}</figcaption>
+      <div className="bp-app-media-frame">
+        <img
+          src="/images/app-dashboard.png"
+          alt="Card Blueprint Daily app dashboard showing your birth card, active 52-day period, and daily AI companion"
+          className="bp-app-screenshot"
+          loading="lazy"
+        />
+        {/* Optional short looping video slot: replace/enable once a short loop MP4 is added at /videos/app-dashboard-loop.mp4
+        <video
+          className="bp-app-loop-video"
+          autoPlay
+          loop
+          muted
+          playsInline
+          poster="/images/app-dashboard.png"
+          aria-label="Short walkthrough of Card Blueprint Daily"
+        >
+          <source src="/videos/app-dashboard-loop.mp4" type="video/mp4" />
+        </video>
+        */}
       </div>
+      <div className="bp-app-video-slot" data-optional-video-slot="true" hidden />
     </figure>
   );
 }
@@ -61,7 +67,7 @@ export function ManualReadingOffers() {
                 </ul>
                 <div className="offer-actions">
                   <a
-                    href={DAILY_APP_URL}
+                    href={dailyAppUtmUrl("home", "offer_row")}
                     data-daily-app-link
                     data-placement={`offer-row-${offer.id}`}
                     className="accent-button offer-order"
@@ -74,7 +80,7 @@ export function ManualReadingOffers() {
                 </div>
                 <p className="offer-delivery">{DAILY_APP_FREE_LINE}</p>
               </div>
-              <PhoneExample />
+              <AppPreviewMedia />
             </div>
           ))}
         </section>

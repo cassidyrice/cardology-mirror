@@ -249,7 +249,7 @@ export default async function BlogPostPage({
           <FaqList faqs={post.faqs} />
         </section>
 
-        <OfferCta className="mt-12" />
+        <OfferCta className="mt-12" utmCampaign="blog_page" />
 
         <section className="mt-12 grid gap-4 lg:grid-cols-[0.85fr_1.15fr]">
           <div className="card-surface rounded-2xl p-5">

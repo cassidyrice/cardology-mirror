@@ -3,8 +3,10 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { AnalogAlgorithmVideo } from "@/components/seo/AnalogAlgorithmVideo";
+import { AppHeroBanner } from "@/components/seo/AppHeroBanner";
 import { SiteFooter } from "@/components/seo/SiteFooter";
 import { SiteHeader } from "@/components/seo/SiteHeader";
+import { pageGroupCampaignFromPath } from "@/lib/daily-app";
 import {
   buildBreadcrumbJsonLd,
   serializeJsonLdForHtml,
@@ -19,19 +21,25 @@ export function SeoShell({
   children,
   crumb,
   stage,
+  pageGroup,
 }: {
   children: ReactNode;
   crumb?: { label: string; href: string }[];
   /** The page's card (or pair), pinned in a rail at the right on desktop. */
   stage?: ReactNode;
+  /** Optional explicit UTM campaign group for the bottom AnalogAlgorithmVideo CTA. */
+  pageGroup?: string;
 }) {
   const breadcrumbJsonLd = buildBreadcrumbJsonLd(
     crumb?.map(({ label, href }) => ({ name: label, href })) ?? [],
   );
+  const lastCrumbHref = crumb && crumb.length > 0 ? crumb[crumb.length - 1]?.href : "/tool";
+  const videoCampaign = pageGroup ?? pageGroupCampaignFromPath(lastCrumbHref);
 
   return (
     <div className="paper-shell landing-oracle relative min-h-dvh bg-brand-paper text-brand-ink">
       <SiteHeader />
+      <AppHeroBanner utmCampaign={videoCampaign} />
 
       <main
         id="main-content"
@@ -72,7 +80,7 @@ export function SeoShell({
       </main>
 
       <div className={`relative mx-auto w-full px-5 pb-16 sm:px-8 lg:px-12 ${stage ? "max-w-[var(--container)]" : "max-w-5xl"}`}>
-        <AnalogAlgorithmVideo />
+        <AnalogAlgorithmVideo utmCampaign={videoCampaign} />
         <SiteFooter bare />
       </div>
     </div>

@@ -353,7 +353,7 @@ function PairResult({
           Read the compatibility guide. All of it
         </Link>
       </div>
-      <OfferCta />
+      <OfferCta utmCampaign="compat_calculator" />
     </div>
   );
 }

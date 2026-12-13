@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { OfferCta } from "@/components/seo/OfferCta";
 import { SeoShell } from "@/components/seo/SeoShell";
 import { Kicker } from "@/components/ui";
+import { pageGroupCampaignFromPath } from "@/lib/daily-app";
 import { SITE_NAME, abs } from "@/lib/site";
 
 export function AppFeaturePage({
@@ -91,7 +92,7 @@ export function AppFeaturePage({
         {children}
       </section>
 
-      {showOffer ? <OfferCta className="mt-10" /> : null}
+      {showOffer ? <OfferCta className="mt-10" utmCampaign={pageGroupCampaignFromPath(canonicalPath)} /> : null}
     </SeoShell>
   );
 }

@@ -141,24 +141,24 @@ export const FAQ_SECTIONS: readonly FaqSection[] = [
   },
   {
     id: "products",
-    title: "Personal readings and support",
+    title: "Card Blueprint Daily and support",
     items: [
       {
         id: "personal-readings",
         question: "What do you sell?",
-        answer: "One thing: Card Blueprint Daily, an app for $20 a month. It knows today's card, your week, your 52-day period and your year, and answers up to 40 questions a day from that exact spread. Add the people who matter and it flags the days your cards meet theirs. Answers are written by AI from the Card Blueprints engine and card text. Cancel anytime from inside the app. The $99 Card Blueprint Reading is no longer sold; past orders are still honored.",
+        answer: "One thing: Card Blueprint Daily, an app for $20 a month. It knows today's card, your week, your 52-day period and your year, and answers up to 40 questions a day from that exact spread. Add the people who matter and it flags the days your cards meet theirs. Answers are written by AI from the Card Blueprints engine and card text. Cancel anytime from inside the app.",
         links: READINGS_NAV.map(reading => ({ href: reading.href, label: `${reading.title} · ${reading.price}` })),
       },
       {
         id: "personal-reading-follow-up",
-        question: "How does delivery work after I order a reading?",
-        answer: `${READING_FOLLOW_UP} ${READING_RESPONSE_TIME} If you need to correct a birth date or ask a question about your order, reply directly or email ${READING_SUPPORT_EMAIL}.`,
-        links: [{ href: "/contact", label: "Reading support" }],
+        question: "How does Card Blueprint Daily work after I sign up?",
+        answer: `Enter your birthday at app.cardblueprints.com to unlock your daily card, active 52-day period, and 2 free sample AI questions before subscribing. ${READING_RESPONSE_TIME} If you have questions about your account or spread, email ${READING_SUPPORT_EMAIL}.`,
+        links: [{ href: "/contact", label: "App support" }],
       },
       {
         id: "order-help",
         question: "How do I get help with an order or a past purchase?",
-        answer: `For order administration, refunds, delivery issues, or corrections, email ${CONTACT_EMAIL} and include the purchase email. Questions about Card Blueprint Daily or a past reading go to ${READING_SUPPORT_EMAIL}. ${READING_RESPONSE_TIME}`,
+        answer: `For order administration, refunds, delivery issues, or corrections, email ${CONTACT_EMAIL} and include the purchase email. Questions about Card Blueprint Daily or a past reading go to ${READING_SUPPORT_EMAIL}. ${READING_RESPONSE_TIME} The $99 Card Blueprint Reading is no longer sold; past orders are still honored.`,
         links: [
           { href: "/contact", label: "Contact" },
           { href: "/refund-policy", label: "Refund policy" },

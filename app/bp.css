@@ -5,13 +5,7 @@
 
 body {
   background-color: var(--paper);
-  background-image:
-    linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px),
-    linear-gradient(to right, var(--grid-minor) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-minor) 1px, transparent 1px);
-  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
-  background-position: -1px -1px;
+  background-image: none;
 }
 
 /* ---------- type ---------- */
@@ -53,34 +47,19 @@ body {
   border: 1px solid var(--ink);
   padding: var(--space-lg);
 }
-/* Registration marks: four corner brackets drawn just outside the box. */
+/* Clean hairline border without decorative corner brackets. */
 .bp-reg { position: relative; }
-.bp-reg::before {
-  content: "";
-  position: absolute;
-  inset: -7px;
-  pointer-events: none;
-  --m: var(--ink);
-  background:
-    linear-gradient(var(--m), var(--m)) top left / 14px 1px no-repeat,
-    linear-gradient(var(--m), var(--m)) top left / 1px 14px no-repeat,
-    linear-gradient(var(--m), var(--m)) top right / 14px 1px no-repeat,
-    linear-gradient(var(--m), var(--m)) top right / 1px 14px no-repeat,
-    linear-gradient(var(--m), var(--m)) bottom left / 14px 1px no-repeat,
-    linear-gradient(var(--m), var(--m)) bottom left / 1px 14px no-repeat,
-    linear-gradient(var(--m), var(--m)) bottom right / 14px 1px no-repeat,
-    linear-gradient(var(--m), var(--m)) bottom right / 1px 14px no-repeat;
-}
+.bp-reg::before { content: none; }
 
-/* Section head: a mono label followed by a ruler with 24px ticks. */
+/* Section head: a mono label followed by a single clean 1px hairline. */
 .bp-rule-head { display: flex; align-items: center; gap: var(--space-md); margin-bottom: var(--space-lg); }
 .bp-rule-head > .bp-label { flex: none; color: var(--ink); }
 .bp-rule-head::after {
   content: "";
   flex: 1 1 auto;
-  height: 9px;
-  border-top: 1px solid var(--ink);
-  background: repeating-linear-gradient(to right, var(--ink) 0 1px, transparent 1px 24px) top left / 100% 6px no-repeat;
+  height: 1px;
+  border-top: 1px solid var(--line);
+  background: none;
 }
 
 .bp-section {
@@ -372,4 +351,76 @@ body {
 @media (max-width: 60rem) {
   .bp-app-row { grid-template-columns: minmax(0, 1fr); }
   .bp-phone { max-width: 22rem; }
+}
+
+/* ---------- compact hero offer strip + app screenshot slot + testimonials ---------- */
+.bp-offer-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm) var(--space-md);
+  max-width: 30rem;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--ink);
+  background: var(--paper);
+}
+.bp-offer-strip-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+.bp-offer-strip-meta {
+  margin: 0;
+  font-size: var(--step-small);
+  line-height: 1.4;
+  color: var(--ink);
+}
+.bp-offer-strip-cta {
+  white-space: nowrap;
+}
+.bp-app-media {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  width: 100%;
+}
+.bp-app-media-frame {
+  border: 1px solid var(--ink);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--paper);
+}
+.bp-app-screenshot,
+.bp-app-loop-video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.bp-testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+}
+.bp-testimonial-card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+.bp-testimonial-quote {
+  margin: 0;
+  font-size: var(--step-lead);
+  line-height: 1.45;
+  color: var(--ink);
+}
+.bp-testimonial-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-size: var(--step-small);
 }

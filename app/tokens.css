@@ -19,10 +19,10 @@
 /* Hallmark · reworded "Compare with the person you're thinking about" to "Compare it with theirs" · 49a names the wrapping button */
 
 :root {
-  /* Colour: sheet and biro, in the subject's own colours (docs/design/DIRECTION.md). */
+  /* Plain 2-color + 1 signature red: pure white ground, black ink, red accent (#B30D29). */
   --paper: #ffffff;
-  --paper-deep: #f5f5f6;
-  --paper-deeper: #e9e9ec;
+  --paper-deep: #ffffff;
+  --paper-deeper: #f7f7f8;
   --ivory: #ffffff;
   --ink: #0e0e10;
   --ink-soft: #3a3a40;
@@ -43,9 +43,9 @@
   /* Red is the only colour: suit gems, the current period, focus rings, one marker per screen. */
   --red: #b30d29;
   --red-soft: #fff5f6;
-  /* Graph paper: a 24px minor grid with a 120px major grid, drawn on the page ground. */
-  --grid-minor: rgba(14, 14, 16, 0.035);
-  --grid-major: rgba(14, 14, 16, 0.07);
+  /* Graph paper removed for plain white ground. */
+  --grid-minor: transparent;
+  --grid-major: transparent;
   --board: #0e0e10;
   --board-edge: #b30d29;
 

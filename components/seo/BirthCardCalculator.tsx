@@ -1,8 +1,12 @@
 "use client";
 
-import { startTransition, useEffect, useRef, useState, type FormEvent } from "react";
+import { startTransition, useEffect, useRef, useState, type FormEvent, type RefObject } from "react";
 import Link from "next/link";
-import { StanReadingCta } from "./StanReadingCta";
+import {
+  StanReadingCta,
+  calculatorStickyHeadline,
+  type CalculatorCtaVariant,
+} from "./StanReadingCta";
 import dynamic from "next/dynamic";
 import {
   trackClientFunnelEvent,
@@ -17,6 +21,7 @@ import {
   type BirthCardReveal,
 } from "@/lib/birth-card-calculator";
 import { storeCheckoutBirthdate } from "@/lib/checkout-birthdate";
+import { dailyAppUtmUrl } from "@/lib/daily-app";
 import {
   CALCULATOR_PRIVACY_MICROCOPY,
 } from "@/lib/deep-dive";
@@ -30,6 +35,24 @@ const CurrentPeriod = dynamic(() => import("./CurrentPeriod").then((m) => m.Curr
 
 /** The card in the shell's rail follows the calculator through this event. */
 const CALC_EVENT = "cb:calculator-card";
+const CTA_VARIANT_STORAGE_KEY = "cb_calc_cta_variant_v1";
+const STICKY_DISMISSED_STORAGE_KEY = "cb_calc_sticky_dismissed_v1";
+const CTA_VARIANTS: readonly CalculatorCtaVariant[] = ["a", "b", "c"];
+
+function readOrPickSessionVariant(): CalculatorCtaVariant {
+  if (typeof window === "undefined") return "a";
+  try {
+    const existing = window.sessionStorage.getItem(CTA_VARIANT_STORAGE_KEY);
+    if (existing === "a" || existing === "b" || existing === "c") {
+      return existing;
+    }
+    const picked = CTA_VARIANTS[Math.floor(Math.random() * CTA_VARIANTS.length)] ?? "a";
+    window.sessionStorage.setItem(CTA_VARIANT_STORAGE_KEY, picked);
+    return picked;
+  } catch {
+    return "a";
+  }
+}
 
 function announceCard(birthCard: string | null) {
   if (typeof window === "undefined") return;
@@ -54,7 +77,22 @@ export function BirthCardCalculator() {
   const [date, setDate] = useState("");
   const [reveal, setReveal] = useState<BirthCardReveal | null>(null);
   const [touched, setTouched] = useState(false);
+  const [ctaVariant, setCtaVariant] = useState<CalculatorCtaVariant>("a");
+  const [stickyDismissed, setStickyDismissed] = useState(false);
+  const [stickyPastPitch, setStickyPastPitch] = useState(false);
   const dateRef = useRef<HTMLInputElement>(null);
+  const mobilePitchRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setCtaVariant(readOrPickSessionVariant());
+    try {
+      if (window.sessionStorage.getItem(STICKY_DISMISSED_STORAGE_KEY) === "1") {
+        setStickyDismissed(true);
+      }
+    } catch {
+      // Ignore storage access errors in restricted modes.
+    }
+  }, []);
 
   useEffect(() => {
     if (window.location.hash === "#bd") {
@@ -117,6 +155,67 @@ export function BirthCardCalculator() {
   }
 
   const birthCard = reveal?.result.birthCard;
+  const isJokerResult = birthCard === "Joker";
+  const resolvedCardName = birthCard
+    ? isJokerResult
+      ? "The Joker"
+      : parseCard(birthCard)?.label ?? birthCard
+    : "";
+
+  // Show the sticky mobile bar (<768px) only after the user has scrolled past
+  // the mobile result pitch block, and hide it whenever the pitch block is back on screen.
+  useEffect(() => {
+    if (!reveal || !birthCard || stickyDismissed) {
+      setStickyPastPitch(false);
+      return;
+    }
+
+    function updateVisibility() {
+      if (typeof window === "undefined" || window.innerWidth >= 768) {
+        setStickyPastPitch(false);
+        return;
+      }
+      const el = mobilePitchRef.current;
+      if (!el) {
+        setStickyPastPitch(false);
+        return;
+      }
+      const rect = el.getBoundingClientRect();
+      if (rect.height === 0) {
+        setStickyPastPitch(false);
+        return;
+      }
+      setStickyPastPitch(rect.bottom <= 0);
+    }
+
+    updateVisibility();
+    window.addEventListener("scroll", updateVisibility, { passive: true });
+    window.addEventListener("resize", updateVisibility);
+    return () => {
+      window.removeEventListener("scroll", updateVisibility);
+      window.removeEventListener("resize", updateVisibility);
+    };
+  }, [reveal, birthCard, stickyDismissed]);
+
+  const showStickyBar = Boolean(reveal && birthCard && !stickyDismissed && stickyPastPitch);
+
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    document.documentElement.toggleAttribute("data-calc-sticky-open", showStickyBar);
+    return () => {
+      document.documentElement.removeAttribute("data-calc-sticky-open");
+    };
+  }, [showStickyBar]);
+
+  function dismissStickyForSession() {
+    setStickyDismissed(true);
+    setStickyPastPitch(false);
+    try {
+      window.sessionStorage.setItem(STICKY_DISMISSED_STORAGE_KEY, "1");
+    } catch {
+      // Ignore storage access errors.
+    }
+  }
 
   return (
     <div className="calc">
@@ -124,7 +223,16 @@ export function BirthCardCalculator() {
       <div className="calc-inline-card" data-has-card={birthCard ? "true" : "false"}>
         <BirthShareHero
           birthCard={birthCard}
-          action={reveal && birthCard ? <CalculatorNextStep /> : undefined}
+          action={
+            reveal && birthCard ? (
+              <CalculatorNextStep
+                containerRef={mobilePitchRef}
+                cardName={resolvedCardName}
+                isJoker={isJokerResult}
+                variant={ctaVariant}
+              />
+            ) : undefined
+          }
         />
       </div>
 
@@ -179,14 +287,49 @@ export function BirthCardCalculator() {
           key={`${reveal.result.birthCard}|${reveal.result.rulingCards.join(",")}`}
           reveal={reveal}
           date={date}
+          ctaVariant={ctaVariant}
           onReset={() => {
             setReveal(null);
             setTouched(false);
+            setStickyPastPitch(false);
             announceCard(null);
             setTimeout(() => dateRef.current?.focus(), 0);
           }}
         />
       )}
+      {reveal && birthCard && !stickyDismissed ? (
+        <div
+          className="calc-sticky-bar"
+          data-testid="calculator-sticky-bar"
+          data-visible={showStickyBar ? "true" : "false"}
+          aria-hidden={showStickyBar ? undefined : true}
+        >
+          <p className="calc-sticky-text">
+            {calculatorStickyHeadline(resolvedCardName, isJokerResult, ctaVariant)}
+          </p>
+          <div className="calc-sticky-actions">
+            <a
+              href={dailyAppUtmUrl("calculator_result", `sticky_${ctaVariant}`)}
+              data-daily-app-link
+              data-skip-handoff
+              data-placement="calculator-sticky"
+              className="accent-button calc-sticky-btn"
+              tabIndex={showStickyBar ? undefined : -1}
+            >
+              Open the app
+            </a>
+            <button
+              type="button"
+              className="calc-sticky-dismiss"
+              aria-label="Dismiss app bar"
+              onClick={dismissStickyForSession}
+              tabIndex={showStickyBar ? undefined : -1}
+            >
+              ×
+            </button>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -212,10 +355,26 @@ export function BirthdayWorkerAnchor({
 }
 
 /** The result continues to Card Blueprint Daily or a free exercise. */
-function CalculatorNextStep() {
+function CalculatorNextStep({
+  cardName,
+  isJoker,
+  variant,
+  containerRef,
+}: {
+  cardName: string;
+  isJoker: boolean;
+  variant: CalculatorCtaVariant;
+  containerRef?: RefObject<HTMLDivElement | null>;
+}) {
   return (
-    <div className="calc-next">
-      <StanReadingCta />
+    <div className="calc-next" ref={containerRef}>
+      <StanReadingCta
+        calculatorCard={{
+          cardName,
+          isJoker,
+          variant,
+        }}
+      />
       <a href="#use-your-card" className="editorial-link">
         Try a free exercise before you screenshot this
       </a>
@@ -226,15 +385,18 @@ function CalculatorNextStep() {
 function BirthCardResultCard({
   reveal,
   date,
+  ctaVariant,
   onReset,
 }: {
   reveal: BirthCardReveal;
   date: string;
+  ctaVariant: CalculatorCtaVariant;
   onReset: () => void;
 }) {
   const { result } = reveal;
   const isJoker = result.birthCard === "Joker";
   const bc = parseCard(result.birthCard);
+  const cardName = bc?.label ?? (isJoker ? "The Joker" : result.birthCard);
   const slug = birthCardSlug(result.birthCard);
   const watchFor = slug ? (CARD_VOICE.watchFor as Record<string, string>)[slug] : undefined;
   const t = testimonialForCard(bc?.label);
@@ -263,7 +425,7 @@ function BirthCardResultCard({
         <p className="calc-watch" {...rise()}>{watchFor}</p>
       )}
       <div className="calc-desktop-next" {...rise()}>
-        <CalculatorNextStep />
+        <CalculatorNextStep cardName={cardName} isJoker={isJoker} variant={ctaVariant} />
       </div>
       <nav aria-label="What to do next" className="calc-now" {...rise()}>
         <p className="calc-now-title">Now what</p>

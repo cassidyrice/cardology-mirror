@@ -193,7 +193,7 @@ export default async function BlogPillarPage({
         <FaqList faqs={pillar.faqs} />
       </section>
 
-      <OfferCta className="mt-12" />
+      <OfferCta className="mt-12" utmCampaign="blog_page" />
     </SeoShell>
   );
 }

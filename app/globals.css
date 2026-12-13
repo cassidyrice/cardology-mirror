@@ -149,11 +149,11 @@ button, input, select, textarea { font: inherit; }
 
 /* ---------- Surfaces ---------- */
 
-/* A panel is a step in tone. No edge, no shadow, no radius. */
+/* Plain white surface framed by a crisp 1px hairline. */
 .card-surface {
-  border: 0;
+  border: 1px solid var(--line);
   border-radius: var(--radius-ui);
-  background: var(--paper-deep);
+  background: var(--paper);
   box-shadow: none;
 }
 

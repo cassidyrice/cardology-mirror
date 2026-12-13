@@ -294,7 +294,7 @@ export default function BirthCardIndex() {
         </Link>.
       </p>
 
-      <OfferCta className="mt-12" />
+      <OfferCta className="mt-12" utmCampaign="card_page" />
       </div>
     </SeoShell>
   );
