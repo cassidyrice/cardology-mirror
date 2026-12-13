@@ -1061,6 +1061,464 @@ export const CORE_BLOG_POSTS: BlogPost[] = [
       { label: "All 52 Birth Cards", href: "/birth-card" },
     ],
   },
+  {
+    slug: "astrology-and-psychology",
+    pillar: "cardology-foundations",
+    title: "Astrology and Psychology: How Birth Cards Map Personality",
+    seoTitle: "Astrology & Psychology: How Birth Cards Map Personality",
+    description:
+      "How astrology and psychology overlap — and why Cardology's 52-card system works as plain-English pattern language for personality, habits, and blind spots.",
+    dek: "People do not read astrology because they want a forecast. They read it because they want a name for the pattern they keep repeating.",
+    datePublished: "2026-12-12",
+    dateModified: "2026-12-12",
+    readTime: "7 min read",
+    keywords: [
+      "astrology psychology",
+      "psycho astrology",
+      "astro psychology",
+      "astrology and psychology",
+      "birth card personality",
+    ],
+    answer:
+      "Astrology and psychology overlap as symbolic pattern languages for personality, emotional habits, and relationship friction. Neither replaces clinical therapy. Cardology takes the same idea and compresses it into 52 fixed birth cards — four suits for life domains and thirteen ranks for behavioral movement — so you can name a repeat pattern in two minutes instead of reading a forty-page chart.",
+    sections: [
+      {
+        heading: "Why astrology and psychology keep ending up in the same room",
+        body: [
+          "Most people who search astrology psychology are not looking for a prediction about next Tuesday. They are looking for language. Why do I over-function in every relationship? Why do I freeze when money gets tight? Why do I pick the exact same argument with a different partner every two years?",
+          "Clinical psychology approaches those questions through attachment history, defense mechanisms, and cognitive habits. Symbolic systems — Western astrology, Jungian archetypes, and Cardology — approach them through structured metaphors. Different tools, same subject: what you do on autopilot when nobody is grading you.",
+        ],
+        links: [
+          { label: "What Is Cardology?", href: "/what-is-cardology" },
+          { label: "Find your birth card", href: "/birth-card-calculator" },
+        ],
+      },
+      {
+        heading: "What psychological astrology gets right (and where it gets foggy)",
+        body: [
+          "Psychological astrology shifted horoscopes away from fate and toward character. Instead of saying Saturn ruins your year, it asks where you avoid structure or over-control outcomes. That frame is useful because it hands the steering wheel back to the person reading it.",
+          "The catch is complexity. Between twelve signs, twelve houses, ten planets, and dozens of aspects, it is easy to cherry-pick whichever placement flatters you and ignore the one describing your worst habit. Too many dials makes self-deception effortless.",
+        ],
+      },
+      {
+        heading: "How Cardology works as a 52-card personality map",
+        body: [
+          "Cardology uses fixed calendar math to assign one playing card to every birthday. Four suits name the arena: Hearts for emotion and belonging, Diamonds for value and resources, Clubs for thought and communication, Spades for work, health, and endurance. Thirteen ranks name the style of movement, from Ace independence to King authority.",
+          "Every card is read as a range, not a label: balanced, under-expressed, and over-expressed. That three-part range is where the psychology lives. A Six of Hearts can look like steady loyalty or chronic over-giving. A Four of Spades can look like grounded discipline or rigid stubbornness. Same card, different level of awareness.",
+        ],
+        links: [
+          { label: "52-Card Astrology Explained", href: "/52-card-astrology-explained" },
+          { label: "Browse all 52 Birth Cards", href: "/birth-card" },
+        ],
+      },
+      {
+        heading: "Where symbolic systems stop and real psychology starts",
+        body: [
+          "A birth card or natal chart is a mirror, not a diagnosis. It can sharpen a question in your journal or surface a relationship blind spot faster than small talk. It cannot treat depression, trauma, or a clinical disorder, and any reader who hints otherwise is selling you a bad trade.",
+          "Use Cardology the way a good thinker uses any framework: test it against your actual receipts. Keep what names a real habit you can change. Drop whatever sounds flattering but explains nothing.",
+        ],
+        links: [
+          { label: "Shadow and Karma Guide", href: "/shadow-karma-guide" },
+          { label: "Methodology", href: "/methodology" },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Is there a real connection between astrology and psychology?",
+        a: "In practice, yes — mainly as symbolic language for self-reflection. Carl Jung wrote extensively about astrology as a projection of psychological archetypes, though modern academic psychology does not treat astrology as an empirical science.",
+      },
+      {
+        q: "What is psycho astrology or psychological astrology?",
+        a: "Psychological astrology reads birth charts as maps of temperament, motivation, and inner conflict rather than fixed predictions about external events.",
+      },
+      {
+        q: "How is Cardology different from psychological astrology?",
+        a: "Cardology maps your birthday to one of 52 playing cards instead of twelve sun signs, pairing a suit (life domain) with a rank (behavioral pattern) and a planetary ruling card.",
+      },
+      {
+        q: "Can a birth card replace therapy?",
+        a: "No. A birth card is a structured reflection prompt for habits and relationship dynamics, not clinical mental health care.",
+      },
+    ],
+    related: [
+      "jungian-astrology-and-birth-cards",
+      "jung-shadow-work-birth-cards",
+      "four-suits-in-cardology",
+    ],
+    coreLinks: [
+      { label: "Birth Card Calculator", href: "/birth-card-calculator" },
+      { label: "52-Card Astrology Explained", href: "/52-card-astrology-explained" },
+      { label: "All 52 Birth Cards", href: "/birth-card" },
+    ],
+  },
+  {
+    slug: "jungian-astrology-and-birth-cards",
+    pillar: "cardology-foundations",
+    title: "Jungian Astrology Explained: Archetypes and Birth Cards",
+    seoTitle: "Jungian Astrology Explained: Archetypes & Birth Cards",
+    description:
+      "How Carl Jung used astrology and archetypes — and how Cardology maps the same psychological patterns onto 52 fixed birth cards without the jargon.",
+    dek: "Carl Jung treated astrology as ancient psychology in disguise. A 52-card deck does the same job with fewer moving parts.",
+    datePublished: "2026-12-12",
+    dateModified: "2026-12-12",
+    readTime: "7 min read",
+    keywords: [
+      "jungian astrology",
+      "carl jung and astrology",
+      "astrology carl jung",
+      "carl jung archetypes",
+      "archetype psychology",
+    ],
+    answer:
+      "Jungian astrology reads astrological symbols as psychological archetypes — recurring human drives like authority, longing, rebellion, and shadow — rather than literal sky-driven fate. Cardology uses the same archetypal structure through 52 fixed birth cards, pairing four suits with thirteen ranks to map both your default strengths and the shadow behavior you deny.",
+    sections: [
+      {
+        heading: "What Carl Jung actually said about astrology",
+        body: [
+          "Carl Jung did not treat astrology as fortune-telling. He treated it as an early catalog of human psychology — a symbolic map people built long before clinical vocabulary existed. In his clinical work, he occasionally looked at natal charts when a case felt stuck, not to predict outcomes, but to see if a symbolic frame surfaced a blind spot.",
+          "That distinction still matters. Jungian astrology is not about blaming Mercury for a bad Tuesday. It is about recognizing which archetype is currently driving the car while you insist you are being completely rational.",
+        ],
+        links: [
+          { label: "Astrology and Psychology", href: "/blog/astrology-and-psychology" },
+          { label: "Birth Card Calculator", href: "/birth-card-calculator" },
+        ],
+      },
+      {
+        heading: "Archetypes in plain English (no graduate seminar required)",
+        body: [
+          "An archetype is just a recurring human role with predictable strengths and predictable blind spots. The Caretaker, the Rebel, the Strategist, the Skeptic, the Monarch. You do not need to memorize Latin terms to recognize them — you already have three of them in your family group chat.",
+          "In Jungian psychology, trouble starts when you over-identify with the flattering half of an archetype and shove the rest into the shadow. The generous person who secretly keeps score. The independent person who panics the second someone gets close.",
+        ],
+      },
+      {
+        heading: "How the 52 birth cards organize archetypes cleanly",
+        body: [
+          "Cardology turns archetypal psychology into a structured 52-card grid. The four suits mirror the four core psychological functions: Hearts (feeling and attachment), Clubs (thinking and language), Diamonds (valuation and security), and Spades (will, action, and endurance).",
+          "The ranks then tell you how that function behaves under pressure. Aces initiate and isolate. Fives resist routine and chase novelty. Sevens test trust and control. Kings demand sovereignty and hate being managed. Add your planetary ruling card — the second card layer — and you get both the core archetype and the persona it wears in public.",
+        ],
+        links: [
+          { label: "Birth Card vs Ruling Card", href: "/birth-card-vs-ruling-card" },
+          { label: "All 52 Birth Cards", href: "/birth-card" },
+        ],
+      },
+      {
+        heading: "Putting Jungian pattern language to work today",
+        body: [
+          "Start with your birth card and skip the compliments on the page. Go straight to the over-expressed and under-expressed range. That is the Jungian move: noticing the reflex you justify instead of questioning.",
+          "Then look up the card of one person who consistently gets under your skin. In Jungian terms, irritation is usually projection. In Cardology, it is often a suit or rank collision sitting right on the table.",
+        ],
+        links: [
+          { label: "Shadow and Karma Guide", href: "/shadow-karma-guide" },
+          { label: "Compatibility Calculator", href: "/birth-card-compatibility-calculator" },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Did Carl Jung believe in astrology?",
+        a: "Jung treated astrology as a symbolic mirror of psychological archetypes and synchronicity, not as physical causation from planets. He viewed it as a lens for character and inner conflict.",
+      },
+      {
+        q: "What is Jungian astrology?",
+        a: "Jungian astrology combines natal symbols with Jung's concepts of archetypes, persona, shadow, and individuation to explore personality patterns rather than predict events.",
+      },
+      {
+        q: "How do Jungian archetypes map to Cardology birth cards?",
+        a: "Each of the 52 birth cards pairs a suit (emotion, value, mind, or work) with a rank archetype (Ace through King), giving every birthday a specific centered range and shadow range.",
+      },
+      {
+        q: "What is the persona vs. shadow in a birth card reading?",
+        a: "Your planetary ruling card often reflects the outward style or persona you lead with, while your birth card's over-expressed or defensive range highlights the shadow habits underneath.",
+      },
+    ],
+    related: [
+      "astrology-and-psychology",
+      "jung-shadow-work-birth-cards",
+      "how-to-read-birth-card-meaning",
+    ],
+    coreLinks: [
+      { label: "Birth Card Calculator", href: "/birth-card-calculator" },
+      { label: "Shadow and Karma Guide", href: "/shadow-karma-guide" },
+      { label: "All 52 Birth Cards", href: "/birth-card" },
+    ],
+  },
+  {
+    slug: "jung-shadow-work-birth-cards",
+    pillar: "relationships-and-practice",
+    title: "Jung Shadow Work: Find Your Shadow Pattern by Birthday",
+    seoTitle: "Jung Shadow Work: Find Your Shadow Pattern by Birthday",
+    description:
+      "What Jungian shadow work actually means — and how your Cardology birth card and displacement karma card name the exact defense habit you keep repeating.",
+    dek: "Shadow work is not dark aesthetics or 3am journaling clichés. It is catching the defense mechanism you call a personality trait.",
+    datePublished: "2026-12-12",
+    dateModified: "2026-12-12",
+    readTime: "7 min read",
+    keywords: [
+      "jung shadow work",
+      "shadow work",
+      "shadow work astrology",
+      "jungian archetypes shadow",
+      "shadow self work",
+    ],
+    answer:
+      "Jungian shadow work is the practice of spotting the traits, motives, and protective habits you hide from yourself — usually the ones that flare up under stress or irritate you in other people. In Cardology, your birth card's over-expressed range and your displacement karma card point directly at those recurring shadow loops.",
+    sections: [
+      {
+        heading: "What shadow work actually is (and what it is not)",
+        body: [
+          "Carl Jung used the word shadow for the parts of your personality you disown to stay likable, safe, or in control. Sometimes that is anger, envy, or selfishness. Just as often it is ambition, bluntness, or needing help — anything you decided was unacceptable early on.",
+          "Shadow work does not mean wallowing in guilt. It means observing your own evasions with dry honesty. When you say 'I just hate drama' right before starting a cold war, that is the shadow talking.",
+        ],
+        links: [
+          { label: "Shadow and Karma Guide", href: "/shadow-karma-guide" },
+          { label: "Find your birth card", href: "/birth-card-calculator" },
+        ],
+      },
+      {
+        heading: "How each suit hides its shadow",
+        body: [
+          "Hearts shadow usually disguises itself as caretaking, loyalty, or 'just checking in' while quietly keeping emotional score or dodging direct conflict. Diamonds shadow disguises itself as practicality or high standards while hiding scarcity fear or transactional thinking.",
+          "Clubs shadow disguises itself as 'just being logical' while intellectualizing feelings so nobody gets close enough to disappoint them. Spades shadow disguises itself as grit and self-reliance while overworking to avoid vulnerability or rest.",
+        ],
+        links: [
+          { label: "The Four Suits in Cardology", href: "/blog/four-suits-in-cardology" },
+          { label: "All 52 Birth Cards", href: "/birth-card" },
+        ],
+      },
+      {
+        heading: "Displacement karma cards: the built-in shadow mirror",
+        body: [
+          "Every birth card in the Cardology Life Spread has karma-card relationships, including an environment card (natural support) and a displacement card (recurring pressure edge). In practical shadow work, the displacement card is the itch you keep scratching.",
+          "It is not punishment. It is the exact pattern where you tend to overcompensate, get defensive, or outsource responsibility until you see the loop clearly enough to interrupt it.",
+        ],
+        links: [
+          { label: "Karma Cards Guide", href: "/karma-cards" },
+          { label: "Environment & Displacement Cards", href: "/blog/karma-cards-environment-and-displacement" },
+        ],
+      },
+      {
+        heading: "A three-question shadow check you can run in five minutes",
+        body: [
+          "First: look up your birth card and read the shadow section out loud without explaining it away. Second: name the last time you ran that exact habit this month — one real Tuesday, not a theory. Third: ask what that habit was trying to protect you from feeling.",
+          "That is the entire practice. No elaborate ritual required. Once you can name a defense mechanism in real time, it stops running the room behind your back.",
+        ],
+        links: [
+          { label: "Calculate your birth card", href: "/birth-card-calculator" },
+          { label: "Get your full Card Blueprint", href: "/blueprint" },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What is Jungian shadow work in simple terms?",
+        a: "Shadow work is noticing the unconscious habits, defenses, and disowned traits that drive your reactions under pressure, so you can respond deliberately instead of repeating the same loop.",
+      },
+      {
+        q: "How does a birth card help with shadow work?",
+        a: "Every Cardology birth card includes both a centered expression and a shadow range, giving you concrete language for where your strengths tip into control, avoidance, or over-functioning.",
+      },
+      {
+        q: "What is the shadow card in Cardology?",
+        a: "In Cardology, shadow work looks at two places: the over- or under-expressed range of your own birth card, and your displacement karma card, which highlights recurring friction and growth edges.",
+      },
+      {
+        q: "Is shadow work the same as therapy?",
+        a: "No. Self-guided shadow journaling is a reflection exercise. If you are working through severe trauma, depression, or crisis, work with a licensed therapist.",
+      },
+    ],
+    related: [
+      "jungian-astrology-and-birth-cards",
+      "karma-cards-environment-and-displacement",
+      "astrology-and-psychology",
+    ],
+    coreLinks: [
+      { label: "Shadow and Karma Guide", href: "/shadow-karma-guide" },
+      { label: "Karma Cards", href: "/karma-cards" },
+      { label: "Birth Card Calculator", href: "/birth-card-calculator" },
+    ],
+  },
+  {
+    slug: "birth-chart-vs-birth-card-compatibility",
+    pillar: "relationships-and-practice",
+    title: "Compatible Birth Charts vs. Birth Card Compatibility",
+    seoTitle: "Compatible Birth Charts vs. Birth Card Compatibility",
+    description:
+      "Comparing synastry birth chart compatibility with Cardology birth card compatibility: what each system catches about attraction, friction, and repeat dynamics.",
+    dek: "You do not need a birth time down to the minute to see why two people keep having the same argument.",
+    datePublished: "2026-12-12",
+    dateModified: "2026-12-12",
+    readTime: "7 min read",
+    keywords: [
+      "compatible birth charts",
+      "astrology couple compatibility",
+      "romantic compatibility zodiac",
+      "birth card compatibility",
+      "synastry vs cardology",
+    ],
+    answer:
+      "Birth chart compatibility (synastry) overlays two full natal charts — requiring exact birth times to read houses and rising signs — while Cardology birth card compatibility compares two birthdays using fixed 52-card math and planetary connections. Cardology needs only the two dates, making it faster for naming attraction, power struggles, and communication friction.",
+    sections: [
+      {
+        heading: "What synastry birth chart compatibility actually requires",
+        body: [
+          "Astrological synastry can be rich when you have both people's exact birth times and birth cities. Without a verified birth time, the Ascendant, Descendant, house overlays, and often the exact Moon degree go fuzzy fast — which is awkward when you are trying to read someone you met three weeks ago.",
+          "Even with exact times, synastry throws fifty aspects on the screen at once. A couple can have three dreamy Venus aspects and two brutal Mars-Saturn squares, leaving most readers unsure which dynamic actually runs the relationship.",
+        ],
+        links: [
+          { label: "Birth Card Compatibility Calculator", href: "/birth-card-compatibility-calculator" },
+          { label: "Cardology Compatibility Guide", href: "/cardology-compatibility" },
+        ],
+      },
+      {
+        heading: "How Cardology compatibility works with just two birthdays",
+        body: [
+          "Cardology needs only two month-and-day birthdays. Each date maps to one fixed birth card in the 52-card Life Spread, and the spread positions show the exact planetary connections between the two cards — Venus (ease and affection), Mars (spark and friction), Mercury (communication), Jupiter (growth), Saturn (lessons and pressure), Pluto (intensity and transformation).",
+          "Instead of a vague compatibility percentage, you get a clean map of who holds the weight, who chases, who pulls back, and which conversation you two are going to repeat until someone tells the truth.",
+        ],
+        links: [
+          { label: "Compare two birthdays now", href: "/birth-card-compatibility-calculator" },
+          { label: "Browse compatibility pairings", href: "/compatibility" },
+        ],
+      },
+      {
+        heading: "Same suit vs. different suit: why chemistry is not comfort",
+        body: [
+          "Two people in the same suit speak the same native language — two Hearts lead with emotion, two Clubs lead with analysis, two Diamonds lead with value, two Spades lead with work and grit. That feels instantly familiar, right up until both people share the exact same blind spot.",
+          "Different suits create instant polarity and translation work. A Heart and a Club can adore each other and still argue every Sunday because one is talking about closeness and the other is talking about logic. Naming the suit mismatch usually cools the room faster than arguing who is right.",
+        ],
+      },
+      {
+        heading: "What neither system can decide for you",
+        body: [
+          "No birth chart and no birth card pairing can tell you whether to stay or leave. A 'hard' Saturn connection between two mature adults often builds lasting loyalty. An 'easy' Venus connection between two people who dodge accountability still falls apart.",
+          "Use compatibility to spot the friction early and talk about it plainly — not to grade a human being out of 100.",
+        ],
+        links: [
+          { label: "Compatibility Beginner Guide", href: "/blog/cardology-compatibility-beginner-guide" },
+          { label: "Cardology for Work, Love and Money", href: "/blog/cardology-for-work-love-and-money" },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Do I need a birth time for birth card compatibility?",
+        a: "No. Cardology compatibility uses only the two birthdays (month and day), so you get an accurate card pairing even when you do not know someone's exact birth hour.",
+      },
+      {
+        q: "Is birth card compatibility better than astrology synastry?",
+        a: "They do different jobs. Synastry gives granular sky-chart detail when both birth times are exact. Cardology gives a sharper, faster read on core behavioral patterns, attraction, and friction using just two dates.",
+      },
+      {
+        q: "What makes two birth cards compatible?",
+        a: "Look at suit balance, rank dynamics, and spread connections like Venus, Jupiter, Mars, and Saturn. Real compatibility comes down to how both people handle their shadow range, not a percentage score.",
+      },
+      {
+        q: "Can I check compatibility with a friend, coworker, or family member?",
+        a: "Yes. The same spread connections explain business partnerships, sibling tension, and friendships just as clearly as romance.",
+      },
+    ],
+    related: [
+      "cardology-compatibility-beginner-guide",
+      "natal-chart-reading-vs-card-blueprint",
+      "cardology-for-work-love-and-money",
+    ],
+    coreLinks: [
+      { label: "Compatibility Calculator", href: "/birth-card-compatibility-calculator" },
+      { label: "Cardology Compatibility", href: "/cardology-compatibility" },
+      { label: "Birth Card Calculator", href: "/birth-card-calculator" },
+    ],
+  },
+  {
+    slug: "natal-chart-reading-vs-card-blueprint",
+    pillar: "cardology-foundations",
+    title: "Natal Chart Reading vs. Cardology: Which Goes Deeper?",
+    seoTitle: "Natal Chart Reading vs. Cardology: Which Goes Deeper?",
+    description:
+      "Comparing a natal chart reading with a Cardology birth card blueprint: accuracy without a birth time, timing cycles, relationship reads, and practical clarity.",
+    dek: "A natal chart gives you the whole sky. A Card Blueprint hands you the exact pattern you are living in this week.",
+    datePublished: "2026-12-12",
+    dateModified: "2026-12-12",
+    readTime: "6 min read",
+    keywords: [
+      "natal chart reader",
+      "birth chart reading astrologer",
+      "astrologer birth chart",
+      "personal birth chart reading",
+      "cardology vs astrology",
+    ],
+    answer:
+      "A natal chart reading maps planetary positions at your exact birth time and location, offering wide psychological nuance when your birth data is exact. A Cardology blueprint maps your birthday to a fixed playing card, planetary ruling card, karma cards, and 52-day timing cycles — no birth time needed, and far easier to apply to daily decisions.",
+    sections: [
+      {
+        heading: "What a natal chart reading does best",
+        body: [
+          "A skilled natal chart reader looks at your Sun, Moon, Rising sign, houses, and major transits to build a layered portrait of temperament and life themes. When you know your exact birth minute and want a wide symbolic map of your inner wiring, Western astrology has centuries of depth behind it.",
+          "Where people get stuck is translation. After a 90-minute natal reading, most people remember two phrases and forget how to connect ten planets back to an actual career or relationship decision on Monday morning.",
+        ],
+        links: [
+          { label: "52-Card Astrology Explained", href: "/52-card-astrology-explained" },
+          { label: "What Is Cardology?", href: "/what-is-cardology" },
+        ],
+      },
+      {
+        heading: "What a Cardology blueprint does differently",
+        body: [
+          "Cardology uses the standard 52-card deck as a solar calendar: 52 cards for 52 weeks, four suits for four seasons, and thirteen ranks for thirteen lunar cycles. Your birthday locks you to one birth card plus a planetary ruling card — no birth time required.",
+          "Instead of tracking dozens of overlapping planetary transits, Cardology divides every year from birthday to birthday into seven clean 52-day planetary periods (Mercury, Venus, Mars, Jupiter, Saturn, Uranus, Neptune). Each 52-day chapter has one governing card, which makes timing reflection concrete instead of overwhelming.",
+        ],
+        links: [
+          { label: "52-Day Period Meaning Tool", href: "/52-day-period-meaning-tool" },
+          { label: "Birth Card Calculator", href: "/birth-card-calculator" },
+        ],
+      },
+      {
+        heading: "Side-by-side: when to pick each system",
+        body: [
+          "Pick a natal chart reading when you have a verified birth certificate time and want deep astrological house and transit symbolism. Pick Cardology when you do not know a birth time, want sharper behavioral language for relationships and shadow habits, or want a clear 52-day timing map for the year you are actually in.",
+          "Plenty of people use both. Astrology describes the climate; Cardology names the exact habit you run inside it.",
+        ],
+      },
+      {
+        heading: "How to test Cardology in under two minutes",
+        body: [
+          "Enter your birthday in the free Birth Card Calculator, read your card's balanced and shadow range, and check whether it catches something uncomfortably accurate about how you work, love, or handle pressure. If it misses, close the tab. If it lands, your full Card Blueprint maps your ruling card, karma cards, and current 52-day year spread.",
+        ],
+        links: [
+          { label: "Find your birth card, free", href: "/birth-card-calculator" },
+          { label: "See the full Card Blueprint", href: "/blueprint" },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "Do I need my birth time for a Cardology reading?",
+        a: "No. Cardology calculates your birth card, planetary ruling card, karma cards, and yearly 52-day spreads from your birth date alone.",
+      },
+      {
+        q: "Is Cardology more accurate than a natal chart?",
+        a: "Neither is a lab test. Readers often find Cardology more specific on day-to-day behavior and relationship dynamics because 52 birth cards are more granular than 12 sun signs, without needing an exact birth hour.",
+      },
+      {
+        q: "Can I use Cardology alongside my natal birth chart?",
+        a: "Yes. Many astrology readers pair their natal chart with their birth card and 52-day planetary periods for clearer timing and relationship pattern language.",
+      },
+      {
+        q: "What is included in a Card Blueprint reading?",
+        a: "Your birth card, planetary ruling card, karma cards (environment and displacement), shadow range, and yearly 52-day timing map tailored to your birthday.",
+      },
+    ],
+    related: [
+      "astrology-and-psychology",
+      "birth-chart-vs-birth-card-compatibility",
+      "jungian-astrology-and-birth-cards",
+    ],
+    coreLinks: [
+      { label: "Birth Card Calculator", href: "/birth-card-calculator" },
+      { label: "Get Your Card Blueprint", href: "/blueprint" },
+      { label: "52-Card Astrology Explained", href: "/52-card-astrology-explained" },
+    ],
+  },
 ];
 
 // The original Cardology explainer now 301s to the comprehensive evergreen guide.
