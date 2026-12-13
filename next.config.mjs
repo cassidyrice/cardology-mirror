@@ -248,6 +248,11 @@ const nextConfig = {
         destination: "/birth-card/joker",
         statusCode: 301,
       },
+      {
+        source: "/birth-card/four-of-diamonds",
+        destination: "/birth-card/4-of-diamonds",
+        statusCode: 301,
+      },
     ];
   },
 };

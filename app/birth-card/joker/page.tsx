@@ -3,24 +3,30 @@ import Link from "next/link";
 import { SeoShell, StageCard } from "@/components/seo/SeoShell";
 import { FamousPeopleBlock } from "@/components/seo/FamousPeopleBlock";
 import { famousForCard } from "@/lib/famous-birthdays";
+import { cardSeoOverrideBySlug } from "@/lib/seo-cards";
 import { SITE_NAME } from "@/lib/site";
 
+const JOKER_SEO = cardSeoOverrideBySlug("joker");
+const JOKER_TITLE = JOKER_SEO?.title ?? "The Joker: The December 31 Birth Card";
+const JOKER_META =
+  JOKER_SEO?.meta ??
+  "December 31 is the only birthday that does not map to one of the 52 cards. The formula resolves it to zero. The Joker. Here is why, and what it means.";
+
 export const metadata: Metadata = {
-  title: "The Joker: The December 31 Birth Card",
-  description:
-    "December 31 is the only birthday that does not map to one of the 52 cards. The formula resolves it to zero. The Joker. Here is why, and what it means.",
+  title: JOKER_TITLE,
+  description: JOKER_META,
   alternates: { canonical: "/birth-card/joker" },
   openGraph: {
     siteName: SITE_NAME,
-    title: "The Joker: The December 31 Birth Card",
-    description: "December 31 resolves to zero. The one date outside the 52-card cycle. Of course it is.",
+    title: JOKER_TITLE,
+    description: JOKER_META,
     url: "/birth-card/joker",
     images: [{ url: "/og/joker.png", width: 1200, height: 630, alt: "The Joker playing card, the December 31 birth card" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "The Joker: The December 31 Birth Card",
-    description: "December 31 resolves to zero. The one date outside the 52-card cycle. Of course it is.",
+    title: JOKER_TITLE,
+    description: JOKER_META,
     images: ["/og/joker.png"],
   },
 };
@@ -89,12 +95,11 @@ export default function JokerPage() {
         <h1 className="display mb-0 text-3xl text-brand-ink">The Joker: The December 31 Birth Card</h1>
       </div>
 
-      <div className="mb-6 rounded-2xl border border-brand-line bg-brand-ivory/70 p-5" data-ai-summary>
+      <div className="mb-6 rounded-2xl border border-brand-line border-l-[3px] border-l-[var(--red)] bg-brand-ivory/70 p-5" data-ai-summary>
         <p className="type-eyebrow mb-2 !text-brand-bronze">The short answer</p>
         <p className="prose-reading text-brand-ink-soft">
-          December 31 is the only birthday in the year that does not map to one of the 52 cards.
-          The formula resolves it to zero. Zero is the Joker: the card that sits outside the deck&rsquo;s
-          ordered sequence and can stand in for any card.
+          {JOKER_SEO?.quickAnswer ??
+            "December 31 is the only birthday in the year that does not map to one of the 52 cards. The formula resolves it to zero. Zero is the Joker: the card that sits outside the deck’s ordered sequence and can stand in for any card."}
         </p>
       </div>
 

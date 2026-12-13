@@ -23,6 +23,7 @@ import {
   birthDatesForCard,
   cardBySlug,
   cardMeta,
+  cardSeoOverrideBySlug,
   dateMeta,
   neighborDates,
   sameCardDates,
@@ -932,6 +933,8 @@ function videoJsonLd(video: CardologyVideo) {
 // First sentence answers the general "{card} meaning" query; the birth-card
 // layer is named second, mirroring the page's new section order.
 function cardQuickAnswer(card: CardSeo, dates: BirthdateSeo[]) {
+  const override = cardSeoOverrideBySlug(card.slug);
+  if (override?.quickAnswer) return override.quickAnswer;
   const dateText = dates.length ? dates.map((d) => d.label).join(", ") : "the birthdays returned by the calculator";
   return `The ${card.label} means ${card.suitDomain.toLowerCase().replace(/\s*&\s*/g, " and ")} expressed through ${rankTheme(card.rank).toLowerCase()}. Pull it in a reading and the balanced version says: ${lensClause(card.sweetSpot)} The shadow version: ${lensClause(card.over)} In Cardology it is also the birth card of people born on ${dateText}.`;
 }
@@ -1049,6 +1052,7 @@ function cardFaqs(card: CardSeo, dates: BirthdateSeo[]) {
     { q: `What is the shadow of ${card.label}?`, a: card.shadow || card.over },
     { q: `Is ${card.label} compatible with other birth cards?`, a: `Yes. Compatibility depends on both people's birth cards, ruling cards, and timing. Not on how fast they text back. Use the compatibility calculator to compare ${card.label} with another card.` },
     { q: `What would a ${card.label} tattoo look like?`, a: `A ${card.label} tattoo in this system is the pip field only. Same layout as a French-suited playing card, no border, no index. Court cards use a single suit pip. It marks the card. It is not a prediction. See all 52 pip references on the playing-card tattoo meaning hub.` },
+    ...(cardSeoOverrideBySlug(card.slug)?.faqToAppend ?? []),
   ];
 }
 

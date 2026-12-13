@@ -25,7 +25,7 @@
   .card-title-face,
   .card-title-fan { display: none; }
 }
-.card-answer { background: var(--paper-deep); padding: var(--space-lg); margin-top: var(--space-md); }
+.card-answer { background: var(--paper-deep); border-left: 3px solid var(--red); padding: var(--space-lg); margin-top: var(--space-md); }
 .card-byline { margin-top: var(--space-md); font-size: var(--step-small); color: var(--ink-soft); }
 .card-section { margin-top: var(--space-2xl); }
 .card-h2 {

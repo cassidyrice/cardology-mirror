@@ -7,6 +7,24 @@ import { publicBirthCardCode } from "./birth-card-truth";
 import { parseCard, SUIT_GLYPH, SUIT_DOMAIN, SUIT_COLOR, type Suit } from "./cards";
 import THREE_LENS from "./card-meanings.json";
 import CARD_DESCRIPTIONS from "./engine-data/card-descriptions.json";
+import CARD_SEO_OVERRIDES from "@/content/card-seo.json";
+
+export interface CardSeoOverride {
+  slug: string;
+  priority: string;
+  title: string;
+  meta: string;
+  quickAnswer: string;
+  faqToAppend: { q: string; a: string }[];
+}
+
+const CARD_SEO_BY_SLUG = new Map<string, CardSeoOverride>(
+  (CARD_SEO_OVERRIDES as CardSeoOverride[]).map((entry) => [entry.slug, entry]),
+);
+
+export function cardSeoOverrideBySlug(slug: string): CardSeoOverride | null {
+  return CARD_SEO_BY_SLUG.get(slug) ?? null;
+}
 
 type ThreeLens = { name: string; under: string; sweet_spot: string; over: string };
 type Description = {
@@ -188,6 +206,10 @@ function birthDateRange(card: CardSeo): string | null {
 }
 
 export function cardMeta(card: CardSeo): { title: string; description: string } {
+  const override = cardSeoOverrideBySlug(card.slug);
+  if (override) {
+    return { title: override.title, description: override.meta };
+  }
   // Template for all 52 /birth-card/{slug} pages. GSC 2026-09: "{card} meaning",
   // "{card} meaning love" and "{card} cartomancy" queries show these pages at
   // positions 9-30 with no clicks, so the title now names all three intents.
