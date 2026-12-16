@@ -168,6 +168,7 @@ export default function CalculatorPage() {
     <SeoShell
       crumb={[{ label: "Home", href: "/" }, { label: "Birth Card Calculator", href: "/birth-card-calculator" }]}
       stage={<CalculatorStage />}
+      hideTopAppBanner
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faq) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(appLd) }} />

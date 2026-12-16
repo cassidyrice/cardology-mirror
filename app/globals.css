@@ -217,8 +217,20 @@ button, input, select, textarea { font: inherit; }
   text-decoration: none;
   text-align: center;
   white-space: nowrap;
+  max-width: 100%;
+  box-sizing: border-box;
   cursor: pointer;
   transition: background-color var(--dur-micro) var(--ease-arrive), color var(--dur-micro) var(--ease-arrive), transform var(--dur-micro) var(--ease-arrive);
+}
+
+@media (max-width: 520px) {
+  .ink-button,
+  .paper-button,
+  .accent-button,
+  .on-dark-button {
+    white-space: normal;
+    padding: 10px var(--space-md);
+  }
 }
 
 .ink-button,

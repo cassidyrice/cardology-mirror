@@ -22,6 +22,7 @@ export function SeoShell({
   crumb,
   stage,
   pageGroup,
+  hideTopAppBanner = false,
 }: {
   children: ReactNode;
   crumb?: { label: string; href: string }[];
@@ -29,6 +30,8 @@ export function SeoShell({
   stage?: ReactNode;
   /** Optional explicit UTM campaign group for the bottom AnalogAlgorithmVideo CTA. */
   pageGroup?: string;
+  /** Keep core interactive tools (e.g. calculator) above the fold by omitting the top promo banner. */
+  hideTopAppBanner?: boolean;
 }) {
   const breadcrumbJsonLd = buildBreadcrumbJsonLd(
     crumb?.map(({ label, href }) => ({ name: label, href })) ?? [],
@@ -39,7 +42,7 @@ export function SeoShell({
   return (
     <div className="paper-shell landing-oracle relative min-h-dvh bg-brand-paper text-brand-ink">
       <SiteHeader />
-      <AppHeroBanner utmCampaign={videoCampaign} />
+      {!hideTopAppBanner && <AppHeroBanner utmCampaign={videoCampaign} />}
 
       <main
         id="main-content"

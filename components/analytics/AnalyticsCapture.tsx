@@ -97,6 +97,29 @@ export function AnalyticsCapture() {
       sendEvent("app_link_clicked", {
         placement: link.dataset.placement || "unlabelled",
       });
+      // Preserve incoming external campaign UTMs (YouTube, TikTok, IG, Pinterest, SEO)
+      // when handing off to app.cardblueprints.com instead of overwriting with static site UTMs.
+      const attribution = getAttribution();
+      if (
+        (attribution.utmSource && attribution.utmSource !== "cardblueprints") ||
+        attribution.utmCampaign
+      ) {
+        try {
+          const targetUrl = new URL(link.href);
+          if (attribution.utmSource && attribution.utmSource !== "cardblueprints") {
+            targetUrl.searchParams.set("utm_source", attribution.utmSource);
+          }
+          if (attribution.utmMedium && attribution.utmMedium !== "site") {
+            targetUrl.searchParams.set("utm_medium", attribution.utmMedium);
+          }
+          if (attribution.utmCampaign) {
+            targetUrl.searchParams.set("utm_campaign", attribution.utmCampaign);
+          }
+          link.href = targetUrl.toString();
+        } catch {
+          // Keep original href on malformed URL.
+        }
+      }
       if (link.hasAttribute("data-skip-handoff")) return;
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       if (link.target && link.target !== "_self") return;
