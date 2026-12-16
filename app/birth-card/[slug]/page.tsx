@@ -200,6 +200,10 @@ function CardMeaningPage({ card }: { card: CardSeo }) {
         By Cassidy Rice. Updated {updatedLabel(SEO_UPDATED)}.{" "}
         <Link href="/editorial-policy" className="editorial-link">
           Editorial policy
+        </Link>{" "}
+        ·{" "}
+        <Link href={`/2027-forecast/${card.slug}`} className="editorial-link">
+          Read your {card.label} 2027 forecast →
         </Link>
       </p>
       <ShadowLayer code={card.code} />

@@ -3,6 +3,7 @@ import {
   CARD_MEANING_PAGES_UPDATED,
   pageUpdatedForPath,
 } from "@/lib/page-dates";
+import { FORECAST_2027_UPDATED } from "@/lib/forecast-2027";
 import { allCardSlugs } from "@/lib/seo-cards";
 import { MARKETING_PATHS, SITE_URL } from "@/lib/site";
 import { sitemapDayOrFallback } from "@/lib/sitemap-date";
@@ -61,6 +62,18 @@ export function buildApplicationSitemapEntries(
     url: normalizeSitemapUrl(`${SITE_URL}/birth-card/joker`),
     lastModified: day(CARD_MEANING_PAGES_UPDATED),
   });
+
+  // 2027 Forecast Hub + all 52 Birth Card 2027 Forecast pages (G2.2).
+  entries.push({
+    url: normalizeSitemapUrl(`${SITE_URL}/2027-forecast`),
+    lastModified: day(FORECAST_2027_UPDATED),
+  });
+  for (const slug of allCardSlugs()) {
+    entries.push({
+      url: normalizeSitemapUrl(`${SITE_URL}/2027-forecast/${slug}`),
+      lastModified: day(FORECAST_2027_UPDATED),
+    });
+  }
 
   // The 366 birthday routes are deliberately NOT listed (and no longer
   // prerendered): the cardology-unlock Worker in front of Pages 301s

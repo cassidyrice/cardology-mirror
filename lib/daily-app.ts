@@ -46,6 +46,7 @@ export function pageGroupCampaignFromPath(pathname: string | null | undefined): 
     return "compat_calculator";
   }
   if (p === "/birth-card" || p.startsWith("/birth-card/")) return "card_page";
+  if (p === "/2027-forecast" || p.startsWith("/2027-forecast/")) return "forecast_2027";
   if (p === "/born-on" || p.startsWith("/born-on/")) return "birthday_page";
   if (p === "/compatibility" || p.startsWith("/compatibility/")) return "pair_page";
   if (p === "/blog" || p.startsWith("/blog/")) return "blog_page";
