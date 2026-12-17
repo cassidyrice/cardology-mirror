@@ -15,6 +15,11 @@ export default function robots(): MetadataRoute.Robots {
         // robots.txt is not an access-control boundary.
         disallow: ["/api/", "/ops/"],
       },
+      {
+        userAgent: ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "PerplexityBot", "Google-Extended"],
+        allow: "/",
+        disallow: ["/api/", "/ops/"],
+      },
     ],
     // Exactly the sitemaps that exist in production, nothing else:
     // - sitemap.xml lists mirror URLs (marketing pages, 52 card pages, blog).
