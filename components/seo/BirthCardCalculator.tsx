@@ -22,6 +22,7 @@ import {
 } from "@/lib/birth-card-calculator";
 import { storeCheckoutBirthdate } from "@/lib/checkout-birthdate";
 import { dailyAppUtmUrl } from "@/lib/daily-app";
+import { CycleShiftOptIn } from "@/components/seo/CycleShiftOptIn";
 import {
   CALCULATOR_PRIVACY_MICROCOPY,
 } from "@/lib/deep-dive";
@@ -283,19 +284,22 @@ export function BirthCardCalculator() {
         </p>
       )}
       {reveal && (
-        <BirthCardResultCard
-          key={`${reveal.result.birthCard}|${reveal.result.rulingCards.join(",")}`}
-          reveal={reveal}
-          date={date}
-          ctaVariant={ctaVariant}
-          onReset={() => {
-            setReveal(null);
-            setTouched(false);
-            setStickyPastPitch(false);
-            announceCard(null);
-            setTimeout(() => dateRef.current?.focus(), 0);
-          }}
-        />
+        <>
+          <BirthCardResultCard
+            key={`${reveal.result.birthCard}|${reveal.result.rulingCards.join(",")}`}
+            reveal={reveal}
+            date={date}
+            ctaVariant={ctaVariant}
+            onReset={() => {
+              setReveal(null);
+              setTouched(false);
+              setStickyPastPitch(false);
+              announceCard(null);
+              setTimeout(() => dateRef.current?.focus(), 0);
+            }}
+          />
+          <CycleShiftOptIn birthdate={date} birthCardLabel={resolvedCardName} />
+        </>
       )}
       {reveal && birthCard && !stickyDismissed ? (
         <div
