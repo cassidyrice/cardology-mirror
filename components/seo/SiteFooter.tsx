@@ -148,6 +148,74 @@ export function SiteFooter({ bare = false }: { bare?: boolean }) {
           </nav>
         </details>
 
+        <div
+          className="footer-book-strip"
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            alignItems: "baseline",
+            justifyContent: "space-between",
+            gap: "var(--space-xs) var(--space-lg)",
+            padding: "var(--space-md) 0",
+            borderBottom: bare
+              ? "1px solid var(--line)"
+              : "1px solid color-mix(in srgb, var(--on-dark) 16%, transparent)",
+            fontSize: "var(--step-small)",
+          }}
+        >
+          <p
+            style={{
+              margin: 0,
+              color: bare ? "var(--ink-soft)" : "var(--on-dark-soft)",
+            }}
+          >
+            <span style={{ color: "var(--accent)", fontWeight: 600 }}>Book</span>{" "}
+            <span aria-hidden="true">·</span>{" "}
+            <strong
+              style={{
+                color: bare ? "var(--ink)" : "var(--on-dark)",
+                fontWeight: 500,
+              }}
+            >
+              The Analog Algorithm
+            </strong>{" "}
+            — the 52-card solar matrix &amp; life-spread system on Amazon
+          </p>
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              alignItems: "baseline",
+              gap: "var(--space-md)",
+            }}
+          >
+            <a
+              href="https://www.amazon.com/dp/B0HVVQNF9V"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-placement="footer-book-kindle"
+              style={{ textDecoration: "underline", textUnderlineOffset: "0.2em" }}
+            >
+              Kindle ($9.99)
+            </a>
+            <span
+              aria-hidden="true"
+              style={{ color: bare ? "var(--ink-soft)" : "var(--on-dark-soft)" }}
+            >
+              ·
+            </span>
+            <a
+              href="https://www.amazon.com/dp/B0HVVS1Q4L"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-placement="footer-book-paperback"
+              style={{ textDecoration: "underline", textUnderlineOffset: "0.2em" }}
+            >
+              Paperback ($19.99)
+            </a>
+          </div>
+        </div>
+
         <div className="footer-quiet">
           <p>Cards are coordinates. You choose the meaning.</p>
           <div className="footer-quiet-links">
