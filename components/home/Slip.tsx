@@ -10,7 +10,7 @@ const STAGES = [
     ],
   },
   {
-    when: "Card Blueprint Daily ($20/month)",
+    when: "Card Blueprint Daily ($7/month)",
     rows: [
       { what: "Today's card, your week, your period and your year", value: "always on" },
       { what: "Ask any questions you want, every day", value: "up to 40" },
@@ -43,7 +43,7 @@ export function Slip() {
           ))}
           <p className="slip-total">
             <span>Your cards, your people, up to 40 questions a day</span>
-            <span className="tnum">$20/mo</span>
+            <span className="tnum">$7/mo</span>
           </p>
         </div>
       </div>

@@ -13,7 +13,7 @@ import {
 
 const UPDATED = PAGE_UPDATED_DATES["/cardology-for-beginners"];
 const TITLE = "Cardology for Beginners: Find Your Birth Card in 10 Minutes";
-const DESCRIPTION = `Cardology for beginners: one birthday, one card from a 52-card deck. Birth vs ruling card, compatibility, then Card Blueprint Daily ($20/month).`;
+const DESCRIPTION = `Cardology for beginners: one birthday, one card from a 52-card deck. Birth vs ruling card, compatibility, then Card Blueprint Daily ($7/month).`;
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -67,9 +67,9 @@ const steps = [
   {
     n: "6",
     title: "Get the app only if it earns it",
-    body: "If the free tools keep hitting a little too close, Card Blueprint Daily ($20/month) lets you ask your cards up to 40 questions a day, about your own timing or two people's cards. A mirror, not a forecast.",
+    body: "If the free tools keep hitting a little too close, Card Blueprint Daily ($7/month) lets you ask your cards up to 40 questions a day, about your own timing or two people's cards. A mirror, not a forecast.",
     href: "/#readings",
-    label: "Card Blueprint Daily · $20/month",
+    label: "Card Blueprint Daily · $7/month",
   },
 ];
 
@@ -88,7 +88,7 @@ const faqs = [
   },
   {
     q: "What should I do after I know my birth card?",
-    a: `Read the full card meaning. Check your ruling card. Look up one person you think about too much. Test the language against a real week. If real questions keep coming up, Card Blueprint Daily ($20/month) answers up to 40 a day from your exact spread. It is a mirror, not a forecast.`,
+    a: `Read the full card meaning. Check your ruling card. Look up one person you think about too much. Test the language against a real week. If real questions keep coming up, Card Blueprint Daily ($7/month) answers up to 40 a day from your exact spread. It is a mirror, not a forecast.`,
   },
 ];
 
@@ -146,7 +146,7 @@ export default function CardologyForBeginnersPage() {
       <p className="prose-reading mb-6 text-sm text-brand-ink-soft">
         If that card keeps describing you a little too well,{" "}
         <Link href="/#readings" className="text-brand-oxblood underline underline-offset-4">
-          Card Blueprint Daily · $20/month
+          Card Blueprint Daily · $7/month
         </Link>{" "}
         lets you ask up to 40 questions a day, solo or beside one other person&apos;s card. A mirror, not a forecast.
       </p>
@@ -242,13 +242,13 @@ export default function CardologyForBeginnersPage() {
       <div className="card-surface mt-8 rounded-2xl border !border-brand-line p-5">
         <p className="font-serif text-base text-brand-ink">When the free tools stop being enough</p>
         <p className="mt-2 text-sm leading-relaxed text-brand-ink-soft">
-          Card Blueprint Daily is $20 a month. It knows the cards you hold today and answers up to 40 questions a day, about your own timing or two people&apos;s cards. A mirror, not a forecast. Cancel anytime, from inside the app.
+          Card Blueprint Daily is $7 a month. It knows the cards you hold today and answers up to 40 questions a day, about your own timing or two people&apos;s cards. A mirror, not a forecast. Cancel anytime, from inside the app.
         </p>
         <Link
           href="/#readings"
           className="accent-button mt-4"
         >
-          Card Blueprint Daily · $20/month
+          Card Blueprint Daily · $7/month
         </Link>
       </div>
 

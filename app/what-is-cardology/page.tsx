@@ -197,7 +197,7 @@ export default function WhatIsCardology() {
       <p className="mb-2 text-sm text-brand-ink-soft">
         Free first. Your birth card is below. Optional next:{" "}
         <Link href="/#readings" className="text-brand-oxblood underline underline-offset-4">
-          Card Blueprint Daily ($20/month)
+          Card Blueprint Daily ($7/month)
         </Link>
         . Ask your cards up to 40 questions a day.
       </p>
@@ -245,14 +245,14 @@ export default function WhatIsCardology() {
           </Link>
           . Optional next step, when you want real questions answered:{" "}
           <Link href="/#readings" className="text-brand-oxblood underline underline-offset-4">
-            Card Blueprint Daily ($20/month)
+            Card Blueprint Daily ($7/month)
           </Link>{" "}
           (up to 40 questions a day, from your exact spread).
         </p>
         <div className="card-surface mt-5 rounded-2xl border !border-brand-line p-5">
           <p className="font-serif text-base text-brand-ink">You looked at your card. Now ask what you actually came here to ask.</p>
           <p className="mt-2 text-sm leading-relaxed text-brand-ink-soft">
-            Card Blueprint Daily ($20/month) knows today’s card, your week, your 52-day period and your year. Ask up to 40 questions a day, about you or beside one other person’s birthday. Cancel anytime.
+            Card Blueprint Daily ($7/month) knows today’s card, your week, your 52-day period and your year. Ask up to 40 questions a day, about you or beside one other person’s birthday. Cancel anytime.
           </p>
           <Link
             href="/#readings"
@@ -540,7 +540,7 @@ export default function WhatIsCardology() {
             data-placement="what-is-cardology-body"
             className="text-brand-oxblood underline underline-offset-4"
           >
-            Card Blueprint Daily ($20/month)
+            Card Blueprint Daily ($7/month)
           </Link>
           . Up to 40 questions a day, about your own timing or two people&rsquo;s cards read together.
         </p>
@@ -568,7 +568,7 @@ export default function WhatIsCardology() {
             data-placement="what-is-cardology-footer"
             className="ink-button"
           >
-            Card Blueprint Daily, $20/month →
+            Card Blueprint Daily, $7/month →
           </Link>
           <Link href="/birth-card-calculator" className="inline-block rounded-full border border-brand-line px-5 py-2 font-serif text-sm text-brand-oxblood">
             Calculator page →

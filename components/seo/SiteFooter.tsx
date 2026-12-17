@@ -76,7 +76,7 @@ export function SiteFooter({ bare = false }: { bare?: boolean }) {
                   {coreLabel(item)}
                 </Link>
                 {item.id === "calculator" ? <small>Free</small> : null}
-                {item.id === "reading" ? <small>$20/month · up to 40 questions a day</small> : null}
+                {item.id === "reading" ? <small>$7/month · up to 40 questions a day</small> : null}
               </li>
             ))}
           </ul>

@@ -57,7 +57,7 @@ export default function ContactPage() {
       <section className="grid gap-4 sm:grid-cols-2">
         {[
           ["Legacy phone-order support", "If access from an earlier purchase is not recognized, include the original checkout email, phone number, and a short description of what happened. Short. Nobody needs the saga."],
-          ["The app", "Card Blueprint Daily ($20/month) answers up to 40 questions a day from your exact spread, about your own timing or two-person compatibility. Manage or cancel your subscription from the Account screen inside the app."],
+          ["The app", "Card Blueprint Daily ($7/month) answers up to 40 questions a day from your exact spread, about your own timing or two-person compatibility. Manage or cancel your subscription from the Account screen inside the app."],
           ["Corrections", "Send the page URL, the sentence or section in question, and the correction or clarification needed. Finally, a use for being right online."],
           ["Content questions", "Name the card, birthday, calculator, blog guide, or video topic your question is about. Vague questions get vague answers."],
           ["Partnerships", "Describe the collaboration, audience, timeline, and whether it concerns written guides, tools, or video. Skip the pitch deck."],

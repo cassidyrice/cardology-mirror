@@ -40,7 +40,7 @@ const faqs = [
   },
   {
     q: "Can I get a personal reading?",
-    a: "Yes. Card Blueprint Daily ($20/month) is an app that answers up to 40 questions a day from your exact spread, about your own timing or two-person compatibility. Cancel anytime.",
+    a: "Yes. Card Blueprint Daily ($7/month) is an app that answers up to 40 questions a day from your exact spread, about your own timing or two-person compatibility. Cancel anytime.",
   },
 ];
 

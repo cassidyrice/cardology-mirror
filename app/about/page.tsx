@@ -14,7 +14,7 @@ export const dynamic = "force-static";
 export const metadata: Metadata = {
   title: "About Card Blueprints & Cassidy Rice",
   description:
-    "About Card Blueprints and founder Cassidy Rice: free card tools, a published method you can check, and Card Blueprint Daily ($20/month).",
+    "About Card Blueprints and founder Cassidy Rice: free card tools, a published method you can check, and Card Blueprint Daily ($7/month).",
   alternates: { canonical: "/about" },
 };
 
@@ -84,7 +84,7 @@ export default function AboutPage() {
           Do the math.
         </p>
         <p>
-          I sell one thing: Card Blueprint Daily ($20/month). It is an app built on the same engine as this site. It knows today&rsquo;s card, your week, your active 52-day planetary window and your year, and it answers up to 40 questions a day from that exact spread. Add the people who matter and it flags the days your cards meet theirs. The answers are written by AI from my engine and my card text, not by me personally. Cancel anytime.
+          I sell one thing: Card Blueprint Daily ($7/month). It is an app built on the same engine as this site. It knows today&rsquo;s card, your week, your active 52-day planetary window and your year, and it answers up to 40 questions a day from that exact spread. Add the people who matter and it flags the days your cards meet theirs. The answers are written by AI from my engine and my card text, not by me personally. Cancel anytime.
         </p>
         <p>
           Start with the card your birthday maps to. Then compare it with the cards

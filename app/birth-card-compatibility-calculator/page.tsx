@@ -142,7 +142,7 @@ export default function CompatibilityCalculatorPage() {
             data-placement="compat-calculator-copy"
             className="editorial-link"
           >
-            Card Blueprint Daily, $20/month,
+            Card Blueprint Daily, $7/month,
           </a>{" "}
           keeps both birthdays on file, flags the days your cards collide, and answers up to 40 questions a day about the two of you.
         </p>

@@ -16,7 +16,7 @@ import "./landing.css";
 
 const HOME_TITLE = "Card Blueprints: Free Birth Card Lookup & the Card Blueprint Daily App";
 const HOME_DESCRIPTION =
-  "Find your playing-card birth card free in seconds. Then ask your cards anything with Card Blueprint Daily ($20/month): up to 40 questions a day from your exact spread.";
+  "Find your playing-card birth card free in seconds. Then ask your cards anything with Card Blueprint Daily ($7/month): up to 40 questions a day from your exact spread.";
 
 export const metadata: Metadata = {
   title: { absolute: HOME_TITLE },
@@ -72,7 +72,7 @@ export default function Home() {
 
         <section id="readings" className="bp-section bp-readings" aria-labelledby="home-reading-title">
           <div className="bp-rule-head">
-            <span className="bp-label">Card Blueprint Daily · $20/month</span>
+            <span className="bp-label">Card Blueprint Daily · $7/month</span>
           </div>
           <h2 id="home-reading-title" className="bp-h2">
             Ask your cards anything. Every day.

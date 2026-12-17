@@ -767,7 +767,7 @@ function EndOfPageReads({ card, siblings }: { card: CardSeo; siblings: CardSeo[]
       <p className="mt-4 text-sm leading-relaxed text-brand-ink-soft">
         Want your real question answered? Ask the app. It reads the cards you hold that day, up to 40 questions a day.{" "}
         <Link href="/#readings" className="font-medium text-brand-ink underline underline-offset-4">
-          Card Blueprint Daily, $20/month
+          Card Blueprint Daily, $7/month
         </Link>
       </p>
     </section>

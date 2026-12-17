@@ -100,7 +100,7 @@ export function StanReadingCta({
             {buttonText}
           </a>
           <p className="calc-pitch-sub">
-            Free account. The daily AI companion is $20/month.
+            Free account. The daily AI companion is $7/month.
           </p>
           <p className="calc-pitch-course-line">
             Rather learn it yourself?{" "}

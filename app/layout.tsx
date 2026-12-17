@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   // suffix pushed 74 sitemap titles beyond 60 characters.
   title: "Card Blueprints | Birth Cards & Cardology",
   description:
-    "Find your birth card free, explore the 52 card meanings, or ask your cards anything with Card Blueprint Daily ($20/month).",
+    "Find your birth card free, explore the 52 card meanings, or ask your cards anything with Card Blueprint Daily ($7/month).",
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },
@@ -56,7 +56,7 @@ export const metadata: Metadata = {
     url: SITE_URL,
     title: "Card Blueprints — Birth Cards & Cardology",
     description:
-      "Find your birth card free, or ask your cards anything with Card Blueprint Daily ($20/month).",
+      "Find your birth card free, or ask your cards anything with Card Blueprint Daily ($7/month).",
     images: [{ url: "/og/default.png", width: 1200, height: 630, alt: "Card Blueprints" }],
   },
   // No title/description here on purpose. A page that sets its own openGraph

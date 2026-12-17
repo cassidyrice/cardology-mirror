@@ -146,7 +146,7 @@ export const FAQ_SECTIONS: readonly FaqSection[] = [
       {
         id: "personal-readings",
         question: "What do you sell?",
-        answer: "One thing: Card Blueprint Daily, an app for $20 a month. It knows today's card, your week, your 52-day period and your year, and answers up to 40 questions a day from that exact spread. Add the people who matter and it flags the days your cards meet theirs. Answers are written by AI from the Card Blueprints engine and card text. Cancel anytime from inside the app.",
+        answer: "One thing: Card Blueprint Daily, an app for $7 a month. It knows today's card, your week, your 52-day period and your year, and answers up to 40 questions a day from that exact spread. Add the people who matter and it flags the days your cards meet theirs. Answers are written by AI from the Card Blueprints engine and card text. Cancel anytime from inside the app.",
         links: READINGS_NAV.map(reading => ({ href: reading.href, label: `${reading.title} · ${reading.price}` })),
       },
       {

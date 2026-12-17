@@ -36,7 +36,7 @@ export const BIRTHDAY_DIRECTORY_PATH = "/born-on/";
 export const COMPATIBILITY_DIRECTORY_PATH = "/compatibility/";
 
 export const SITE_TAGLINE =
-  "Free birth card calculator. All 52 meanings. Compatibility. Card Blueprint Daily ($20/month): ask your cards up to 40 questions a day.";
+  "Free birth card calculator. All 52 meanings. Compatibility. Card Blueprint Daily ($7/month): ask your cards up to 40 questions a day.";
 
 export const APP_PATHS = [
   "/today",

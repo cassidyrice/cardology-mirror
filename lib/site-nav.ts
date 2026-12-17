@@ -28,7 +28,7 @@ export const MONEY_PATHS = [
   },
   {
     id: "reading",
-    label: "Card Blueprint Daily · $20/mo",
+    label: "Card Blueprint Daily · $7/mo",
     href: "/#readings",
     weight: "offer",
   },

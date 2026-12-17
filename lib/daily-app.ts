@@ -6,7 +6,7 @@
 /** Where the app lives. Change this one line if the app moves. */
 export const DAILY_APP_URL = "https://app.cardblueprints.com";
 export const DAILY_APP_NAME = "Card Blueprint Daily";
-export const DAILY_APP_PRICE = "$20/month";
+export const DAILY_APP_PRICE = "$7/month";
 export const DAILY_APP_DAILY_QUESTIONS = 40;
 /** Home-page section for the app. `/#readings` is kept so every older link still lands on it. */
 export const DAILY_APP_HREF = "/#readings";
