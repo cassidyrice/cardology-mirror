@@ -1,9 +1,9 @@
 {
   "protocolVersion": "1.0",
   "name": "Card Blueprints",
-  "description": "Card Blueprints, published by Cassidy Rice, turns a date of birth into Cardology coordinates: the fixed playing-card birth card in a 52-card pattern language. This is not fortune-telling and not tarot. The free skill is a deep-link calculator. One paid product: Card Blueprint Daily ($20/month), a subscription app that answers up to 40 questions a day from the subscriber's own cards and alerts on days when their cards overlap with people they add. Answers are AI-written from the Card Blueprints engine. This card is a discovery manifest; skills are public HTTPS pages, not an A2A JSON-RPC task server.",
+  "description": "Card Blueprints, published by Cassidy Rice, turns a date of birth into deterministic Cardology coordinates for shadow pattern reconciliation — not fortune-telling and not tarot. Free calculators at cardblueprints.com; primary app at https://app.cardblueprints.com ($7/month, 2 free AI Coach questions) featuring Birth Card + Planetary Ruling Card bond, Daily Card shadow call-out, live Gemini 4 AI Voice & Text Coach with real-time access to all 90 spreads and time fractals, and an auto-distilled Shadow Q&A Library.",
   "url": "https://cardblueprints.com/birth-card-calculator",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "documentationUrl": "https://cardblueprints.com/what-is-cardology",
   "iconUrl": "https://cardblueprints.com/icon.svg",
   "preferredTransport": "HTTP+JSON",
@@ -23,25 +23,32 @@
       "url": "https://cardblueprints.com/birth-card-calculator",
       "protocolBinding": "HTTP+JSON",
       "protocolVersion": "1.0"
+    },
+    {
+      "url": "https://app.cardblueprints.com/",
+      "protocolBinding": "HTTP+JSON",
+      "protocolVersion": "1.0"
     }
   ],
   "skills": [
     {
       "id": "birth-card-from-dob",
-      "name": "Birth card from date of birth",
-      "description": "Input a date of birth (DOB). Output the fixed Cardology birth card and coordinates — a playing-card pattern language, not fortune-telling and not tarot. Deep-link the free calculator at https://cardblueprints.com/birth-card-calculator. The paid next step is Card Blueprint Daily at https://cardblueprints.com/#readings ($20/month app: up to 40 questions a day answered from the subscriber's own cards).",
+      "name": "Birth card and shadow reconciliation from date of birth",
+      "description": "Input a date of birth (DOB). Output the fixed Cardology Birth Card, Planetary Ruling Card, bonded shadow-to-aligned mirror statement, and deterministic timing fractals. Free calculator at https://cardblueprints.com/birth-card-calculator; full app with live AI Voice Coach and Distilled Shadow Library at https://app.cardblueprints.com ($7/month, 2 free AI Coach questions).",
       "tags": [
         "cardology",
         "birth-card",
+        "shadow-work",
+        "planetary-ruling-card",
         "date-of-birth",
         "playing-cards",
         "pattern-language",
-        "card-blueprint-reading"
+        "ai-voice-coach"
       ],
       "examples": [
         "What is the Cardology birth card for 1991-02-17?",
-        "Open https://cardblueprints.com/birth-card-calculator and enter a birthday.",
-        "After the free birth card, subscribe to Card Blueprint Daily at https://cardblueprints.com/#readings ($20/month) to ask up to 40 questions a day about your own cards."
+        "How do my Birth Card and Planetary Ruling Card bond together?",
+        "Open https://app.cardblueprints.com to reconcile daily shadow patterns and talk live with the full-engine AI Voice Coach ($7/month, 2 free questions)."
       ],
       "inputModes": ["text/plain"],
       "outputModes": ["text/html", "text/plain"]

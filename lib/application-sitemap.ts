@@ -65,6 +65,10 @@ export function buildApplicationSitemapEntries(
 
   // 2027 Forecast Hub + all 52 Birth Card 2027 Forecast pages (G2.2).
   entries.push({
+    url: normalizeSitemapUrl(`${SITE_URL}/questions`),
+    lastModified: day("2026-12-17"),
+  });
+  entries.push({
     url: normalizeSitemapUrl(`${SITE_URL}/2027-forecast`),
     lastModified: day(FORECAST_2027_UPDATED),
   });
