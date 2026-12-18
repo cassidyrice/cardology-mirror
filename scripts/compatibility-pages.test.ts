@@ -16,7 +16,7 @@ test("all 1431 compatibility pages offer Card Blueprint Daily ($20/month) with z
   const pages = [compatIndexPage(), ...compatSlugs().map(slug => compatPage(slug)!)];
   expect(pages).toHaveLength(1431);
   for (const page of pages) {
-    expect(page.body).toContain("Card Blueprint Daily · $20/month");
+    expect(page.body).toContain("Card Blueprint Daily · $7/month");
     expect(page.body).toContain("up to 40 questions a day");
     expect(page.body).toContain('href="/#readings"');
     expect(page.body).not.toMatch(/\$99|Card Blueprint Reading|data-open-question-track/);

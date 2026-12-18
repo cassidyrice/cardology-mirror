@@ -36,7 +36,7 @@ test("$13 on public pages only ever means the Birth Card Blueprint", () => {
 test("the only active offer is Card Blueprint Daily ($20/month), with retired instant apps off sale", async () => {
   const { READINGS_NAV } = await import("../lib/readings-nav");
   expect(READINGS_NAV.map((r) => [r.id, r.price])).toEqual([
-    ["card-blueprint-daily", "$20/month"],
+    ["card-blueprint-daily", "$7/month"],
   ]);
   const { CARD_APP_ON_SALE } = await import("../lib/products");
   const { YEAR_AHEAD_ON_SALE } = await import("../lib/year-ahead");

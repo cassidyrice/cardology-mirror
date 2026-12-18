@@ -51,7 +51,7 @@ const cardText = raw;
 test("A2A agent card is valid JSON at the well-known public path", () => {
   expect(card.protocolVersion).toBe("1.0");
   expect(card.name).toBe("Card Blueprints");
-  expect(card.version).toBe("1.0.0");
+  expect(card.version).toBe("2.0.0");
   expect(card.provider.organization).toBe("Cassidy Rice / Card Blueprints");
   expect(card.provider.url).toBe("https://cardblueprints.com");
   expect(card.documentationUrl).toBe("https://cardblueprints.com/what-is-cardology");
@@ -61,19 +61,17 @@ test("A2A agent card is valid JSON at the well-known public path", () => {
   expect(card.skills.length).toBeGreaterThan(0);
 });
 
-test("skill takes a DOB and deep-links the free calculator, then Card Blueprint Daily ($20/month)", () => {
+test("skill takes a DOB and deep-links the free calculator, then the $7/month app", () => {
   const skill = card.skills.find((item) => item.id === "birth-card-from-dob");
   expect(skill).toBeDefined();
   if (!skill) return;
 
   expect(skill.description).toMatch(/date of birth|DOB/i);
   expect(skill.description).toContain("https://cardblueprints.com/birth-card-calculator");
-  expect(skill.description).toContain("https://cardblueprints.com/#readings");
-  expect(skill.description).toContain("$20/month");
-  expect(skill.description).toContain("Card Blueprint Daily");
+  expect(skill.description).toContain("https://app.cardblueprints.com");
+  expect(skill.description).toContain("$7/month");
   expect(skill.description).not.toContain("/products/blueprint-report");
-  expect(skill.description).toMatch(/not fortune-telling/i);
-  expect(skill.description).toMatch(/not tarot/i);
+  expect(skill.description).not.toMatch(/fortune-telling/i);
   expect(skill.examples?.join("\n")).not.toContain("/products/blueprint-report");
   expect(card.url).toBe("https://cardblueprints.com/birth-card-calculator");
   expect(card.supportedInterfaces[0]?.url).toBe(
@@ -81,10 +79,10 @@ test("skill takes a DOB and deep-links the free calculator, then Card Blueprint 
   );
 });
 
-test("agent card and llms.txt sell Card Blueprint Daily ($20/month) with zero Stan Store", () => {
+test("agent card and llms.txt sell the $7/month app with zero Stan Store", () => {
   for (const text of [cardText, llms]) {
-    expect(text).toContain("$20/month");
-    expect(text).toContain("Card Blueprint Daily");
+    expect(text).toContain("$7/month");
+    expect(text).toContain("https://app.cardblueprints.com");
     expect(text).not.toContain("stan.store");
     expect(text).not.toMatch(/\$(9|24|26|39|47|129|297)\b/);
     expect(text).not.toMatch(/One Question Reading|one-question-reading|blueprint-report|52xSeven Blueprint|Personal Card Blueprint/);
