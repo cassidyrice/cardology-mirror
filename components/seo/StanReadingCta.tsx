@@ -100,7 +100,7 @@ export function StanReadingCta({
             {buttonText}
           </a>
           <p className="calc-pitch-sub">
-            Opening the app sends your birthday to it. Membership is $7/month for the full Year, journaling, compatibility and daily Coach access.
+            Opening the app sends your birthday to it. Membership is {DAILY_APP_PRICE} for My Life Book, the full Year, journaling, compatibility and daily Coach access.
           </p>
           <p className="calc-pitch-course-line">
             Rather learn it yourself?{" "}

@@ -22,7 +22,7 @@ export const READING_REPLY_TIME = "Email replies usually arrive within 48 hours.
 /** Full line for the FAQ and contact pages; the home page shows only READING_REPLY_TIME. */
 export const READING_RESPONSE_TIME = `${READING_REPLY_TIME} Past reading orders are still answered.`;
 /** What the app gives free, and what costs money. Matches the app's own paywall. */
-export const DAILY_APP_FREE_LINE = `Free accounts include your cards, birthday comparisons and two text questions total. Membership is ${DAILY_APP_PRICE} for the full Year, compatibility readings, journaling and up to 40 text questions and 5 live voice sessions per day.`;
+export const DAILY_APP_FREE_LINE = `Free accounts include your cards, birthday comparisons and two text questions total. Membership is ${DAILY_APP_PRICE} for My Life Book, the full Year, compatibility readings, journaling and up to ${DAILY_APP_DAILY_QUESTIONS} text questions and 5 live voice sessions per day.`;
 
 export type ManualReading = {
   id: "card-blueprint-daily";
@@ -47,6 +47,7 @@ export const READINGS_NAV: readonly ManualReading[] = [
     description: "See your current period, try a clue, compare birthdays or ask the Coach a question about your cards.",
     includes: [
       `Up to ${DAILY_APP_DAILY_QUESTIONS} text questions a day with membership`,
+      "My Life Book chapters about work, money and relationships",
       "A birthday year in seven periods",
       "Journal entries linked to your cards",
     ],

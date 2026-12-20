@@ -9,9 +9,11 @@ import {
 } from "@/lib/readings-nav";
 
 const USES: Array<{ name: string; line: string }> = [
-  { name: "Today", line: "See the card for your current period and try its question." },
-  { name: "People", line: "Compare birthdays, then ask each other which examples fit." },
-  { name: "Year", line: "Members can revisit a note as one period ends and another begins." },
+  { name: "Today", line: "Try a question from your current period." },
+  { name: "Blueprint", line: "Try your birth card clue free. Members can explore work, money and relationships in My Life Book." },
+  { name: "Year", line: "Members can follow seven periods and keep notes with each card." },
+  { name: "People", line: "Compare birthdays and ask which examples fit." },
+  { name: "Math", line: "See how the same number changes across four suits." },
 ];
 
 function AppPreviewMedia() {
