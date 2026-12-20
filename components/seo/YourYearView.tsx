@@ -1,22 +1,17 @@
 "use client";
 
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 
 import { trackClientFunnelEventOnce } from "@/components/analytics/AnalyticsCapture";
 import { BirthdayField } from "@/components/bp/BirthdayField";
 import { CardClue } from "@/components/bp/CardClue";
 import guide from "@/lib/reading-guide.json";
-import { Gem, gemSuitFromCode } from "@/components/bp/Gem";
+import { CardSpecimen } from "@/components/bp/CardSpecimen";
 import { PlanetGlyph } from "@/components/bp/PlanetGlyph";
 import { buildCycle } from "@/components/timing/cycle";
 import { birthCardSlug } from "@/lib/birth-card-calculator";
 import { parseCard, todayISO } from "@/lib/cards";
-import {
-  buildPeriodMeaning,
-  PERIOD_FILTERS,
-  type PeriodCardSeed,
-} from "@/lib/period-meanings";
 import { buildReading, JokerNotSupportedError } from "@/lib/reading";
 import type { PlanetName } from "@/lib/types";
 import { PLANET_ORDER } from "@/lib/types";
@@ -24,34 +19,15 @@ import { useBirthday } from "@/lib/use-birthday";
 
 const SHORT = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric" });
 
-function firstSentence(text: string): string {
-  const trimmed = text.trim();
-  const match = /^[^.!?]+[.!?]?/.exec(trimmed);
-  return (match?.[0] ?? trimmed).trim();
-}
-
-function meaningLine(seeds: PeriodCardSeed[], card: string, planet: PlanetName): string | null {
-  const shared = guide[card as keyof typeof guide];
-  if (shared) return shared.clue.watch;
-  const seed = seeds.find((s) => s.code === card);
-  const filter = PERIOD_FILTERS.find((entry) => entry.planet === planet);
-  if (!seed || !filter) return null;
-  return firstSentence(buildPeriodMeaning(seed, filter).essence);
-}
+const LONG = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" });
 
 function cardLabel(code: string): string {
   return guide[code as keyof typeof guide]?.name ?? parseCard(code)?.label ?? code;
 }
 
 function CardName({ code }: { code: string }) {
-  const suit = gemSuitFromCode(code);
   const slug = birthCardSlug(code);
-  const inner = (
-    <>
-      {suit ? <Gem suit={suit} size={18} /> : null}
-      {cardLabel(code)}
-    </>
-  );
+  const inner = cardLabel(code);
   return slug ? (
     <Link href={`/birth-card/${slug}`} className="bp-cardlink">
       {inner}
@@ -78,8 +54,6 @@ type Year =
       day: number;
       periods: Period[];
       current: Period;
-      todayPct: number;
-      todayLabel: string;
       weekCard: string | null;
       weekLine: string | null;
     };
@@ -89,15 +63,28 @@ type Year =
  * once on any tool) and the year redraws the moment the date is complete.
  * Your birthday is never stored on our servers: everything runs on this page.
  */
-export function YourYearView({ seeds }: { seeds: PeriodCardSeed[] }) {
+export function YourYearView() {
   const { birthdate, ready, setBirthdate } = useBirthday();
+
+  const [today, setToday] = useState(() => todayISO());
+  useEffect(() => {
+    const refresh = () => { if (!document.hidden) setToday(todayISO()); };
+    refresh();
+    const timer = window.setInterval(refresh, 60000);
+    window.addEventListener("focus", refresh);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener("focus", refresh);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, []);
 
   const year = useMemo<Year | null>(() => {
     if (!birthdate) return null;
     const [, m, d] = birthdate.split("-").map(Number);
     if (m === 12 && d === 31) return { kind: "joker" };
     try {
-      const today = todayISO();
       const reading = buildReading(birthdate, today);
       const cycle = buildCycle(birthdate, new Date(`${today}T12:00:00`));
       const periods = PLANET_ORDER.map((planet, index) => {
@@ -108,30 +95,27 @@ export function YourYearView({ seeds }: { seeds: PeriodCardSeed[] }) {
         return {
           planet,
           card,
-          range: `${SHORT.format(window.start)} – ${SHORT.format(last)}`,
+          range: `${(window.start.getFullYear() === last.getFullYear() ? SHORT : LONG).format(window.start)} – ${LONG.format(last)}`,
           line: guide[card as keyof typeof guide]?.clue.watch ?? null,
           duration: window.durationDays,
           isCurrent: index === cycle.currentIndex,
           isPast: index < cycle.currentIndex,
         };
       });
-      const dayOfYear = cycle.currentIndex * 52 + cycle.daysIntoCurrent;
       const weekCard = reading.daily?.bc?.card ?? null;
       return {
         kind: "year",
         day: cycle.daysIntoCurrent + 1,
         periods,
         current: periods[cycle.currentIndex]!,
-        todayPct: Math.min(99.5, ((dayOfYear + 0.5) / periods.reduce((sum, p) => sum + p.duration, 0)) * 100),
-        todayLabel: SHORT.format(new Date(`${today}T12:00:00`)),
         weekCard,
-        weekLine: weekCard ? meaningLine(seeds, weekCard, reading.daily.period_planet as PlanetName) : null,
+        weekLine: weekCard ? guide[weekCard as keyof typeof guide]?.clue.watch ?? null : null,
       };
     } catch (error) {
       if (error instanceof JokerNotSupportedError) return { kind: "joker" };
       return null;
     }
-  }, [birthdate, seeds]);
+  }, [birthdate, today]);
 
   useEffect(() => {
     if (year?.kind === "year") trackClientFunnelEventOnce("year_viewed", { placement: "your-year" });
@@ -147,7 +131,7 @@ export function YourYearView({ seeds }: { seeds: PeriodCardSeed[] }) {
             value={ready ? birthdate : ""}
             onValid={setBirthdate}
             onClear={() => setBirthdate("")}
-            hint="Saved in this tab and shared when you open the app."
+            hint="Saved in this tab. Clear the date to remove it."
           />
         </div>
         {year?.kind === "year" ? (
@@ -177,46 +161,74 @@ export function YourYearView({ seeds }: { seeds: PeriodCardSeed[] }) {
         <p className="bp-red">That isn&rsquo;t a full date. Year, month and day.</p>
       ) : (
         <>
-          <section className="cb-year-current" data-period-card={year.current.card} aria-label="Current period">
-            <CardClue key={birthdate} code={year.current.card}
-              label={`${year.current.planet} · Day ${year.day} of ${year.current.duration}`} />
-            {year.weekCard && <p className="bp-quiet">This week · <CardName code={year.weekCard} />
-              {year.weekLine ? ` ${year.weekLine}` : ""}</p>}
-          </section>
+          <PeriodExplorer key={`${birthdate}-${today}`} year={year} />
 
           <section aria-labelledby="year-periods-heading">
             <div className="bp-rule-head">
               <h2 id="year-periods-heading" className="bp-label">
-                Your seven periods
+                All seven dates and cards
               </h2>
             </div>
-            <div className="bp-timeline-wrap">
-              <div className="bp-timeline-frame">
-              <ol className="bp-timeline">
-                {year.periods.map((p) => (
-                  <li key={p.planet} className={p.isCurrent ? "is-now" : undefined} aria-current={p.isCurrent ? "true" : undefined}>
-                    <PlanetGlyph planet={p.planet} size={24} />
-                    <span>{p.planet}</span>
-                    <span className="bp-mono bp-quiet">{p.range}</span>
-                    <CardName code={p.card} />
-                    {p.line && <details><summary>Show clue</summary><p>{p.line}</p></details>}
-                    <span className="bp-label">{p.isCurrent ? "Now" : p.isPast ? "Past" : "Ahead"}</span>
-                  </li>
-                ))}
-              </ol>
-                <div className="bp-timeline-today" style={{ left: `${year.todayPct}%` }} aria-hidden="true">
-                  <span>Today · {year.todayLabel}</span>
-                </div>
-              </div>
-            </div>
+            <ol className="bp-timeline">
+              {year.periods.map((p) => (
+                <li key={p.planet} className={p.isCurrent ? "is-now" : undefined} aria-current={p.isCurrent ? "date" : undefined}>
+                  <div className="cb-year-art" aria-hidden="true"><CardSpecimen code={p.card} size="sm" /></div>
+                  <strong>{p.planet}</strong>
+                  <span className="cb-year-dates">{p.range}</span>
+                  <CardName code={p.card} />
+                  <span className="bp-label">{p.isCurrent ? "Now" : p.isPast ? "Past" : "Ahead"}</span>
+                  {p.line && (
+                    <details>
+                      <summary>Clue for {p.planet}</summary>
+                      <p>{p.line}</p>
+                    </details>
+                  )}
+                </li>
+              ))}
+            </ol>
           </section>
 
           <p className="bp-quiet">
-            The planets stay in order. Your cards can change at each birthday.{" "}
-            <Link href="/#readings">Ask in Card Blueprint Daily</Link>.
+            The seven periods are free to explore here. In the Year tab, members can compare past years, keep notes, download a printable yearbook and create calendar reminders.{" "}
+            <Link href="/#readings">See what membership includes</Link>.
           </p>
         </>
       )}
     </div>
+  );
+}
+
+function PeriodExplorer({ year }: { year: Extract<Year, { kind: "year" }> }) {
+  const [selected, setSelected] = useState(year.current);
+  return (
+    <section className="cb-year-current" aria-label="Explore a period" data-period-card={selected.card}>
+      <div className="cb-year-head">
+        <h2>Your seven periods</h2>
+        <button type="button" disabled={selected.isCurrent} onClick={() => setSelected(year.current)}>
+          {selected.isCurrent ? "Today" : "Back to today"}
+        </button>
+      </div>
+      <div className="cb-year-jumps" role="group" aria-label="Choose a period">
+        {year.periods.map((period, i) => (
+          <button type="button" key={period.planet} aria-pressed={selected.planet === period.planet}
+            aria-current={period.isCurrent ? "date" : undefined}
+            aria-label={`${period.planet}, ${cardLabel(period.card)}, ${period.range}${period.isCurrent ? ", current period" : ""}`}
+            onClick={() => setSelected(period)}>
+            <span>{i + 1}</span><strong>{period.card}</strong>
+          </button>
+        ))}
+      </div>
+      <div className="cb-year-range" aria-live="polite" aria-atomic="true">
+        <span>{selected.range}</span>
+        <strong>{selected.isCurrent ? `Day ${year.day} of ${selected.duration}` :
+          `${selected.isPast ? "Past" : "Ahead"} · ${selected.duration} days`}</strong>
+      </div>
+      <CardClue key={selected.planet} code={selected.card}
+        label={`${selected.planet} · Period ${PLANET_ORDER.indexOf(selected.planet) + 1} of 7`} />
+      {selected.isCurrent && year.weekCard && (
+        <p className="bp-quiet">This week · <CardName code={year.weekCard} />
+          {year.weekLine ? ` ${year.weekLine}` : ""}</p>
+      )}
+    </section>
   );
 }
