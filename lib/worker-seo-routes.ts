@@ -82,6 +82,14 @@ export function birthdayWorkerPathFromIsoDate(isoDate: string): string | null {
   return `/born-on/${MONTH_SLUGS[parsed.month - 1]}-${parsed.day}`;
 }
 
+/** Old /birth-card/may-15 links use the same month/day validation as the calculator. */
+export function legacyBirthdayPath(pathname: string): string | null {
+  const parts = /^\/birth-card\/([a-z]+)-(\d{1,2})$/.exec(pathname);
+  if (!parts) return null;
+  const month = MONTH_SLUGS.findIndex(slug => slug === parts[1]) + 1;
+  return birthdayWorkerPathFromIsoDate(`2000-${String(month).padStart(2, "0")}-${parts[2].padStart(2, "0")}`);
+}
+
 export function birthdayWorkerLinkForReveal(
   revealedBirthdate: string,
   todayIso: string,

@@ -44,6 +44,12 @@ export function CardClue({code, label}: {code: string; label: string}) {
         <blockquote>“{card.example}”</blockquote>
         <p>{card.prompt}</p>
       </details>
+      <details>
+        <summary>What to watch for today</summary>
+        <p>{card.secondLook}</p>
+        <p><strong>What could help</strong><br />{clue.help}</p>
+        <p><strong>What could get in the way</strong><br />{clue.snag}</p>
+      </details>
     </section>
   );
 }

@@ -7,24 +7,7 @@ import { publicBirthCardCode } from "./birth-card-truth";
 import { parseCard, SUIT_GLYPH, SUIT_DOMAIN, SUIT_COLOR, type Suit } from "./cards";
 import THREE_LENS from "./card-meanings.json";
 import CARD_DESCRIPTIONS from "./engine-data/card-descriptions.json";
-import CARD_SEO_OVERRIDES from "@/content/card-seo.json";
-
-export interface CardSeoOverride {
-  slug: string;
-  priority: string;
-  title: string;
-  meta: string;
-  quickAnswer: string;
-  faqToAppend: { q: string; a: string }[];
-}
-
-const CARD_SEO_BY_SLUG = new Map<string, CardSeoOverride>(
-  (CARD_SEO_OVERRIDES as CardSeoOverride[]).map((entry) => [entry.slug, entry]),
-);
-
-export function cardSeoOverrideBySlug(slug: string): CardSeoOverride | null {
-  return CARD_SEO_BY_SLUG.get(slug) ?? null;
-}
+import guide from "./reading-guide.json";
 
 type ThreeLens = { name: string; under: string; sweet_spot: string; over: string };
 type Description = {
@@ -167,69 +150,9 @@ export function cardsBySuit(): { suit: Suit; domain: string; cards: CardSeo[] }[
   return SUITS.map((suit) => ({ suit, domain: SUIT_DOMAIN[suit], cards: allCardSeo().filter((c) => c.suit === suit) }));
 }
 
-const MONTH_ABBR = [
-  "Jan",
-  "Feb",
-  "Mar",
-  "Apr",
-  "May",
-  "Jun",
-  "Jul",
-  "Aug",
-  "Sep",
-  "Oct",
-  "Nov",
-  "Dec",
-] as const;
-
-function archetypeNickname(title: string | null): string | null {
-  if (!title) return null;
-  // lens.name fallbacks look like "9 OF HEARTS", not an archetype nickname.
-  if (/\bof\s+(hearts|clubs|diamonds|spades)\b/i.test(title)) return null;
-  const nickname = title.replace(/^the\s+/i, "").trim().toLowerCase();
-  return nickname || null;
-}
-
-function formatBirthDate(date: BirthdateSeo): string {
-  return `${MONTH_ABBR[date.month - 1]} ${date.day}`;
-}
-
-function birthDateRange(card: CardSeo): string | null {
-  const dates = birthDatesForCard(card);
-  if (dates.length === 0) return null;
-  const first = dates[0];
-  const last = dates[dates.length - 1];
-  if (first.month === last.month && first.day === last.day) {
-    return formatBirthDate(first);
-  }
-  return `${formatBirthDate(first)} to ${formatBirthDate(last)}`;
-}
-
 export function cardMeta(card: CardSeo): { title: string; description: string } {
-  const override = cardSeoOverrideBySlug(card.slug);
-  if (override) {
-    return { title: override.title, description: override.meta };
-  }
-  // Template for all 52 /birth-card/{slug} pages. GSC 2026-09: "{card} meaning",
-  // "{card} meaning love" and "{card} cartomancy" queries show these pages at
-  // positions 9-30 with no clicks, so the title now names all three intents.
-  // Root layout does not append a brand suffix.
-  const title = `${card.label} Meaning: Birth Card, Love & Cartomancy`;
-  const nickname = archetypeNickname(card.title);
-  const range = birthDateRange(card);
-  // Google truncates snippets past ~160 chars; trim the longest templates step by step.
-  const fit = (d: string) =>
-    [
-      d,
-      d.replace(" you avoid,", ","),
-      d.replace(" you avoid,", ",").replace(" as a birth card and in a reading:", " as a birth card:"),
-    ].find((v) => v.length <= 160) ?? d;
-  const description = fit(
-    nickname && range
-      ? `${card.label} meaning as a birth card and in a reading: ${nickname}, the shadow you avoid, love, work, ${range}. Playing cards, not tarot. Free calculator.`
-      : `${card.label} meaning as a birth card and in a reading: the pattern, the shadow you avoid, love, work, exact birth dates. Playing cards, not tarot. Free calculator.`,
-  );
-  return { title, description };
+  const item = guide[card.code as keyof typeof guide];
+  return { title: `${item.name} meaning | Birth dates, love and work`, description: item.meaning };
 }
 
 let _dates: BirthdateSeo[] | null = null;
@@ -274,20 +197,18 @@ export function birthDatesForCard(card: CardSeo): BirthdateSeo[] {
   return allBirthdateSeo().filter((d) => d.card.slug === card.slug);
 }
 
-export function dateMeta(date: BirthdateSeo): { title: string; description: string } {
+export function birthdayMeta(dateLabel: string, code: string) {
+  const card = guide[code as keyof typeof guide];
   return {
-    title: `${date.label} Birth Card: ${date.card.label}`,
-    description: clamp(
-      `Born on ${date.label}? Your Cardology birth card is the ${date.card.label}${date.card.title ? ` (${date.card.title})` : ""}. Meaning, ruling card, the shadow you avoid. Not tarot.`,
-      155,
-    ),
+    title: `${dateLabel} birth card | ${card?.name ?? "The Joker"} | Card Blueprints`,
+    description: card
+      ? `The ${dateLabel} birth card is the ${card.name}. Explore ${card.domain} through a small experiment, then see how the date maps to the deck.`
+      : "December 31 maps to the Joker, solar value 0. See how the calculation works and try a reflection outside the 52-card spread.",
   };
 }
 
-function clamp(s: string, n: number): string {
-  s = s.replace(/\s+/g, " ").trim();
-  if (s.length <= n) return s;
-  return s.slice(0, n - 1).replace(/[\s,;:.]+\S*$/, "") + "…";
+export function dateMeta(date: BirthdateSeo) {
+  return birthdayMeta(date.label, date.card.code);
 }
 
 export const SUIT_LIST = SUITS;

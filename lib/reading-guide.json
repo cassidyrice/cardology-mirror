@@ -28,7 +28,16 @@
     },
     "meaning": "A connection can begin with one person deciding to reach out.",
     "example": "I kept hoping my sister would call. Yesterday I sent her a photo of the fort we built as kids. We talked for an hour.",
-    "prompt": "Who would you like to reach out to, and what could you say first?"
+    "prompt": "Who would you like to reach out to, and what could you say first?",
+    "secondLook": "That name you nearly typed? See if you want to say hello or just miss a moment you shared.",
+    "practice": {
+      "relationship": "What little thing did you save to show someone later?",
+      "work": "Look at the draft you keep saving. Is there one person you would actually like to work with? What would you ask them?",
+      "reflection": [
+        "Did you delete a message you wanted to send?",
+        "Did you open the chat again before you put the phone down?"
+      ]
+    }
   },
   "2♥": {
     "rank": 2,
@@ -59,7 +68,16 @@
     },
     "meaning": "Two people can be close and still want different things. Each gets a say in what happens between them.",
     "example": "I said anywhere was fine for dinner. Halfway through the meal I realized I’d wanted us to cook together.",
-    "prompt": "When you last said ‘whatever you want,’ what did you want?"
+    "prompt": "When you last said ‘whatever you want,’ what did you want?",
+    "secondLook": "Try naming two places you’d enjoy. Watch which one you secretly hope they pick.",
+    "practice": {
+      "relationship": "Which small choice did you both get a say in?",
+      "work": "Which offer sounded good until you found out who you would be working with? What did that change for you?",
+      "reflection": [
+        "When you said “either,” which option were you quietly hoping for?",
+        "Did you keep offering new choices after you had both picked one?"
+      ]
+    }
   },
   "3♥": {
     "rank": 3,
@@ -90,7 +108,16 @@
     },
     "meaning": "A feeling can reach another person through a word, a look or a gesture. Sometimes what comes across is different from what you meant.",
     "example": "I laughed when my friends teased me about getting lost again. Later I told one of them how embarrassed I’d been.",
-    "prompt": "When did your reaction on the outside differ from what you felt inside?"
+    "prompt": "When did your reaction on the outside differ from what you felt inside?",
+    "secondLook": "Read your last “thanks” without your tone of voice. Would they hear what it meant to you?",
+    "practice": {
+      "relationship": "Which small gesture got a bigger smile than the words beside it?",
+      "work": "Think of the last time someone praised your work. Did you tell the person whose help made it possible?",
+      "reflection": [
+        "Did you laugh at a joke you wished would stop?",
+        "Did you top the joke with another one about yourself?"
+      ]
+    }
   },
   "4♥": {
     "rank": 4,
@@ -121,7 +148,16 @@
     },
     "meaning": "A predictable ritual gives a relationship structure. A change in plans can hurt when that ritual is how you count on feeling close.",
     "example": "When Dad canceled our Sunday walk, I was surprised by how much it hurt. That walk is when we actually talk.",
-    "prompt": "Which small ritual helps you feel close to someone?"
+    "prompt": "Which small ritual helps you feel close to someone?",
+    "secondLook": "A plan changes. Would setting a new time soften the sting, or was there something special about today?",
+    "practice": {
+      "relationship": "When did a familiar routine make you feel expected?",
+      "work": "A coworker cancels your usual check-in. Would a new time solve it, or did you need their company today?",
+      "reflection": [
+        "Which part of the canceled plan did you miss without saying so?",
+        "Did you spend longer rebuilding the original plan than you had left together?"
+      ]
+    }
   },
   "5♥": {
     "rank": 5,
@@ -152,7 +188,16 @@
     },
     "meaning": "Changing the rhythm of a conversation can help people reconnect. Repeating the same argument louder can feel like motion while both people stay stuck.",
     "example": "I asked for ten minutes on the porch before we talked. When I came back, I could hear what she was asking me.",
-    "prompt": "How would you ask for space while letting someone know you still care?"
+    "prompt": "How would you ask for space while letting someone know you still care?",
+    "secondLook": "If the same fight starts up, see what happens when you ask a new question instead of making your point again.",
+    "practice": {
+      "relationship": "When did a change of scenery make it easier to reconnect?",
+      "work": "When a project changed hands, what did you miss first, the task or the people you did it with?",
+      "reflection": [
+        "Did you say you had time to talk while edging toward the door?",
+        "When you got the space you wanted, did you leave the other person waiting for a time to talk?"
+      ]
+    }
   },
   "6♥": {
     "rank": 6,
@@ -183,7 +228,16 @@
     },
     "meaning": "Making peace can mean sharing the responsibility for coming back to a difficult conversation.",
     "example": "I said we were fine so we could get through dinner. The next day I asked if we could finish the conversation.",
-    "prompt": "What would you want to say if you could revisit a conversation calmly?"
+    "prompt": "What would you want to say if you could revisit a conversation calmly?",
+    "secondLook": "Notice who breaks the silence after a tense moment. Does the same person always have to go first?",
+    "practice": {
+      "relationship": "What small gesture did you recognize as a peace offering?",
+      "work": "After a tense meeting, who did the work of getting everyone talking again? Did that time count anywhere?",
+      "reflection": [
+        "Which sentence did you swallow to end the argument?",
+        "Did you keep arguing your side in your head after the room went quiet?"
+      ]
+    }
   },
   "7♥": {
     "rank": 7,
@@ -214,7 +268,16 @@
     },
     "meaning": "When a reply is missing, it’s easy to fill the gap yourself. Trust might mean leaving the question open for a while.",
     "example": "When my friend went quiet, I replayed our last night out. It turned out she was busy moving her mom into a new place.",
-    "prompt": "What have you been assuming about someone’s silence?"
+    "prompt": "What have you been assuming about someone’s silence?",
+    "secondLook": "Before rereading a short reply, imagine the sender walking into a meeting. Does the tone change?",
+    "practice": {
+      "relationship": "When someone was quiet, what else did you notice about how they treated you?",
+      "work": "Read the last short message you received about your work. Which words were on the screen, and which tone did you add?",
+      "reflection": [
+        "Did you hesitate to ask whether your message arrived?",
+        "How many explanations did you come up with before you heard back?"
+      ]
+    }
   },
   "8♥": {
     "rank": 8,
@@ -245,7 +308,16 @@
     },
     "meaning": "One person’s mood can shift the whole room. Sometimes the kindest influence is making it safe for a feeling to last.",
     "example": "I ran out of ways to cheer him up. We sat on the steps for a while. Later he thanked me for staying.",
-    "prompt": "When might your company help more than a solution?"
+    "prompt": "When might your company help more than a solution?",
+    "secondLook": "When you want to cheer someone up, wait one breath. They may have more to say.",
+    "practice": {
+      "relationship": "What happened when you asked whether they wanted ideas or company?",
+      "work": "A teammate looks frustrated. Before taking the job off their hands, could you ask which part they want to keep?",
+      "reflection": [
+        "Did you skip asking what happened when you saw the look on their face?",
+        "Did you try a second joke when the first one went quiet?"
+      ]
+    }
   },
   "9♥": {
     "rank": 9,
@@ -276,7 +348,16 @@
     },
     "meaning": "An ending can bring the part of a relationship you most want to keep into focus.",
     "example": "I thought I missed my old apartment. Then I realized I missed the neighbors stopping by, so I invited them over.",
-    "prompt": "What part of a goodbye would you like to keep in your life?"
+    "prompt": "What part of a goodbye would you like to keep in your life?",
+    "secondLook": "A song brings someone back. Which part would you keep, the song or the story that goes with it?",
+    "practice": {
+      "relationship": "What familiar act of care did you learn from someone you miss?",
+      "work": "After a project ends, notice whose updates you still look for. Is there a conversation you want to keep going?",
+      "reflection": [
+        "Whose goodbye did you rush because there were still boxes to pack?",
+        "Did you find another job to do as soon as the last box was taped?"
+      ]
+    }
   },
   "10♥": {
     "rank": 10,
@@ -307,7 +388,16 @@
     },
     "meaning": "Bringing people together can create a place for everyone. The person doing the welcoming needs a place too.",
     "example": "I spent the whole party topping up drinks. Next time I want to sit down while my friends are still telling stories.",
-    "prompt": "Where would you like to join in instead of hosting?"
+    "prompt": "Where would you like to join in instead of hosting?",
+    "secondLook": "Halfway through the gathering, look for whoever made it happen. Have they had a chance to sit down?",
+    "practice": {
+      "relationship": "Who made a place for the person who arrived last?",
+      "work": "Think about the last team celebration. Did the person who arranged it get to sit down with everyone else?",
+      "reflection": [
+        "When you counted the chairs, did you include yourself?",
+        "Did you spend the whole meal checking on everyone else’s table?"
+      ]
+    }
   },
   "J♥": {
     "rank": 11,
@@ -338,7 +428,16 @@
     },
     "meaning": "Play can bridge the gap between how you feel and what you’re ready to say out loud.",
     "example": "I joked that my best friend had better save me a seat at her wedding. What I meant was that I missed her.",
-    "prompt": "Which joke of yours has a serious sentence hiding inside it?"
+    "prompt": "Which joke of yours has a serious sentence hiding inside it?",
+    "secondLook": "Try finishing “I’m only joking about…” with the part you mean. See if anything surprises you.",
+    "practice": {
+      "relationship": "What private joke helped someone feel remembered?",
+      "work": "Did a joke make it easier to ask for help, or did the conversation move on before anyone answered?",
+      "reflection": [
+        "What were you about to say before you made everyone laugh?",
+        "Did a second punchline cut off someone trying to answer seriously?"
+      ]
+    }
   },
   "Q♥": {
     "rank": 12,
@@ -369,7 +468,16 @@
     },
     "meaning": "Caring for one another gets easier when there’s room to ask what would actually help.",
     "example": "I was about to cancel my afternoon to help my neighbor move. All she wanted was to borrow my cart.",
-    "prompt": "What could you ask before stepping in to help?"
+    "prompt": "What could you ask before stepping in to help?",
+    "secondLook": "When you think “They need a hug,” try asking. Their answer might be different today.",
+    "practice": {
+      "relationship": "How did their idea of comfort compare with your first guess?",
+      "work": "Who gets the difficult customer calls? What happens to that person’s own list while they listen?",
+      "reflection": [
+        "Which part of your own plan did you quietly put aside?",
+        "Did you finish a job someone only asked you to help start?"
+      ]
+    }
   },
   "K♥": {
     "rank": 13,
@@ -400,7 +508,16 @@
     },
     "meaning": "Being the person others lean on can leave little practice asking for support in return.",
     "example": "I almost said I was fine again. This time I told my brother I’d had a hard week and asked if we could take a walk.",
-    "prompt": "Who could you let in on a hard day?"
+    "prompt": "Who could you let in on a hard day?",
+    "secondLook": "Who checked on you today? Notice whether you changed the subject before they could ask twice.",
+    "practice": {
+      "relationship": "Who got to hear how your day really went?",
+      "work": "At the next disagreement, listen for the first person who says it’s settled. Did everyone get a turn to speak?",
+      "reflection": [
+        "When someone asked how you were, did “fine” come out before you checked?",
+        "Did you turn the conversation back to their problem before they could ask again?"
+      ]
+    }
   },
   "A♣": {
     "rank": 1,
@@ -431,7 +548,16 @@
     },
     "meaning": "A single question can start a whole line of thought.",
     "example": "I almost nodded along when everyone talked about composting. Asking how to start got me a tour of a neighbor’s garden.",
-    "prompt": "What would you ask if you knew nobody would mind explaining?"
+    "prompt": "What would you ask if you knew nobody would mind explaining?",
+    "secondLook": "When a new word goes by, ask for an example. Notice who else looks relieved.",
+    "practice": {
+      "relationship": "What question helped someone tell you more about themselves?",
+      "work": "What was the first question you wrote down about the job? Does the finished plan answer it?",
+      "reflection": [
+        "What word did you write down instead of asking what it meant?",
+        "Did you open another search tab before trying the answer you found?"
+      ]
+    }
   },
   "2♣": {
     "rank": 2,
@@ -462,7 +588,16 @@
     },
     "meaning": "An exchange of ideas works best when each person gets to finish a thought.",
     "example": "I liked her idea for the event, so I nearly dropped mine. We ended up using her venue and my shorter format.",
-    "prompt": "Which part of your idea would you still like someone to hear?"
+    "prompt": "Which part of your idea would you still like someone to hear?",
+    "secondLook": "Listen to the last five words before you answer. Sometimes that’s where the real question lives.",
+    "practice": {
+      "relationship": "When did someone’s way of listening change what you shared?",
+      "work": "You agreed to send a draft “soon.” Ask when the other person expected to see it. How close were your two answers?",
+      "reflection": [
+        "What was your first idea before you heard theirs?",
+        "Did you keep explaining your idea after they could repeat it back to you?"
+      ]
+    }
   },
   "3♣": {
     "rank": 3,
@@ -493,7 +628,16 @@
     },
     "meaning": "One idea can connect two others. The challenge is deciding which one to express first.",
     "example": "I sat down to write a story and came up with a podcast and a game. I put those ideas aside long enough to finish the first page.",
-    "prompt": "Which idea would you like to give your full attention for a little while?"
+    "prompt": "Which idea would you like to give your full attention for a little while?",
+    "secondLook": "Write the question at the top of the page. Which idea underneath belongs on a different page?",
+    "practice": {
+      "relationship": "What story helped someone close to you understand your point?",
+      "work": "Describe your idea to a new coworker in one sentence. Which part do they ask you to explain?",
+      "reflection": [
+        "Which idea never made it out of your notes?",
+        "How many new drafts did you start while the first one was still open?"
+      ]
+    }
   },
   "4♣": {
     "rank": 4,
@@ -524,7 +668,16 @@
     },
     "meaning": "A rule gives a familiar structure to your thinking. It can make decisions predictable even when the original reason for the rule has disappeared.",
     "example": "I always wrote a full agenda for our two-person meeting. We tried one question instead and finished in ten minutes.",
-    "prompt": "Which rule would you like to try doing without once?"
+    "prompt": "Which rule would you like to try doing without once?",
+    "secondLook": "Listen for “That’s how we do it.” Who can still explain why?",
+    "practice": {
+      "relationship": "Which unwritten rule did you both seem to know?",
+      "work": "Read the instructions you left for someone else. Which step needs something only you know?",
+      "reflection": [
+        "Did you drop a suggestion because it sounded unfamiliar?",
+        "When the old rule came up, how long did you spend defending it before asking what it solved?"
+      ]
+    }
   },
   "5♣": {
     "rank": 5,
@@ -555,7 +708,16 @@
     },
     "meaning": "A fresh perspective can get an idea moving. Jumping from one explanation to the next can also keep you circling the same question.",
     "example": "I nearly quit Spanish for Italian when the verbs got hard. A conversation group made Spanish interesting again.",
-    "prompt": "What would make the difficult part worth exploring?"
+    "prompt": "What would make the difficult part worth exploring?",
+    "secondLook": "Same search, new words? Name a result that would actually change what you do next.",
+    "practice": {
+      "relationship": "Which conversation gave you a different way to see a familiar disagreement?",
+      "work": "Count how many tabs you opened to compare two tools. Which fact would actually change your choice?",
+      "reflection": [
+        "Which question did you stop asking when the answer got complicated?",
+        "Did you switch to a new topic at the same tricky step twice?"
+      ]
+    }
   },
   "6♣": {
     "rank": 6,
@@ -586,7 +748,16 @@
     },
     "meaning": "Fairness can mean applying the same standard to your own mistakes that you use when advising a friend.",
     "example": "When my teammate mixed up two dates, I told her it was easy to fix. I made the same mistake and called myself careless.",
-    "prompt": "What would you tell a friend who made your last mistake?"
+    "prompt": "What would you tell a friend who made your last mistake?",
+    "secondLook": "Read a critical thought in a friend’s voice. Which word would you ask them to take back?",
+    "practice": {
+      "relationship": "Which words would you soften if a friend were listening?",
+      "work": "Look at what people wrote down after a meeting. Did the same person leave with the same job on both lists?",
+      "reflection": [
+        "Which kind sentence did you offer a friend and leave out when talking to yourself?",
+        "Did you keep reviewing your mistake after you had already fixed it?"
+      ]
+    }
   },
   "7♣": {
     "rank": 7,
@@ -617,7 +788,16 @@
     },
     "meaning": "Sharing an unfinished idea takes trust. Another round of edits can feel safer than finding out what someone thinks.",
     "example": "I changed the opening line twelve times. When I finally let a friend read it, she loved the opening and got lost halfway through.",
-    "prompt": "What could you learn by showing someone an unfinished version?"
+    "prompt": "What could you learn by showing someone an unfinished version?",
+    "secondLook": "Before another edit, find one word that could actually confuse the reader. What’s the rest of the editing for?",
+    "practice": {
+      "relationship": "Whose opinion did you picture while polishing the message?",
+      "work": "Take one assumption out of an estimate. Who could tell you whether it belongs there?",
+      "reflection": [
+        "Who was ready to see the draft before you felt ready to show it?",
+        "Did the last edit put a word back exactly where it started?"
+      ]
+    }
   },
   "8♣": {
     "rank": 8,
@@ -648,7 +828,16 @@
     },
     "meaning": "A conversation can keep shaping your thoughts long after it ends. That attention might reveal a useful repair or keep the same exchange on repeat.",
     "example": "I spent the bus ride inventing better replies. By my stop I knew there was just one thing I wanted to clear up.",
-    "prompt": "What, if anything, still needs to be said?"
+    "prompt": "What, if anything, still needs to be said?",
+    "secondLook": "Still having that conversation in your head? Keep just the sentence you wish they’d heard.",
+    "practice": {
+      "relationship": "What did you wish someone close to you had understood?",
+      "work": "Look at the last recommendation you made. Can someone tell what evidence would change your mind?",
+      "reflection": [
+        "What did you still want to ask when the conversation ended?",
+        "How many versions of your reply did you rehearse on the way home?"
+      ]
+    }
   },
   "9♣": {
     "rank": 9,
@@ -679,7 +868,16 @@
     },
     "meaning": "Finishing an explanation can mean letting someone else decide what to do with your advice.",
     "example": "I sent my cousin a list of tips for his first interview. I kept checking my phone because I wanted to know I’d been useful.",
-    "prompt": "What response were you hoping for the last time you gave advice?"
+    "prompt": "What response were you hoping for the last time you gave advice?",
+    "secondLook": "They understood and chose differently. Notice whether you feel the urge to explain the whole thing again.",
+    "practice": {
+      "relationship": "When a friend chose differently, what advice did you feel tempted to repeat?",
+      "work": "Which sentence do you still explain to every new hire even though the process changed months ago?",
+      "reflection": [
+        "Did you hold back a useful tip because you weren’t sure it would help?",
+        "Did you check for a thank you more than once after sending the tip?"
+      ]
+    }
   },
   "10♣": {
     "rank": 10,
@@ -710,7 +908,16 @@
     },
     "meaning": "For an idea to move through a group, the person telling the story has to leave room for other voices.",
     "example": "I skipped the long backstory and asked what everyone wanted to know. Their first question got right to the part I cared about.",
-    "prompt": "What is the one idea you’d most like people to take away?"
+    "prompt": "What is the one idea you’d most like people to take away?",
+    "secondLook": "Ask someone what they remember. See if the detail that stuck was the one you meant to emphasize.",
+    "practice": {
+      "relationship": "Whose version of a shared memory did you hear for the first time?",
+      "work": "After a long update, ask one reader what they need to do next. Is it the part you hoped they would remember?",
+      "reflection": [
+        "What was the one point you wanted them to remember?",
+        "Did someone take a breath to speak and then let it out while you kept talking?"
+      ]
+    }
   },
   "J♣": {
     "rank": 11,
@@ -741,7 +948,16 @@
     },
     "meaning": "Quick thinking can connect ideas in surprising ways. Sometimes a clever reply takes the place of the answer you wanted to give.",
     "example": "When my boss asked what I wanted to learn, I made a joke about naps. I wish I’d asked to try editing.",
-    "prompt": "What answer came to you after the laugh?"
+    "prompt": "What answer came to you after the laugh?",
+    "secondLook": "After the laugh, check whether the question is still hanging in the air.",
+    "practice": {
+      "relationship": "Which clever remark helped someone say something difficult?",
+      "work": "You found a clever shortcut. Hand it to someone who has never seen it. Where do they pause?",
+      "reflection": [
+        "Did “I don’t know yet” feel harder to say than the funny answer?",
+        "Did everyone laugh and then have to ask the original question again?"
+      ]
+    }
   },
   "Q♣": {
     "rank": 12,
@@ -772,7 +988,16 @@
     },
     "meaning": "Careful listening gives a person room to correct your first impression.",
     "example": "I thought my daughter hated the new school because she was quiet on the drive home. She told me she was tired of talking.",
-    "prompt": "What could you ask that leaves room for an unexpected answer?"
+    "prompt": "What could you ask that leaves room for an unexpected answer?",
+    "secondLook": "Listen for “Well, actually…” after you sum up a story. The correction may be the most important part.",
+    "practice": {
+      "relationship": "When you paused, what did the person beside you add?",
+      "work": "When someone asks how to do a task, which question helps them work out the next step themselves?",
+      "reflection": [
+        "Which detail did you forget to ask your friend about?",
+        "Did you finish their sentence and hear “Actually…”?"
+      ]
+    }
   },
   "K♣": {
     "rank": 13,
@@ -803,7 +1028,16 @@
     },
     "meaning": "Leading a discussion includes taking responsibility for changing your mind when someone makes a good point.",
     "example": "I was halfway through defending our plan when I realized the new guy had spotted a problem I’d missed.",
-    "prompt": "Which part of someone else’s argument deserves another look?"
+    "prompt": "Which part of someone else’s argument deserves another look?",
+    "secondLook": "Before sharing your favorite plan, ask the quietest person who wants to speak. What changes when you go last?",
+    "practice": {
+      "relationship": "How easy was it for someone close to you to disagree?",
+      "work": "Read the last decision you announced. Is it clear who can change it if new information comes in?",
+      "reflection": [
+        "Could you repeat the part of their idea you disagreed with?",
+        "Did you start your reply while they were still giving their example?"
+      ]
+    }
   },
   "A♦": {
     "rank": 1,
@@ -834,7 +1068,16 @@
     },
     "meaning": "The first spark of wanting something can point to a value you haven’t put into words yet.",
     "example": "I envied my friend’s camper until I pictured driving it. What I wanted was a weekend with no plans.",
-    "prompt": "What experience do you imagine a new possession would give you?"
+    "prompt": "What experience do you imagine a new possession would give you?",
+    "secondLook": "Look at something sitting in your cart. What do you imagine yourself doing the day after it arrives?",
+    "practice": {
+      "relationship": "Who did you picture sharing the thing you wanted?",
+      "work": "Think of the last tool you wanted to buy. What is the first job you would use it for?",
+      "reflection": [
+        "What did you like about yours before you saw theirs?",
+        "Did seeing theirs send you straight to a price comparison?"
+      ]
+    }
   },
   "2♦": {
     "rank": 2,
@@ -865,7 +1108,16 @@
     },
     "meaning": "Sharing resources fairly can mean counting the work that usually goes unseen.",
     "example": "We split the grocery bill evenly. I realized I’d also been doing all the planning, shopping and cooking.",
-    "prompt": "What would a fair split include for you?"
+    "prompt": "What would a fair split include for you?",
+    "secondLook": "Who booked the table and checked everyone’s schedules? Count that work when you talk about an even split.",
+    "practice": {
+      "relationship": "Who put in time that never appeared on the receipt?",
+      "work": "Look at a shared job that paid the same for both of you. Who handled the booking, travel and follow-up?",
+      "reflection": [
+        "Which part of the shared job never got assigned?",
+        "Did you do someone else’s part before the agreed time was up?"
+      ]
+    }
   },
   "3♦": {
     "rank": 3,
@@ -896,7 +1148,16 @@
     },
     "meaning": "When two options look equally good, the link between them can be a value that matters more than either choice.",
     "example": "I compared apartments for weeks. Once I admitted I wanted to walk my son to school, the choice got simpler.",
-    "prompt": "Which one priority could help you choose?"
+    "prompt": "Which one priority could help you choose?",
+    "secondLook": "Imagine one choice just sold out. Relief or disappointment? That first reaction is a clue.",
+    "practice": {
+      "relationship": "Whose taste broke the tie between two choices?",
+      "work": "One of your possible projects gets canceled. Which part of your calendar are you relieved to have back?",
+      "reflection": [
+        "Which of your own priorities was missing from the comparison?",
+        "Did adding a third option send you back to the first two?"
+      ]
+    }
   },
   "4♦": {
     "rank": 4,
@@ -927,7 +1188,16 @@
     },
     "meaning": "Saving something from each paycheck makes the future more predictable. Even a useful rule can feel too rigid when it’s time to spend what you saved.",
     "example": "I saved for car repairs every payday. When I needed tires, I hated seeing the balance drop. Then I remembered what that money was for.",
-    "prompt": "Where does a routine give you security, and when does it start to limit you?"
+    "prompt": "Where does a routine give you security, and when does it start to limit you?",
+    "secondLook": "Think of one thing you saved for and used. Count what it protected alongside what it cost.",
+    "practice": {
+      "relationship": "Which shared expense made home feel more predictable for both of you?",
+      "work": "A slow week arrives. Which bill did you already plan for? Does using the cushion feel as good as building it did?",
+      "reflection": [
+        "When a special day came, did the good dishes stay in the cupboard?",
+        "Did you set another condition for using something you had already saved enough for?"
+      ]
+    }
   },
   "5♦": {
     "rank": 5,
@@ -958,7 +1228,16 @@
     },
     "meaning": "A change in priorities can move your money in a new direction. You can also shuffle the same dollars between accounts and end up spinning your wheels.",
     "example": "I switched budgeting apps three times. What finally helped was deciding that a trip to see my sister mattered more to me than another upgrade.",
-    "prompt": "What have you been rearranging, and what would count as real progress to you?"
+    "prompt": "What have you been rearranging, and what would count as real progress to you?",
+    "secondLook": "Look at the last thing you rearranged. Did it change what’s possible, or only where the numbers sit?",
+    "practice": {
+      "relationship": "What did you move around to make time for someone you care about?",
+      "work": "You moved the same expense between three categories. Did any of those moves change what you could do next?",
+      "reflection": [
+        "What did you mean to do with the thing you just bought?",
+        "Did you start comparing upgrades before you tried the feature you wanted?"
+      ]
+    }
   },
   "6♦": {
     "rank": 6,
@@ -989,7 +1268,16 @@
     },
     "meaning": "A running tally can be a clue that you’d like a better balance between giving and receiving.",
     "example": "I could list every ride I’d given my friends. I couldn’t remember the last time I’d asked one of them to drive.",
-    "prompt": "What would you like to receive in return?"
+    "prompt": "What would you like to receive in return?",
+    "secondLook": "When you think “It’s their turn,” check whether you’re hoping for thanks or a change in the split.",
+    "practice": {
+      "relationship": "When did a thank-you feel like enough in return?",
+      "work": "Someone asks for the usual favor. Which part did you think they would take over by now?",
+      "reflection": [
+        "Did you say “no trouble” when the favor took most of your evening?",
+        "How far back did you go when you counted whose turn it was?"
+      ]
+    }
   },
   "7♦": {
     "rank": 7,
@@ -1020,7 +1308,16 @@
     },
     "meaning": "It takes trust in your own judgment to keep valuing something you made when nobody responds.",
     "example": "I loved the song until I posted it and heard nothing. Playing it alone again reminded me why I kept that last verse.",
-    "prompt": "What did you value about your work before anyone else saw it?"
+    "prompt": "What did you value about your work before anyone else saw it?",
+    "secondLook": "Before checking for reactions, name one part you’re proud of. See if the number on the screen changes your answer.",
+    "practice": {
+      "relationship": "Whose praise changed how valuable your effort felt?",
+      "work": "Choose one piece of work you liked before you saw the numbers. Did the response change what you value about it?",
+      "reflection": [
+        "What did you like about your work before anyone saw it?",
+        "Did you start changing it just because no one had replied?"
+      ]
+    }
   },
   "8♦": {
     "rank": 8,
@@ -1051,7 +1348,16 @@
     },
     "meaning": "Choosing how to spend your time includes deciding when you’ve done enough.",
     "example": "I kept finding one more chore before I’d let myself read. Last night I left the laundry folded in the basket and opened my book.",
-    "prompt": "Where would you draw the line between enough and one more thing?"
+    "prompt": "Where would you draw the line between enough and one more thing?",
+    "secondLook": "When you hit your target, wait a minute before raising it. What did you want that number to give you?",
+    "practice": {
+      "relationship": "Which plan with someone got shorter when you raised your target?",
+      "work": "You hit a target. Before moving it, did it give you the time or choice you wanted?",
+      "reflection": [
+        "Which break did you cross off the plan first?",
+        "How many “one last things” came between you and the chair?"
+      ]
+    }
   },
   "9♦": {
     "rank": 9,
@@ -1082,7 +1388,16 @@
     },
     "meaning": "Letting go of a possession can bring its personal value into focus. You might discover one thing you’d like to keep.",
     "example": "I offered my sister all my old records. Halfway through the box, I realized I still wanted the one we danced to as kids.",
-    "prompt": "What would you like to keep, even if someone else would love it too?"
+    "prompt": "What would you like to keep, even if someone else would love it too?",
+    "secondLook": "What would you miss about the object if you still had a photograph of it?",
+    "practice": {
+      "relationship": "Which gift is hard to part with because of who gave it?",
+      "work": "Which paid tool did you renew out of habit? When did you last use it to finish a job?",
+      "reflection": [
+        "Did you give away the one piece you meant to keep?",
+        "Did you offer a second thing before they answered the first offer?"
+      ]
+    }
   },
   "10♦": {
     "rank": 10,
@@ -1113,7 +1428,16 @@
     },
     "meaning": "A goal shared with someone can give your effort a purpose. Reaching it is a chance to enjoy what you built together.",
     "example": "I hit my savings goal and immediately raised it. Then I remembered I’d started saving so I could take my dad on a trip.",
-    "prompt": "What did you hope you’d get to enjoy when you reached your goal?"
+    "prompt": "What did you hope you’d get to enjoy when you reached your goal?",
+    "secondLook": "Look for something you worked toward together. Have you both had a chance to enjoy it?",
+    "practice": {
+      "relationship": "Who got the first turn enjoying what you worked toward together?",
+      "work": "A group earned a little extra. Did everyone who helped have a say in what happened to it?",
+      "reflection": [
+        "Who got to hear that you reached the goal?",
+        "Did you raise the target before you tried what reaching it made possible?"
+      ]
+    }
   },
   "J♦": {
     "rank": 11,
@@ -1144,7 +1468,16 @@
     },
     "meaning": "An inventive proposal can connect what someone wants with what you have to offer. Check that your time and resources can cover the promise.",
     "example": "I offered to make every centerpiece because I wanted them to love the idea. I had enough time to make three.",
-    "prompt": "What could you comfortably promise if you didn’t have to impress anyone?"
+    "prompt": "What could you comfortably promise if you didn’t have to impress anyone?",
+    "secondLook": "Before offering a free extra, picture doing it ten times. Would you still make the offer?",
+    "practice": {
+      "relationship": "Which extra did someone enjoy more than the gift you planned?",
+      "work": "You offered a small extra at no charge. How much time did it take the third time someone asked for it?",
+      "reflection": [
+        "Did you leave out the part you still needed to check?",
+        "What extra did you promise after the other person had already said yes?"
+      ]
+    }
   },
   "Q♦": {
     "rank": 12,
@@ -1175,7 +1508,16 @@
     },
     "meaning": "Providing for a group can include setting aside a share for yourself.",
     "example": "I packed lunches for the whole family and ate crackers at my desk. This morning I lined up one more lunchbox.",
-    "prompt": "Where would you like to include yourself in the count?"
+    "prompt": "Where would you like to include yourself in the count?",
+    "secondLook": "When you count how many people need a break, remember to put your name on the list.",
+    "practice": {
+      "relationship": "Who remembered to put a portion aside for you?",
+      "work": "When you planned the week, whose breaks made it onto the schedule? Is your name on there too?",
+      "reflection": [
+        "When you divided things up, did you set your own share aside?",
+        "Did you give away your portion before anyone asked for more?"
+      ]
+    }
   },
   "K♦": {
     "rank": 13,
@@ -1206,7 +1548,16 @@
     },
     "meaning": "Taking responsibility for shared resources includes deciding which choices to leave to others.",
     "example": "I planned our trip down to the last meal. Giving everyone a turn to pick dinner led us to the best place we ate.",
-    "prompt": "Which part of a shared plan could someone else decide?"
+    "prompt": "Which part of a shared plan could someone else decide?",
+    "secondLook": "Which small shared decision is waiting on you? See if one clear limit could free it up next time.",
+    "practice": {
+      "relationship": "Who gets a say in the plan for a shared resource?",
+      "work": "What purchase still has to wait for your approval? Which decision could someone make with a clear spending limit?",
+      "reflection": [
+        "Whose priority was missing from the plan you wrote down?",
+        "When someone asked for one change, did you start deciding all the details again?"
+      ]
+    }
   },
   "A♠": {
     "rank": 1,
@@ -1237,7 +1588,16 @@
     },
     "meaning": "One attempt can turn an intention into something you can learn from.",
     "example": "I watched six videos about making bread. My first loaf taught me what sticky dough actually feels like.",
-    "prompt": "What small first attempt could you make today?"
+    "prompt": "What small first attempt could you make today?",
+    "secondLook": "Look at your hands. Are they doing the job or organizing the tools for it?",
+    "practice": {
+      "relationship": "Who made the first two minutes of a hard task easier?",
+      "work": "A new job starts today. What would you have in your hands after ten minutes of doing the work?",
+      "reflection": [
+        "Which step did you watch without trying it yourself?",
+        "Did you restart the tutorial each time your first attempt looked different?"
+      ]
+    }
   },
   "2♠": {
     "rank": 2,
@@ -1268,7 +1628,16 @@
     },
     "meaning": "Working alongside someone can take longer today and make the task easier for both of you tomorrow.",
     "example": "I nearly finished the closing routine myself. Instead I showed Lee how to do it, and next Friday I can leave on time.",
-    "prompt": "Which task would be worth teaching someone else?"
+    "prompt": "Which task would be worth teaching someone else?",
+    "secondLook": "Before taking over, ask where they got stuck. They may need help with just one step.",
+    "practice": {
+      "relationship": "When did working side by side make an ordinary job more enjoyable?",
+      "work": "A task is sitting between two people. Ask each of them where their part ends. Do the answers meet?",
+      "reflection": [
+        "What job could you have named when they offered to help?",
+        "Did you take a task back before the other person had a chance to try?"
+      ]
+    }
   },
   "3♠": {
     "rank": 3,
@@ -1299,7 +1668,16 @@
     },
     "meaning": "A rough first version can connect the idea in your head with what your hands can actually make.",
     "example": "I spent a month describing the shelf I wanted to build. A cardboard mockup showed me it would block the door.",
-    "prompt": "What small piece could you make to see how your idea works?"
+    "prompt": "What small piece could you make to see how your idea works?",
+    "secondLook": "Make a tiny version before planning more. Watch for the first detail that refuses to fit.",
+    "practice": {
+      "relationship": "What did someone close to you notice first about the thing you made?",
+      "work": "Make one small sample. Which detail had looked easy on paper?",
+      "reflection": [
+        "What could you have made in the time you spent describing it?",
+        "Did you explain the whole plan again when someone asked where to begin?"
+      ]
+    }
   },
   "4♠": {
     "rank": 4,
@@ -1330,7 +1708,16 @@
     },
     "meaning": "A steady routine makes the next step predictable. A shorter version can keep that structure intact when the day goes sideways.",
     "example": "I missed my morning walk and nearly wrote off the day. One lap around the building at lunch helped me settle back in.",
-    "prompt": "Which part of your routine helps most when your plans change?"
+    "prompt": "Which part of your routine helps most when your plans change?",
+    "secondLook": "Missed your usual start time? Look for one part of the routine that still works at this hour.",
+    "practice": {
+      "relationship": "What regular job do you do so someone else can count on it?",
+      "work": "Your usual start time slipped. Which part of your routine still helps you get to work?",
+      "reflection": [
+        "Which part of your routine could still happen after the delay?",
+        "Did getting back on schedule take longer than doing the task another way?"
+      ]
+    }
   },
   "5♠": {
     "rank": 5,
@@ -1361,7 +1748,16 @@
     },
     "meaning": "Changing how you work can get a stalled task moving. Switching tasks every few minutes can keep you busy without getting you anywhere.",
     "example": "I wanted to abandon the whole project at four. After a walk, I realized I just needed help with the last step.",
-    "prompt": "What would make it easier to come back to the task?"
+    "prompt": "What would make it easier to come back to the task?",
+    "secondLook": "Count the jobs you touched in ten minutes. Now count the ones that got easier to finish.",
+    "practice": {
+      "relationship": "Whose request made you drop what you were doing?",
+      "work": "Track the next ten minutes. How many jobs did you touch, and how many are closer to done?",
+      "reflection": [
+        "At which step did you first reach for another task?",
+        "Did you switch tools twice without getting past the same step?"
+      ]
+    }
   },
   "6♠": {
     "rank": 6,
@@ -1392,7 +1788,16 @@
     },
     "meaning": "A dependable yes starts with checking what you’ve already agreed to do.",
     "example": "I nearly said yes to another shift. Then I remembered I’d promised to help my brother move that morning.",
-    "prompt": "What would a new yes ask you to give up?"
+    "prompt": "What would a new yes ask you to give up?",
+    "secondLook": "A “quick favor” lands. Which part of your afternoon would have to move to make it fit?",
+    "practice": {
+      "relationship": "Whose regular chore did you quietly pick up?",
+      "work": "A quick request arrives. Which task already on your calendar would have to move to make room?",
+      "reflection": [
+        "Which promise slipped your mind when you said yes to a new favor?",
+        "Did you move two other commitments to fit in a job nobody said was urgent?"
+      ]
+    }
   },
   "7♠": {
     "rank": 7,
@@ -1423,7 +1828,16 @@
     },
     "meaning": "A mistake can test your trust in your ability to try again. One small repair can make another attempt easier.",
     "example": "I forgot the keys again. Instead of spending the drive calling myself careless, I put a hook by the door.",
-    "prompt": "What small change would make the same mistake less likely?"
+    "prompt": "What small change would make the same mistake less likely?",
+    "secondLook": "Name the exact step where things went wrong last time. Does the whole job still feel risky?",
+    "practice": {
+      "relationship": "Who made it easier to try again after a rough attempt?",
+      "work": "You went back to check something. Did you find a specific mistake, or are you waiting to feel certain?",
+      "reflection": [
+        "What small repair got lost in “I messed everything up”?",
+        "Did you redo the whole job to fix one detail?"
+      ]
+    }
   },
   "8♠": {
     "rank": 8,
@@ -1454,7 +1868,16 @@
     },
     "meaning": "The pace you set affects the people working alongside you. Slowing down can give someone time to point out a problem.",
     "example": "I was rushing everyone through setup. When I stopped to ask what we’d missed, someone pointed out the blocked entrance.",
-    "prompt": "What might you hear if you slowed down for a minute?"
+    "prompt": "What might you hear if you slowed down for a minute?",
+    "secondLook": "Ask what you missed. See what someone says in the five seconds you usually spend wrapping up.",
+    "practice": {
+      "relationship": "Who had to hurry to keep up with your pace?",
+      "work": "A job speeds up when you step in. What happens the next time it comes up and you are away?",
+      "reflection": [
+        "Which instruction did you skip to keep moving?",
+        "Did you finish the next step while someone was still asking you to slow down?"
+      ]
+    }
   },
   "9♠": {
     "rank": 9,
@@ -1485,7 +1908,16 @@
     },
     "meaning": "Finishing a project can reveal which part of the work you’d like to carry into the next one.",
     "example": "After the show closed, I still kept Tuesdays free for rehearsal. I missed having somewhere to be with those people.",
-    "prompt": "Which part of a finished project would you like to keep in your week?"
+    "prompt": "Which part of a finished project would you like to keep in your week?",
+    "secondLook": "About to reopen a finished job? Name the change someone using it would actually notice.",
+    "practice": {
+      "relationship": "Who did you want beside you when you finished?",
+      "work": "Which finished task keeps finding its way back onto your list? Who gets to say when it’s done?",
+      "reflection": [
+        "Did you ever mark the job finished?",
+        "What made you open the finished file again when no changes were waiting?"
+      ]
+    }
   },
   "10♠": {
     "rank": 10,
@@ -1516,7 +1948,16 @@
     },
     "meaning": "Coordinating lots of tasks can fill every available hour. It helps to notice whose priorities are shaping the schedule.",
     "example": "I filled a canceled meeting with errands before it occurred to me that I’d been wishing for an hour to draw.",
-    "prompt": "What would you do with an hour nobody else had claimed?"
+    "prompt": "What would you do with an hour nobody else had claimed?",
+    "secondLook": "An hour opens up. Watch how quickly the most recent request becomes the most important one.",
+    "practice": {
+      "relationship": "Whose plans filled the hour that opened up?",
+      "work": "You cleared an hour. What took it first, the job you meant to do or the latest request?",
+      "reflection": [
+        "What did you want to do with the last free ten minutes?",
+        "Did you turn the time you saved into another errand?"
+      ]
+    }
   },
   "J♠": {
     "rank": 11,
@@ -1547,7 +1988,16 @@
     },
     "meaning": "Inventing a way of working can start with borrowing an existing method and changing one part.",
     "example": "I rolled my eyes at the checklist until I tried it on a busy morning. I kept three steps and rewrote the rest.",
-    "prompt": "What could you borrow and make your own?"
+    "prompt": "What could you borrow and make your own?",
+    "secondLook": "Look at your favorite shortcut. Did it save more time than you spent setting it up?",
+    "practice": {
+      "relationship": "What small workaround made a job easier for someone you care about?",
+      "work": "You found a faster way to finish. Did it save the next person time too?",
+      "reflection": [
+        "Which part of the demonstration did you skip?",
+        "Did you change a step before you knew what it was meant to do?"
+      ]
+    }
   },
   "Q♠": {
     "rank": 12,
@@ -1578,7 +2028,16 @@
     },
     "meaning": "The practical support you offer others can also help you with a task of your own.",
     "example": "I helped a friend break her move into five small jobs. My own boxes had been sitting unopened for weeks.",
-    "prompt": "How would you help a friend start the task you’ve been putting off?"
+    "prompt": "How would you help a friend start the task you’ve been putting off?",
+    "secondLook": "Set up your own task the way you would for someone you love. Which part gets easier?",
+    "practice": {
+      "relationship": "What did you set up so someone else could start more easily?",
+      "work": "What small repair keeps the whole place running? Would someone know how to do it on your day off?",
+      "reflection": [
+        "When they asked what was wrong, did you change the subject?",
+        "Did you offer to fix their problem before you finished telling them yours?"
+      ]
+    }
   },
   "K♠": {
     "rank": 13,
@@ -1609,6 +2068,15 @@
     },
     "meaning": "Taking charge of a job includes knowing when to ask the people doing the work what you’ve missed.",
     "example": "Everyone wanted a deadline. I asked the people doing the work what was left before I gave an answer.",
-    "prompt": "What would you want to check before making the next decision?"
+    "prompt": "What would you want to check before making the next decision?",
+    "secondLook": "If the same question comes back, check who has the key, the tool or the final say.",
+    "practice": {
+      "relationship": "Who told you how the plan would affect the people doing the work?",
+      "work": "A decision comes back to you for the third time. Which tool, permission or answer is still missing?",
+      "reflection": [
+        "Which detail did you still need to check before giving an answer?",
+        "Did you commit the whole group to a plan while someone still had a question?"
+      ]
+    }
   }
 }

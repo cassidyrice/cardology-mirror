@@ -15,10 +15,10 @@ export function FamousPeopleBlock({
 
   return (
     <section className="card-section">
-      <h2 className="card-h2">Famous people born under the {cardLabel}, for comparison</h2>
+      <h2 className="card-h2">People who share the {cardLabel}</h2>
       <div className="prose-reading">
         <p>
-          Birthdays are public record. The card is fixed by the date. A calendar coordinate, not a forecast. Use the list to test the pattern against people you already have strong opinions about. You do have opinions.
+          These public birthdays have a calendar value in common. Their different lives leave room for more than one reading.
         </p>
         <ul className="mt-3 grid gap-2 sm:grid-cols-2">
           {people.map((person) => (

@@ -6,7 +6,7 @@ import {
   trackClientFunnelEvent,
   trackClientFunnelEventOnce,
 } from "@/components/analytics/AnalyticsCapture";
-import { parseCard, type Suit } from "@/lib/cards";
+import { parseCard, todayISO, type Suit } from "@/lib/cards";
 import { compatibilityPairPath } from "@/lib/worker-seo-routes";
 import {
   buildLifePathProfile,
@@ -69,12 +69,17 @@ export function CompatibilityCalculator() {
   }, [shared.ready, shared.birthdate]);
 
   // No submit button: the pair is read the moment both dates are complete.
+  const today = todayISO();
+  const invalid = [a,b].some(date => date && (date < "1900-01-01" || date > today));
+  const joker = [a,b].some(date => date.endsWith("-12-31"));
+  const err = invalid ? "Choose dates from 1900 through today."
+    : joker ? "December 31 is the Joker, solar value 0. It has no Life Spread for a two-card comparison." : "";
   const pair = useMemo(() => {
+    if (err) return null;
     const first = buildLifePathProfile(a, "First person");
     const second = buildLifePathProfile(b, "Second person");
     return first && second ? { a: first, b: second } : null;
-  }, [a, b]);
-  const err = false;
+  }, [a, b, err]);
 
   useEffect(() => {
     if (pair && !tracked.current) {
@@ -110,8 +115,8 @@ export function CompatibilityCalculator() {
       <form onSubmit={onSubmit} className="compat-form" aria-label="Two birthdays">
         <div className="compat-fields">
           <div className="compat-field">
-            <label htmlFor="da">First birthday (probably yours)</label>
-            <input id="da" type="date" value={a}
+            <label htmlFor="da">Your birthday</label>
+            <input id="da" type="date" min="1900-01-01" max={today} aria-describedby="pair-privacy pair-error" value={a}
               onFocus={() =>
                 trackClientFunnelEventOnce("calculator_started", {
                   placement: "compatibility-calculator",
@@ -119,32 +124,28 @@ export function CompatibilityCalculator() {
               }
               onChange={(e) => {
                 setA(e.target.value);
-                if (e.target.value) shared.setBirthdate(e.target.value);
+                shared.setBirthdate(e.target.validity.valid ? e.target.value : "");
               }} required />
           </div>
           <div className="compat-field">
-            <label htmlFor="db">Second birthday (theirs)</label>
-            <input id="db" type="date" value={b}
+            <label htmlFor="db">Other birthday</label>
+            <input id="db" type="date" min="1900-01-01" max={today} aria-describedby="pair-privacy pair-error" value={b}
               onFocus={() =>
                 trackClientFunnelEventOnce("calculator_started", {
                   placement: "compatibility-calculator",
                 })
               }
-              onChange={(e) => setB(e.target.value)} required />
+              onChange={(e) => setB(e.target.value)} autoComplete="off" required />
           </div>
         </div>
-        <p className="bp-hint">The pair appears as soon as both dates are complete. Nothing is saved or sent.</p>
-        <p className="compat-error" role="alert" aria-live="assertive">
-          {err ? "Two full birthdays. Not one, not a guess." : ""}
+        <p className="bp-hint" id="pair-privacy">This tab remembers your birthday for other tools. Clear the first field to forget it. The other birthday stays in this form.</p>
+        <p id="pair-error" className="compat-error" role="alert">
+          {err} {joker && !invalid && <Link className="editorial-link" href="/birth-card/joker">Explore the Joker</Link>}
         </p>
       </form>
 
       <p role="status" aria-live="polite" aria-atomic="true" className="sr-only">
-        {err
-          ? "Two full birthdays. Not one, not a guess."
-          : pair
-            ? "Comparison ready. Tap a Life Path seat. Brace yourself."
-            : ""}
+        {pair ? "Comparison ready. Choose a Life Path position to explore." : ""}
       </p>
       {pair && (
         <PairResult

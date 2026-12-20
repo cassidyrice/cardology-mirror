@@ -2,6 +2,7 @@ import { canonicalCompatPairPath, compatPathFromForm } from "@/lib/compat-routin
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
+import { legacyBirthdayPath } from "@/lib/worker-seo-routes";
 import { legacyCardDestination } from "@/lib/legacy-card-redirects";
 import { applySecurityHeaders } from "@/lib/security-headers";
 
@@ -155,7 +156,7 @@ export function middleware(request: NextRequest) {
     shouldRedirect = true;
   }
 
-  const cardDestination = legacyCardDestination(pathname);
+  const cardDestination = legacyCardDestination(pathname) ?? legacyBirthdayPath(pathname);
   if (cardDestination) {
     redirectUrl.pathname = cardDestination;
     shouldRedirect = true;
@@ -182,8 +183,11 @@ export function middleware(request: NextRequest) {
   // headers collected before the middleware runs (verified against the
   // compiled next-on-pages worker 2026-07-12) — headers set on the
   // middleware response itself are merged after that reset and do land.
+  // The Pages adapter uses slashless static artifact names. During Next
+  // development the router already matches the directory. Rewriting to the
+  // slashless route re-enters the canonical redirect and loops indefinitely.
   const response =
-    rawPath === "/born-on/" || rawPath === "/compatibility/"
+    process.env.NODE_ENV !== "development" && (rawPath === "/born-on/" || rawPath === "/compatibility/")
       ? NextResponse.rewrite(new URL(rawPath.slice(0, -1), request.url))
       : NextResponse.next();
   applySecurityHeaders(response.headers);

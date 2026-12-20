@@ -1,41 +1,23 @@
 import { expect, test } from "bun:test";
-
 import { generateMetadata } from "../app/birth-card/[slug]/page";
-import { allCardSeo, cardBySlug, cardMeta } from "../lib/seo-cards";
+import { allCardSeo, cardMeta } from "../lib/seo-cards";
+import guide from "../lib/reading-guide.json";
 
-const NINE_OF_HEARTS_TITLE = "9 of Hearts Meaning: Birth Card, Love & Cartomancy";
-const NINE_OF_HEARTS_DESCRIPTION =
-  "9 of Hearts meaning as a birth card: compassionate idealist, the shadow, love, work, Aug 30 to Dec 22. Playing cards, not tarot. Free calculator.";
-
-test("9 of Hearts uses the approved GSC title and meta", () => {
-  const card = cardBySlug("9-of-hearts");
-  expect(card).not.toBeNull();
-  expect(cardMeta(card!)).toEqual({
-    title: NINE_OF_HEARTS_TITLE,
-    description: NINE_OF_HEARTS_DESCRIPTION,
-  });
-});
-
-test("/birth-card/9-of-hearts generateMetadata uses the GSC title", async () => {
-  const meta = await generateMetadata({
-    params: Promise.resolve({ slug: "9-of-hearts" }),
-  });
-  expect(meta.title).toBe(NINE_OF_HEARTS_TITLE);
-  expect(meta.description).toBe(NINE_OF_HEARTS_DESCRIPTION);
-});
-
-test("all 52 birth-card pages share the meaning title pattern and no retired price", () => {
+test("all 52 profile previews agree with the visible meaning, including search and social cards", async () => {
   const cards = allCardSeo();
   expect(cards).toHaveLength(52);
-
   for (const card of cards) {
-    const { title, description } = cardMeta(card);
-    expect(title).toBe(`${card.label} Meaning: Birth Card, Love & Cartomancy`);
+    const {title, description} = cardMeta(card);
+    const live = await generateMetadata({ params:Promise.resolve({slug:card.slug}) });
+    const item = guide[card.code as keyof typeof guide];
+    expect(live.title).toBe(`${item.name} meaning | Birth dates, love and work`);
     expect(title.length).toBeLessThanOrEqual(60);
-    expect(description).not.toMatch(/\$19\b/);
-    expect(description).not.toMatch(/\$9\b|\$13\b/);
-    expect(description).not.toMatch(/Deep Dive|Personal Card Blueprint/i);
-    expect(description).toMatch(/Playing cards, not tarot/);
-    expect(description).toMatch(/free calculator/i);
+    expect(description).toBe(item.meaning);
+    expect(title+description).not.toMatch(/\$(9|13|19|20)\b|Deep Dive|Personal Card Blueprint|shadow you avoid/);
+    expect(live.alternates?.canonical).toBe(`\/birth-card/${card.slug}`);
+    for (const preview of [live,live.twitter,live.openGraph]) {
+      expect(preview?.title).toBe(title);
+      expect(preview?.description).toBe(description);
+    }
   }
 });

@@ -1,52 +1,83 @@
 import { expect, test } from "bun:test";
+import { existsSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-
+import { NextRequest } from "next/server";
 import { BornOnPageView } from "../components/seo/BornOnPageView";
 import { bornOnMetadata, bornOnPage, bornOnSlugs } from "../lib/born-on";
+import { allBirthdateSeo } from "../lib/seo-cards";
+import { legacyBirthdayPath } from "../lib/worker-seo-routes";
+import { middleware } from "../middleware";
+import guide from "../lib/reading-guide.json";
 
+const ROOT = "https://cardblueprints.com/born-on/";
 const MONTHS = ["january","february","march","april","may","june","july","august","september","october","november","december"];
 const DAYS = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-// Same URL set the cardology-unlock Worker served (renderSitemap in src/born-on.js).
-const WORKER_SLUGS = MONTHS.flatMap((m, i) => Array.from({ length: DAYS[i] }, (_, d) => `${m}-${d + 1}`));
+const SLUGS = MONTHS.flatMap((m,i) => Array.from({length:DAYS[i]}, (_,d) => `${m}-${d+1}`));
 
-test("URL parity with the Worker: 366 day pages plus the index", () => {
-  expect(bornOnSlugs().sort()).toEqual([...WORKER_SLUGS].sort());
-  expect(bornOnPage("")?.canonical).toBe("https://cardblueprints.com/born-on/");
-  for (const slug of WORKER_SLUGS) {
-    expect(bornOnPage(slug)?.canonical).toBe(`https://cardblueprints.com/born-on/${slug}`);
+test("all 366 public URLs, leap day, and canonical legacy redirects", () => {
+  expect(bornOnSlugs()).toEqual(SLUGS);
+  const index = bornOnPage("")!;
+  expect(index.canonical).toBe(ROOT);
+  const html = renderToStaticMarkup(createElement(BornOnPageView, {page:index}));
+  const nav = html.split('aria-label="Birthday chart"')[1].split("</nav>")[0];
+  expect(nav.match(/href="\/born-on\//g)).toHaveLength(366);
+  for (const slug of SLUGS) {
+    expect(nav).toContain(`href="/born-on/${slug}"`);
+    expect(legacyBirthdayPath(`\/birth-card/${slug}`)).toBe(`\/born-on/${slug}`);
   }
-  expect(bornOnPage("february-30")).toBeNull();
+  for (const slug of ["__proto__", "february-30", "april-31", "march-0", "march-32", "jun-12"]) {
+    expect(bornOnPage(slug)).toBeNull();
+    expect(legacyBirthdayPath("/birth-card/"+slug)).toBeNull();
+  }
+  const res = middleware(new NextRequest("https://cardblueprints.com/birth-card/february-29?email=secret")) as Response;
+  expect(res.status).toBe(301);
+  expect(res.headers.get("location")).toBe(ROOT+"february-29");
 });
 
-test("sample born-on pages keep Worker metadata and render inside the shared header with Readings", () => {
-  for (const [slug, title] of [
-    ["march-14", "March 14 Birthday Meaning: Personality & Birth Card"],
-    ["december-31", "December 31 Birthday Meaning: Personality & Birth Card"],
-    ["", "Cardology Birthday Chart: All 366 Birthdays"],
-  ] as const) {
+test("every birthday shares the public profile, pips, ruling set and metadata without old offers", () => {
+  const expectedDays = new Map(allBirthdateSeo().map(day => [day.slug, day]));
+  let multiple=0, triple=0, repeats=0;
+  for (const slug of ["", ...SLUGS]) {
     const page = bornOnPage(slug)!;
-    expect(page.title).toBe(title);
     const meta = bornOnMetadata(page);
-    expect(meta.title).toEqual({ absolute: title });
+    expect(page.canonical).toBe(ROOT+slug);
     expect(meta.alternates?.canonical).toBe(page.canonical);
-    const html = renderToStaticMarkup(createElement(BornOnPageView, { page }));
-    expect(html).toContain("data-try-app");
+    expect(meta.openGraph?.description).toBe(page.description);
+    expect(meta.twitter?.title).toBe(page.title);
+    expect(existsSync("public"+new URL(page.image).pathname)).toBe(true);
+    const html = renderToStaticMarkup(createElement(BornOnPageView,{page}));
+    expect(html).toContain('data-try-app');
     expect(html).toContain('href="/#readings"');
     expect(html).toContain('type="application/ld+json"');
-    expect(html).toContain(page.body.slice(0, 200));
+    expect(html).not.toMatch(/\$20(?:\/mo| per month| a month)|\$(24|26|39|97|99|137|179)\b|Card Blueprint Reading|data-open-question-track|stan\.store|free-course|Family Snapshot|Collector Pack|you \+ 3 family|inbox within 7 days/);
+    if (!slug) continue;
+    const body = html.split('data-born-on="')[1].split("</article>")[0];
+    if (slug === "december-31") {
+      expect(body).toContain("Solar value 0");
+      expect(body).toContain('href="/birth-card/joker"');
+      expect(body).not.toMatch(/data-ruler=|href="\/your-year"|data-period-card/);
+      expect(html).not.toContain('class="cb-app-invite"');
+      continue;
+    }
+    const expected = expectedDays.get(slug)!;
+    const item = guide[expected.card.code as keyof typeof guide];
+    expect(page.title).toContain(item.name);
+    expect(body).toContain(`data-card="${expected.card.code}"`);
+    expect(body).toContain(`Solar value ${55-2*expected.month-expected.day} · Rank ${item.rank}`);
+    expect(body).toContain(`href="/birth-card/${expected.card.slug}"`);
+    expect(body).toContain("Neither fits");
+    expect(body).toContain('href="/your-year"');
+    expect(html).toContain("$7/month");
+    const rulers = [...body.matchAll(/data-ruler="([^"]+)"/g)].map(m=>m[1]);
+    expect(rulers).toEqual(expected.rulingCards.map(c=>c.code));
+    for (const c of expected.rulingCards) expect(body).toContain(`href="/birth-card/${c.slug}"`);
+    if (rulers.length>1) multiple++;
+    if (rulers.length===3) triple++;
+    if (rulers.includes(expected.card.code)) {
+      repeats++;
+      expect(body).toContain("the same card in both positions");
+    }
   }
-});
-
-test("all 367 birthday pages offer Card Blueprint Daily ($20/month) with zero Stan Store and no retired reading", () => {
-  for (const slug of ["", ...bornOnSlugs()]) {
-    const body = bornOnPage(slug)!.body;
-    expect(body).toContain("Card Blueprint Daily · $20/month");
-    expect(body).toContain("up to 40 questions a day");
-    expect(body).toContain('href="/#readings"');
-    expect(body).not.toMatch(/\$99|Card Blueprint Reading|data-open-question-track/);
-    expect(body).not.toMatch(/Family Snapshot|Collector Pack|free-course/);
-    expect(body).not.toMatch(/\$(24|26|39|97|137|179)\b|you \+ 3 family|inbox within 7 days/);
-    expect(body).not.toContain("stan.store");
-  }
-});
+  expect([multiple,triple,repeats]).toEqual([47,2,23]);
+}, 30000);

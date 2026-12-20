@@ -1,41 +1,28 @@
-import { expect, test } from "bun:test";
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import {expect,test} from "bun:test";
+import {renderToStaticMarkup} from "react-dom/server";
+import BirthCardPage from "../app/birth-card/[slug]/page";
+import {allCardSeo} from "../lib/seo-cards";
+import guide from "../lib/reading-guide.json";
 
-import { allCardSeo } from "../lib/seo-cards";
-
-const page = readFileSync(
-  join(import.meta.dir, "..", "app", "birth-card", "[slug]", "page.tsx"),
-  "utf8",
-);
-
-// GSC 2026-09: "{card} spiritual meaning" (~30/mo per card) and
-// "{card} reversed meaning" (~10/mo) had zero coverage on these pages.
-test("card pages answer the spiritual and reversed queries", () => {
-  expect(page).toContain("What does the ${card.label} mean spiritually?");
-  expect(page).toContain("Does the ${card.label} have a reversed meaning?");
-  expect(page).toContain("function spiritualReadingText");
-  expect(page).toContain("function reversedFaqText");
-  // Both answers must come from card data, never invented per card.
-  expect(page).toContain("card.lifeDirection || card.coreIdentity || card.sweetSpot");
-  expect(page).toContain("lensClause(card.under)");
-  expect(page).toContain("lensClause(card.over)");
-});
-
-test("every card has the fields those two answers are built from", () => {
-  const cards = allCardSeo();
-  expect(cards).toHaveLength(52);
-  for (const card of cards) {
-    expect(card.lifeDirection || card.coreIdentity || card.sweetSpot).toBeTruthy();
-    expect(card.under).toBeTruthy();
-    expect(card.over).toBeTruthy();
+test("the visible FAQ and search markup have the same personal, non-predictive answers for every card", async () => {
+  const suits={hearts:"Cups", clubs:"Wands", diamonds:"Pentacles", spades:"Swords"};
+  for(const card of allCardSeo()){
+    const item = guide[card.code as keyof typeof guide];
+    const html = renderToStaticMarkup(await BirthCardPage({params:Promise.resolve({slug:card.slug})}));
+    const faq = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)]
+      .flatMap(m=>JSON.parse(m[1])).find(obj=>obj["@type"]==="FAQPage");
+    const visible = html.split('class="cb-profile-faq"')[1].split("</div>")[0];
+    expect(faq.mainEntity).toHaveLength(9);
+    for (const q of faq.mainEntity) {
+      expect(visible).toContain(q.name);
+      expect(visible).toContain(q.acceptedAnswer.text);
+    }
+    expect(visible).toContain("mean spiritually?");
+    expect(visible).toContain(item.prompt);
+    expect(visible).toContain("reversed meaning?");
+    expect(visible).toContain("same card either way up");
+    expect(visible).toContain(item.clue.snag);
+    expect(visible).toContain(suits[card.suit]);
+    expect(visible).toContain(item.practice.work);
   }
-});
-
-// The reversed answer must stay a correction, not a claim that reversals exist.
-test("the reversed answer denies reversals instead of inventing them", () => {
-  const start = page.indexOf("function reversedFaqText");
-  const body = page.slice(start, page.indexOf("\nfunction ", start + 1));
-  expect(body).toMatch(/is never reversed/);
-  expect(body).toMatch(/expression, not direction/);
 });

@@ -420,9 +420,9 @@ function BirthCardResultCard({
     <div className="calc-result" data-in-view="true">
       {isJoker ? (
         <section><h2>The Joker · 0</h2><p>December 31 sits outside the 52-card deck. There is no annual spread for this birthday.</p></section>
-      ) : <CardClue code={result.birthCard} label={`Your birth card · ${result.birthCard}`} />}
+      ) : <CardClue key={reveal.birthdate} code={result.birthCard} label={`Your birth card · ${result.birthCard}`} />}
       <div className="calc-result-head">
-        {result.rulingCards.length > 0 && (
+        {!isJoker && result.rulingCards.length > 0 && (
           <p className="calc-ruling" {...rise()}>
             Ruling card{result.rulingCards.length > 1 ? "s" : ""}:{" "}
             {result.rulingCards.map((c, index) => (
@@ -441,6 +441,7 @@ function BirthCardResultCard({
       <nav aria-label="What to do next" className="calc-now" {...rise()}>
         <p className="calc-now-title">Now what</p>
         <ol>
+          {isJoker && <li><Link href="/birth-card/joker" className="editorial-link">Explore the Joker</Link></li>}
           {slug && (
             <li>
               <Link href={`/birth-card/${slug}`} className="editorial-link">
@@ -448,11 +449,11 @@ function BirthCardResultCard({
               </Link>
             </li>
           )}
-          <li>
+          {!isJoker && <li>
             <Link href="/birth-card-compatibility-calculator#da" className="editorial-link">
               Compare two birthdays
             </Link>
-          </li>
+          </li>}
           {!isJoker && (
             <li>
               <Link
@@ -465,7 +466,7 @@ function BirthCardResultCard({
                   })
                 }
               >
-                See your whole year. Plan accordingly
+                See all seven periods
               </Link>
             </li>
           )}

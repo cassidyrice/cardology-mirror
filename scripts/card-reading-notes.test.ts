@@ -1,17 +1,13 @@
 import { expect, test } from "bun:test";
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import {renderToStaticMarkup} from "react-dom/server";
+import BirthCardPage from "../app/birth-card/[slug]/page";
+import guide from "../lib/reading-guide.json";
 
 import NOTES from "../lib/card-reading-notes.json";
 import { readingNotesFor } from "../lib/card-reading-notes";
 import { allCardSlugs } from "../lib/seo-cards";
 
 const BANNED = ["fate", "meant to", "the universe", "predicts", "foretells"] as const;
-
-const pageSource = readFileSync(
-  join(import.meta.dir, "..", "app", "birth-card", "[slug]", "page.tsx"),
-  "utf8",
-);
 
 const table = NOTES as Record<
   string,
@@ -69,11 +65,11 @@ test("no sentence appears in more than one card", () => {
   }
 });
 
-test("5-of-diamonds page renders the In love label", () => {
-  expect(readingNotesFor("5-of-diamonds")).not.toBeNull();
-  expect(pageSource).toContain("readingNotesFor");
-  expect(pageSource).toContain(
-    '<h3 className="mt-4 font-serif text-base text-brand-ink">In love</h3>',
-  );
-  expect(pageSource).toContain("dedupeAgainstPrior(readingNotes.love");
+test("Five of Diamonds offers a relationship question while retaining the authored source notes", async () => {
+  const notes = readingNotesFor("5-of-diamonds")!;
+  expect(notes.love.length).toBeGreaterThan(0);
+  const page = renderToStaticMarkup(await BirthCardPage({params:Promise.resolve({slug:"5-of-diamonds"})}));
+  expect(page).toContain("With someone close");
+  expect(page).toContain(guide["5♦"].practice.relationship);
+  expect(page).not.toContain(notes.love);
 });
