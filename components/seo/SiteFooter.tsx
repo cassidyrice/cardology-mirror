@@ -223,6 +223,7 @@ export function SiteFooter({ bare = false }: { bare?: boolean }) {
             <Link href="/privacy-policy#privacy-choices">Privacy choices</Link>
             <Link href="/terms-of-service">Terms</Link>
             <Link href="/refund-policy">Refunds</Link>
+            <Link href="/my-purchases">My purchases</Link>
           </div>
           <p className="footer-quiet-right">
             Playing-card math, traditional interpretations, and room for you to disagree.

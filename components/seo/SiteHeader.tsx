@@ -53,6 +53,7 @@ export const LIBRARY_DROPDOWN_SECTIONS = [
       { href: "/blog", label: "Blog", note: "Essays & public-figure profiles" },
       { href: VIDEO_PATH, label: "Videos", note: "Short shadow-reading films" },
       { href: "/explore", label: "Explore", note: "Full site index on one page" },
+      { href: "/my-purchases", label: "My purchases", note: "Find a past order or get help" },
     ],
   },
 ] as const;
@@ -236,6 +237,7 @@ export function SiteHeader() {
                   </a>
                 ))}
               </div>
+              <Link href="/my-purchases">My purchases</Link>
               <Link href="/faq">Questions &amp; answers</Link>
             </nav>
           </details>

@@ -7,6 +7,15 @@ import { ManualReadingOffers } from "../components/offers/ManualReadingOffers";
 import { DAILY_APP_URL } from "../lib/daily-app";
 import { READINGS_NAV, READING_FOLLOW_UP, READING_SUPPORT_EMAIL } from "../lib/readings-nav";
 
+function checkAppLink(markup: string, campaign: string, content: string) {
+  const links = Array.from(markup.matchAll(/href="([^"]+)"/g), ([, value]) => value.replaceAll("&amp;", "&"));
+  const expected = new URL("/", DAILY_APP_URL);
+  expected.search = new URLSearchParams({
+    utm_source: "cardblueprints", utm_medium: "site", utm_campaign: campaign, utm_content: content,
+  }).toString();
+  expect(links.filter(link => link === expected.href)).toHaveLength(1);
+}
+
 const render = (component: Parameters<typeof createElement>[0]) => renderToStaticMarkup(createElement(component));
 test("desktop and mobile navigation expose real links to the library dropdown, tools and approved readings", () => {
   const html = render(SiteHeader);
@@ -20,12 +29,13 @@ test("desktop and mobile navigation expose real links to the library dropdown, t
     expect(html).toContain(offer.price);
   }
   // "Try the app" goes straight to the app on desktop and on phones.
-  expect(html.split(`href="${DAILY_APP_URL}"`).length - 1).toBe(2);
+  checkAppLink(html, "nav", "header_desktop");
+  checkAppLink(html, "nav", "header_mobile");
   expect(html).toContain("Try the app");
   expect(html).not.toContain('/checkout/');
   expect(html).not.toContain('stan.store');
   expect(html).not.toMatch(/Personal Card Blueprint|One Question Reading/);
-  expect(html).toContain('href="/my-purchases"');
+  expect(html.split('href="/my-purchases"').length - 1).toBe(2);
   expect(html).toContain('href="#main-content"');
 });
 test("footer preserves library disclosure, support, policy and purchase-access destinations", () => {
@@ -33,12 +43,14 @@ test("footer preserves library disclosure, support, policy and purchase-access d
   for (const path of ['/birth-card-calculator','/what-is-cardology','/birth-card','/born-on/','/compatibility/','/faq','/contact','/my-purchases','/privacy-policy','/terms-of-service','/refund-policy']) expect(html).toContain(`href="${path}"`);
   for (const offer of READINGS_NAV) expect(html).toContain(`href="${offer.href}"`);
 });
-test("one offer on the home page: Card Blueprint Daily ($20/month), linking out to the app", () => {
-  expect(READINGS_NAV.map(x => [x.id, x.price])).toEqual([["card-blueprint-daily", "$20/month"]]);
+test("one offer on the home page: Card Blueprint Daily ($7/month), linking out to the app", () => {
+  expect(READINGS_NAV.map(x => [x.id, x.price])).toEqual([["card-blueprint-daily", "$7/month"]]);
   const html = render(ManualReadingOffers);
   expect(html).toContain('id="card-blueprint-daily"');
-  expect(html).toContain('href="https://app.cardblueprints.com"');
-  expect(html).toContain("questions a day");
+  expect(DAILY_APP_URL).toBe("https://app.cardblueprints.com");
+  checkAppLink(html, "home", "offer_row");
+  expect(html).toContain("up to 40 text questions and 5 live voice sessions per day");
+  expect(html).toContain("two text questions total");
   expect(html).not.toMatch(/data-open-question-track|\$99|Suggested Questions/);
   expect(html).not.toContain("/downloads/card-blueprint-suggested-questions.pdf");
   expect(html).toContain(READING_FOLLOW_UP);
