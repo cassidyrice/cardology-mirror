@@ -169,7 +169,7 @@ export function SiteFooter({ bare = false }: { bare?: boolean }) {
               color: bare ? "var(--ink-soft)" : "var(--on-dark-soft)",
             }}
           >
-            <span style={{ color: "var(--accent)", fontWeight: 600 }}>Book</span>{" "}
+            <span style={{ color: bare ? "var(--ink)" : "var(--on-dark)", fontWeight: 600 }}>Book</span>{" "}
             <span aria-hidden="true">·</span>{" "}
             <strong
               style={{

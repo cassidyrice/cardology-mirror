@@ -13,8 +13,8 @@ export function BrandLogo({ compact = false }: { compact?: boolean }) {
     <span className={compact ? "brand-logo brand-logo-compact bp-lockup" : "brand-logo bp-lockup"}>
       <Gem suit="diamond" size={compact ? 28 : 26} />
       <span className="bp-lockup-text">
-        <span className="bp-lockup-name">{SITE_NAME.toUpperCase()}</span>
-        <span className="bp-lockup-tag">52 cards · 7 planets · 365 days</span>
+        <span className="bp-lockup-name">{SITE_NAME}</span>
+        <span className="bp-lockup-tag">52 cards · 7 periods</span>
       </span>
     </span>
   );

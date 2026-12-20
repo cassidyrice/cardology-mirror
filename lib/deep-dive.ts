@@ -58,7 +58,7 @@ export const DEEP_DIVE_JOKER_SUCCESS_COPY =
 export const DEEP_DIVE_FULFILLMENT =
   "What $13 gets you: one written reading on one question. Built from your birth card, this year's Long Range and Pluto cards, and the card you owe. About 600 words, plus three things to keep an eye out for. It is written the moment you pay: on your screen and in your inbox within about a minute. Wrong date or a reworded question: reply and we rewrite it.";
 export const CALCULATOR_PRIVACY_MICROCOPY =
-  "Calculated on this page. Your birthday is never stored.";
+  "Saved in this tab and shared when you open the app.";
 export const QUESTION_FIELD_LABEL = "The one question";
 export const QUESTION_FIELD_HINT =
   "One question, in real words. \"Should I take the job in Denver?\" reads better than \"career.\"";

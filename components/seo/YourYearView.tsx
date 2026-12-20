@@ -5,7 +5,8 @@ import Link from "next/link";
 
 import { trackClientFunnelEventOnce } from "@/components/analytics/AnalyticsCapture";
 import { BirthdayField } from "@/components/bp/BirthdayField";
-import { CardSpecimen } from "@/components/bp/CardSpecimen";
+import { CardClue } from "@/components/bp/CardClue";
+import guide from "@/lib/reading-guide.json";
 import { Gem, gemSuitFromCode } from "@/components/bp/Gem";
 import { PlanetGlyph } from "@/components/bp/PlanetGlyph";
 import { buildCycle } from "@/components/timing/cycle";
@@ -30,6 +31,8 @@ function firstSentence(text: string): string {
 }
 
 function meaningLine(seeds: PeriodCardSeed[], card: string, planet: PlanetName): string | null {
+  const shared = guide[card as keyof typeof guide];
+  if (shared) return shared.clue.watch;
   const seed = seeds.find((s) => s.code === card);
   const filter = PERIOD_FILTERS.find((entry) => entry.planet === planet);
   if (!seed || !filter) return null;
@@ -37,7 +40,7 @@ function meaningLine(seeds: PeriodCardSeed[], card: string, planet: PlanetName):
 }
 
 function cardLabel(code: string): string {
-  return parseCard(code)?.label ?? code;
+  return guide[code as keyof typeof guide]?.name ?? parseCard(code)?.label ?? code;
 }
 
 function CardName({ code }: { code: string }) {
@@ -63,6 +66,7 @@ type Period = {
   card: string;
   range: string;
   line: string | null;
+  duration: number;
   isCurrent: boolean;
   isPast: boolean;
 };
@@ -71,6 +75,7 @@ type Year =
   | { kind: "joker" }
   | {
       kind: "year";
+      day: number;
       periods: Period[];
       current: Period;
       todayPct: number;
@@ -104,7 +109,8 @@ export function YourYearView({ seeds }: { seeds: PeriodCardSeed[] }) {
           planet,
           card,
           range: `${SHORT.format(window.start)} – ${SHORT.format(last)}`,
-          line: meaningLine(seeds, card, planet),
+          line: guide[card as keyof typeof guide]?.clue.watch ?? null,
+          duration: window.durationDays,
           isCurrent: index === cycle.currentIndex,
           isPast: index < cycle.currentIndex,
         };
@@ -113,9 +119,10 @@ export function YourYearView({ seeds }: { seeds: PeriodCardSeed[] }) {
       const weekCard = reading.daily?.bc?.card ?? null;
       return {
         kind: "year",
+        day: cycle.daysIntoCurrent + 1,
         periods,
         current: periods[cycle.currentIndex]!,
-        todayPct: Math.min(99.5, ((dayOfYear + 0.5) / 365) * 100),
+        todayPct: Math.min(99.5, ((dayOfYear + 0.5) / periods.reduce((sum, p) => sum + p.duration, 0)) * 100),
         todayLabel: SHORT.format(new Date(`${today}T12:00:00`)),
         weekCard,
         weekLine: weekCard ? meaningLine(seeds, weekCard, reading.daily.period_planet as PlanetName) : null,
@@ -139,7 +146,8 @@ export function YourYearView({ seeds }: { seeds: PeriodCardSeed[] }) {
             label="Birthday, with the year"
             value={ready ? birthdate : ""}
             onValid={setBirthdate}
-            hint="Calculated on this page. Your birthday is never stored on our servers."
+            onClear={() => setBirthdate("")}
+            hint="Saved in this tab and shared when you open the app."
           />
         </div>
         {year?.kind === "year" ? (
@@ -159,7 +167,7 @@ export function YourYearView({ seeds }: { seeds: PeriodCardSeed[] }) {
         <p className="bp-quiet">Enter your birthday and your seven periods appear here.</p>
       ) : year?.kind === "joker" ? (
         <div className="bp-panel">
-          <p className="bp-h3">December 31 is the Joker.</p>
+          <p className="bp-h3">December 31 is the Joker · 0.</p>
           <p>
             The formula leaves this date outside the 52-card map, so there is no yearly period sequence to show.{" "}
             <Link href="/birth-card/joker">Read the Joker</Link>.
@@ -169,21 +177,11 @@ export function YourYearView({ seeds }: { seeds: PeriodCardSeed[] }) {
         <p className="bp-red">That isn&rsquo;t a full date. Year, month and day.</p>
       ) : (
         <>
-          <section aria-labelledby="year-now-heading" className="bp-readout-head">
-            <CardSpecimen code={year.current.card} size="md" />
-            <div className="bp-readout-title">
-              <p className="bp-label">Period card now</p>
-              <h2 id="year-now-heading" className="bp-h2">
-                {cardLabel(year.current.card)}
-              </h2>
-              {year.current.line ? <p>{year.current.line}</p> : null}
-              {year.weekCard ? (
-                <p className="bp-quiet">
-                  This week: <CardName code={year.weekCard} />
-                  {year.weekLine ? ` ${year.weekLine}` : ""}
-                </p>
-              ) : null}
-            </div>
+          <section className="cb-year-current" data-period-card={year.current.card} aria-label="Current period">
+            <CardClue key={birthdate} code={year.current.card}
+              label={`${year.current.planet} · Day ${year.day} of ${year.current.duration}`} />
+            {year.weekCard && <p className="bp-quiet">This week · <CardName code={year.weekCard} />
+              {year.weekLine ? ` ${year.weekLine}` : ""}</p>}
           </section>
 
           <section aria-labelledby="year-periods-heading">
@@ -201,6 +199,7 @@ export function YourYearView({ seeds }: { seeds: PeriodCardSeed[] }) {
                     <span>{p.planet}</span>
                     <span className="bp-mono bp-quiet">{p.range}</span>
                     <CardName code={p.card} />
+                    {p.line && <details><summary>Show clue</summary><p>{p.line}</p></details>}
                     <span className="bp-label">{p.isCurrent ? "Now" : p.isPast ? "Past" : "Ahead"}</span>
                   </li>
                 ))}
@@ -213,7 +212,7 @@ export function YourYearView({ seeds }: { seeds: PeriodCardSeed[] }) {
           </section>
 
           <p className="bp-quiet">
-            Same birthday, same sequence every year. Want to time a decision inside one of these windows?{" "}
+            The planets stay in order. Your cards can change at each birthday.{" "}
             <Link href="/#readings">Ask in Card Blueprint Daily</Link>.
           </p>
         </>

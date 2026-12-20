@@ -13,8 +13,8 @@ export function CurrentPeriod({ birthdate }: { birthdate: string }) {
   if (!period) return null;
 
   return (
-    <p className="calc-period">
-      <strong>This 52-day stretch.</strong> {period.planet}. {period.cardLabel}. The card you are living through right now. Yes, that explains the week.
+    <p className="calc-period" data-period-card={period.card}>
+      <strong>Current period · {period.planet}</strong> {period.cardLabel}
     </p>
   );
 }

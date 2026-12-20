@@ -32,7 +32,7 @@ export function useBirthday(): {
   const setBirthdate = useCallback((value: string) => {
     const iso = storeCheckoutBirthdate(value);
     setState(iso);
-    if (iso) window.dispatchEvent(new Event(EVENT));
+    window.dispatchEvent(new Event(EVENT));
   }, []);
 
   return { birthdate, ready, setBirthdate };

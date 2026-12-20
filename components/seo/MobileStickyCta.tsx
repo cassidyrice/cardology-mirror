@@ -28,14 +28,14 @@ export function MobileStickyCta({ utmCampaign = "seo_page" }: { utmCampaign?: st
     <div
       className="fixed inset-x-0 bottom-0 z-40 border-t border-brand-line bg-white/95 px-4 py-2.5 shadow-[0_-4px_16px_rgba(14,14,16,0.08)] backdrop-blur md:hidden"
       role="region"
-      aria-label="Free 2027 Birth Card quick action"
+      aria-label="Free birth card lookup"
     >
       <div className="mx-auto flex max-w-lg items-center justify-between gap-2.5">
         <Link
           href={`/birth-card-calculator?utm_source=cardblueprints&utm_medium=sticky_mobile&utm_campaign=${encodeURIComponent(utmCampaign)}`}
           className="ink-button small-button flex-1 text-center text-sm"
         >
-          Find your 2027 Card → Free
+          Find your birth card
         </Link>
         <button
           type="button"

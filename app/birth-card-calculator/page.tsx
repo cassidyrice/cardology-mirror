@@ -177,7 +177,7 @@ export default function CalculatorPage() {
       <header className="calc-page-head">
         <h1>Cardology Chart & Birth Card Calculator</h1>
         <p className="calc-page-lead" data-ai-summary>
-          Your birthday maps to one playing card in a standard 52-card deck. Free, instant, no signup, no small talk.
+          Your birthday maps to one playing card in a standard 52-card deck. Enter your birthday to try a clue. No account needed.
         </p>
       </header>
 
@@ -186,7 +186,7 @@ export default function CalculatorPage() {
       </div>
 
       <p className="prose-reading calc-page-note">
-        Enter it. Find your card. Read what it says about you. Your birth card stays the same for life, so use it to look at yourself, not to guess the future.
+        Your birth card stays the same, but the situations you notice can change. December 31 is the Joker, outside the annual spreads.
       </p>
 
       <nav className="calc-guide" aria-label="Calculator guide sections">

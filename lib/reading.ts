@@ -9,6 +9,7 @@
 // the generated static tables under lib/engine-data/ + lib/card-meanings.json.
 
 import { canonicalCalendarDate } from "./birthdate";
+import { buildCycle } from "../components/timing/cycle";
 import { cardology } from "./engine-core/engine.js";
 import type {
   Archetype,
@@ -189,15 +190,16 @@ export function buildReading(birthdate: string, targetDate?: string): Reading {
   const prcPrimary = Array.isArray(prc) ? prc[0] : prc;
   const prcSecondary = Array.isArray(prc) && prc.length > 1 ? prc[1] : null;
 
-  const age = cardology.calculateAge(month, day, year, target);
-  const syNav = Math.max(0, Math.min(90, age + 1));
+  const cycle = buildCycle(birthdate, target);
+  const age = cycle.birthdayThisCycle.getFullYear() - year;
+  const syNav = age < 0 ? 0 : (age % 90) + 1;
   const spreadNav = cardology.SPREADS[String(syNav)];
 
   const bc9 = cardology.extractCards(bc, spreadNav, 9);
   const prc9 = prcPrimary ? cardology.extractCards(prcPrimary, spreadNav, 9) : null;
 
-  const [apPlanetRaw, , dayInYear] = cardology.getActivePeriod(month, day, target);
-  const apPlanet = apPlanetRaw as PlanetName;
+  const apPlanet = cycle.windows[cycle.currentIndex].planet;
+  const dayInYear = cycle.currentIndex * 52 + cycle.daysIntoCurrent + 1;
 
   const bcPeriodsDetailed = buildPeriods(bc9);
   const prcPeriodsDetailed = buildPeriods(prc9);
@@ -219,6 +221,7 @@ export function buildReading(birthdate: string, targetDate?: string): Reading {
     suit_domain: (bcSuit ? SUIT_DOMAINS_MAP[bcSuit] : undefined) ?? (null as unknown as string),
     prc: prcPrimary as string,
     prc_secondary: prcSecondary,
+    ruling_cards: (Array.isArray(prc) ? prc : [prc]).filter(Boolean) as string[],
     description: lookupDescription(bc) as ArchetypeDescription,
     prc_description: lookupDescription(prcPrimary) as ArchetypeDescription,
   };

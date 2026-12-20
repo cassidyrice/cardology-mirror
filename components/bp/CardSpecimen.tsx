@@ -1,3 +1,4 @@
+import guide from "@/lib/reading-guide.json";
 import { parseCard } from "@/lib/cards";
 
 import { Gem, gemSuitFromCode } from "./Gem";
@@ -15,6 +16,14 @@ export function CardSpecimen({
   size?: "sm" | "md" | "lg" | "xl";
   caption?: string;
 }) {
+  // SVG is compiled from the local pip deck, never supplied by a visitor.
+  const record = guide[code as keyof typeof guide];
+  if (record?.face) return (
+    <figure className={`bp-specimen bp-specimen--${size}`}>
+      <div className="bp-pip-art" dangerouslySetInnerHTML={{ __html: record.face }} />
+      {caption ? <figcaption className="bp-label">{caption}</figcaption> : null}
+    </figure>
+  );
   const parsed = parseCard(code);
   const suit = gemSuitFromCode(code);
   const label = code === "Joker" ? "The Joker" : parsed?.label ?? code;

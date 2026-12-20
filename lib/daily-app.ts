@@ -4,7 +4,10 @@
 // redirects) or straight at the app.
 
 /** Where the app lives. Change this one line if the app moves. */
-export const DAILY_APP_URL = "https://app.cardblueprints.com";
+export const DAILY_APP_URL =
+  process.env.NODE_ENV === "development" && process.env.NEXT_PUBLIC_CB_LOCAL_REVIEW === "1"
+    ? "http://127.0.0.1:48754"
+    : "https://app.cardblueprints.com";
 export const DAILY_APP_NAME = "Card Blueprint Daily";
 export const DAILY_APP_PRICE = "$7/month";
 export const DAILY_APP_DAILY_QUESTIONS = 40;

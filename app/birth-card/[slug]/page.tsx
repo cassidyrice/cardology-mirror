@@ -1,3 +1,5 @@
+import guide from "@/lib/reading-guide.json";
+import { CardClue } from "@/components/bp/CardClue";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { OfferCta } from "@/components/seo/OfferCta";
@@ -62,7 +64,8 @@ export async function generateMetadata({
   const { slug } = await params;
   const card = cardBySlug(slug);
   if (card) {
-    const { title, description } = cardMeta(card);
+    const { title } = cardMeta(card);
+    const description = guide[card.code as keyof typeof guide].meaning;
     return {
       title,
       description,
@@ -131,6 +134,7 @@ function dedupeAgainstPrior(text: string, priorTexts: string[]): string {
 }
 
 function CardMeaningPage({ card }: { card: CardSeo }) {
+  const item = guide[card.code as keyof typeof guide];
   const siblings = allCardSeo().filter((c) => c.suit === card.suit && c.slug !== card.slug);
   const dates = birthDatesForCard(card);
   const related = relatedCards(card);
@@ -152,7 +156,7 @@ function CardMeaningPage({ card }: { card: CardSeo }) {
     faqJsonLd(faqs),
     articleJsonLd({
       headline: `${card.label} Meaning: Cardology Birth Card`,
-      description: card.coreIdentity || card.sweetSpot,
+      description: item.meaning,
       url: `${SITE_URL}/birth-card/${card.slug}`,
       image: {
         "@type": "ImageObject",
@@ -178,24 +182,11 @@ function CardMeaningPage({ card }: { card: CardSeo }) {
       <div className="card-page">
 
       <header className="card-title">
-        <img
-          src={`/share-cards/faces/${card.slug}.png`}
-          alt={`${card.label} playing card`}
-          width={1000}
-          height={1500}
-          loading="eager"
-          decoding="async"
-          className="card-title-face"
-        />
-        <h1 className="rise">{card.label} Meaning</h1>
-        <p className="card-title-lead rise-2">
-          {card.title ? `${card.title}. ` : ""}A {suitWord(card)} card: {card.suitDomain.toLowerCase()}.
-        </p>
+        <h1 className="rise">{item.name} meaning</h1>
+        <p className="card-title-lead rise-2" data-ai-summary>{item.meaning}</p>
       </header>
-      <div className="card-answer rise-3" data-ai-summary>
-        <p className="type-eyebrow mb-2 !text-brand-bronze">The short answer</p>
-        <p className="prose-reading text-brand-ink-soft">{cardQuickAnswer(card, dates)}</p>
-      </div>
+      <CardClue code={card.code} label={`Solar value ${item.number} · Rank ${item.rank}`} />
+      <p className="prose-reading">{cardQuickAnswer(card, dates)}</p>
       <p className="card-byline">
         By Cassidy Rice. Updated {updatedLabel(SEO_UPDATED)}.{" "}
         <Link href="/editorial-policy" className="editorial-link">
@@ -206,7 +197,10 @@ function CardMeaningPage({ card }: { card: CardSeo }) {
           Read your {card.label} 2027 forecast →
         </Link>
       </p>
-      <ShadowLayer code={card.code} />
+      <details className="cb-alternate-reading"><summary>Another interpretation from the Shadow Deck</summary>
+        <p>Try this as a fictional voice. Keep what feels familiar and leave anything that doesn’t.</p>
+        <ShadowLayer code={card.code} />
+      </details>
       <OfferCta className="mt-8" utmCampaign="card_page" />
 
       <Section title="When it shows up in a reading">
@@ -221,7 +215,7 @@ function CardMeaningPage({ card }: { card: CardSeo }) {
               {/* /compatibility/ is edge-rendered by the cardology-unlock Worker,
                   not this Next app: plain <a>, hub href from the generated index. */}
               <a href={compatHubHref(card)} className="editorial-link">
-                See {card.label} compatibility with all 52 cards, if you must
+                See {card.label} compatibility with all 52 cards
               </a>
             </p>
             <h3 className="mt-4 font-serif text-base text-brand-ink">In money and work</h3>
@@ -511,7 +505,7 @@ function CardMeaningPage({ card }: { card: CardSeo }) {
           {siblings.map((c) => (
             <li key={c.slug}>
               <Link href={`/birth-card/${c.slug}`} className="card-tile">
-                <img src={`/share-cards/faces/${c.slug}.png`} alt="" width={1000} height={1500} loading="lazy" decoding="async" />
+                <span className="deck-face" aria-hidden="true" dangerouslySetInnerHTML={{__html:guide[c.code as keyof typeof guide].face}} />
                 <span className="card-tile-name">{c.label}</span>
               </Link>
             </li>
@@ -937,10 +931,8 @@ function videoJsonLd(video: CardologyVideo) {
 // First sentence answers the general "{card} meaning" query; the birth-card
 // layer is named second, mirroring the page's new section order.
 function cardQuickAnswer(card: CardSeo, dates: BirthdateSeo[]) {
-  const override = cardSeoOverrideBySlug(card.slug);
-  if (override?.quickAnswer) return override.quickAnswer;
-  const dateText = dates.length ? dates.map((d) => d.label).join(", ") : "the birthdays returned by the calculator";
-  return `The ${card.label} means ${card.suitDomain.toLowerCase().replace(/\s*&\s*/g, " and ")} expressed through ${rankTheme(card.rank).toLowerCase()}. Pull it in a reading and the balanced version says: ${lensClause(card.sweetSpot)} The shadow version: ${lensClause(card.over)} In Cardology it is also the birth card of people born on ${dateText}.`;
+  const names = dates.map(d => d.label).join(", ");
+  return names ? `Birthdays for the ${card.label} include ${names}.` : "Use the calculator to look up your birth card.";
 }
 
 // --- Drawn-card copy (the general "{card} meaning" intent) ---
@@ -1072,12 +1064,7 @@ function suitWord(card: CardSeo): string {
 }
 
 function suitDomainPlain(card: CardSeo): string {
-  switch (card.suit) {
-    case "hearts": return "relationship, emotional truth, belonging, and the courage to stay open";
-    case "clubs": return "ideas, language, learning, communication, and the stories that shape perception";
-    case "diamonds": return "money, values, resources, self-worth, and the choices that create stability";
-    case "spades": return "work, discipline, health, responsibility, transformation, and spiritual maturity";
-  }
+  return guide[card.code as keyof typeof guide].domain;
 }
 
 function relationshipTheme(card: CardSeo): string {
@@ -1117,22 +1104,7 @@ function adviceTheme(card: CardSeo): string {
 }
 
 function rankTheme(rank: string): string {
-  const themes: Record<string, string> = {
-    A: "initiation and pure impulse",
-    "2": "partnership and exchange",
-    "3": "creativity and choice",
-    "4": "foundation and structure",
-    "5": "freedom and change",
-    "6": "responsibility and recalibration",
-    "7": "faith, refinement, and inner testing",
-    "8": "power, influence, and mastery",
-    "9": "completion and release",
-    "10": "public expression and full-cycle achievement",
-    J: "youthful mastery, experimentation, and cleverness",
-    Q: "inner authority, nurturance, and magnetic intelligence",
-    K: "leadership, command, and mature stewardship",
-  };
-  return themes[rank] ?? "card expression";
+  return guide[(rank+"♥") as keyof typeof guide]?.theme ?? "the pip pattern";
 }
 
 function interpretiveAngles(card: CardSeo): { label: string; body: string }[] {

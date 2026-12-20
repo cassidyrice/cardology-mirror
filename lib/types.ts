@@ -26,6 +26,8 @@ export interface Archetype {
   suit_domain: string;
   prc: CardCode;
   prc_secondary: CardCode | null;
+  /** All rulers, including the third on October 23 and 24. */
+  ruling_cards?: CardCode[];
   description: ArchetypeDescription;
   prc_description: ArchetypeDescription;
 }

@@ -26,9 +26,11 @@ test("calculator result pitch block renders personalized card copy, variants, Jo
   );
   expect(htmlA).toContain("Your 8 of Diamonds, day by day");
   expect(htmlA).toContain("See my 8 of Diamonds in the app");
-  expect(htmlA).toContain("Free account. The daily AI companion is $7/month.");
+  expect(htmlA).toContain("Membership is $7/month");
+  expect(htmlA).toContain("two text questions in total");
   expect(htmlA).toContain("The Analog Algorithm Video Course (6 free lessons)");
-  expect(htmlA).toContain("data-skip-handoff");
+  expect(htmlA.match(/<a[^>]*data-placement="calculator-cta-primary"[^>]*>/)?.[0]).toMatch(/data-daily-app-link/);
+  expect(htmlA.match(/<a[^>]*data-placement="calculator-cta-primary"[^>]*>/)?.[0]).not.toContain("data-skip-handoff");
   expect(htmlA).toContain("utm_campaign=calculator_result&amp;utm_content=headline_a");
   expect(htmlA).toContain("utm_campaign=calculator_result&amp;utm_content=course_link");
   expect(htmlA).not.toMatch(/<h[1-6]/);
@@ -38,8 +40,8 @@ test("calculator result pitch block renders personalized card copy, variants, Jo
       calculatorCard: { cardName: "The Joker", isJoker: true, variant: "b" },
     }),
   );
-  expect(htmlJoker).toContain("The Joker, day by day");
-  expect(htmlJoker).toContain("See The Joker in the app");
+  expect(htmlJoker).toContain("/birth-card/joker");
+  expect(htmlJoker).not.toContain("data-daily-app-link");
 });
 
 test("zero stan.store URLs remain anywhere in app, components, or lib", () => {

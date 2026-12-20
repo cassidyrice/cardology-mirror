@@ -16,7 +16,7 @@ export function ShadowLayer({ code }: { code: string }) {
       data-shadow-layer={s.code}
     >
       <h2 id="shadow-archetype" className="card-h2">
-        Your shadow has a name. {s.label}: {s.archetype}
+        {s.label} · {s.archetype}
       </h2>
       <blockquote className="card-shadow-quote">
         &ldquo;{s.worldview}&rdquo;
@@ -32,8 +32,7 @@ export function ShadowLayer({ code }: { code: string }) {
         {s.inTheLight}
       </p>
       <p className="card-note">
-        From <em>The Shadow Deck</em> by Cassidy Rice. Your birthday fixes the card. The shadow is the
-        part of it you were taught to keep in the basement. It got out. A mirror, not a forecast.
+        From <em>The Shadow Deck</em> by Cassidy Rice. Does this ever fit a situation you have been in?
       </p>
     </section>
   );

@@ -43,7 +43,6 @@ export function SeoShell({
   return (
     <div className="paper-shell landing-oracle relative min-h-dvh bg-brand-paper text-brand-ink">
       <SiteHeader />
-      {!hideTopAppBanner && <AppHeroBanner utmCampaign={videoCampaign} />}
 
       <main
         id="main-content"
@@ -84,6 +83,7 @@ export function SeoShell({
       </main>
 
       <div className={`relative mx-auto w-full px-5 pb-20 sm:px-8 md:pb-16 lg:px-12 ${stage ? "max-w-[var(--container)]" : "max-w-5xl"}`}>
+        {!hideTopAppBanner && <AppHeroBanner utmCampaign={videoCampaign} />}
         <AnalogAlgorithmVideo utmCampaign={videoCampaign} />
         <SiteFooter bare />
       </div>
