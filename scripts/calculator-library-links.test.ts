@@ -4,8 +4,9 @@ import { join } from "node:path";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
-import { BirthdayWorkerAnchor } from "../components/seo/BirthCardCalculator";
-import { CompatibilityWorkerAnchor } from "../components/seo/CompatibilityCalculator";
+import { BirthdayField } from "../components/bp/BirthdayField";
+import { BirthCardCalculator, BirthdayWorkerAnchor } from "../components/seo/BirthCardCalculator";
+import { CompatibilityCalculator, CompatibilityWorkerAnchor } from "../components/seo/CompatibilityCalculator";
 import PAIRS from "../lib/compat-pairs.json";
 import { calculateBirthCardRevealFromIsoDate } from "../lib/birth-card-calculator";
 import { allCardSlugs } from "../lib/seo-cards";
@@ -18,6 +19,25 @@ import {
 import { buildBirthdayMapRows } from "./generate-cardology-birthday-map";
 
 const root = join(import.meta.dir, "..");
+
+test("dates cannot be entered before the page can process them", () => {
+  const field = (ready: boolean) => renderToStaticMarkup(createElement(BirthdayField, {
+    ready, id: "test-date", label: "Your birthday", value: "", onValid: () => {},
+  }));
+  const before = [
+    field(false),
+    renderToStaticMarkup(createElement(BirthCardCalculator)),
+    renderToStaticMarkup(createElement(CompatibilityCalculator)),
+  ].join("");
+  const inputs = before.match(/<input\b[^>]*type="date"[^>]*>/g) ?? [];
+  expect(inputs).toHaveLength(4);
+  for (const tag of inputs) {
+    expect(tag).toContain('disabled=""');
+    expect(tag).toContain('aria-busy="true"');
+  }
+  expect(field(true)).not.toContain("disabled");
+  expect(field(true)).toContain('aria-busy="false"');
+});
 
 test("a revealed birth-card snapshot changes only on the next valid submission", () => {
   let liveInput = "2000-02-29";
