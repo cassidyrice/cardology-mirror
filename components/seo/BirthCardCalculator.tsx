@@ -75,6 +75,7 @@ export function CalculatorStage() {
 }
 
 export function BirthCardCalculator() {
+  const [ready, setReady] = useState(false);
   const [date, setDate] = useState("");
   const [reveal, setReveal] = useState<BirthCardReveal | null>(null);
   const [touched, setTouched] = useState(false);
@@ -85,6 +86,7 @@ export function BirthCardCalculator() {
   const mobilePitchRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    setReady(true);
     setCtaVariant(readOrPickSessionVariant());
     try {
       if (window.sessionStorage.getItem(STICKY_DISMISSED_STORAGE_KEY) === "1") {
@@ -96,10 +98,10 @@ export function BirthCardCalculator() {
   }, []);
 
   useEffect(() => {
-    if (window.location.hash === "#bd") {
+    if (ready && window.location.hash === "#bd") {
       dateRef.current?.focus();
     }
-  }, []);
+  }, [ready]);
 
   // Legacy ?birthdate= links: consume the date, then strip it from the URL.
   useEffect(() => {
@@ -236,6 +238,8 @@ export function BirthCardCalculator() {
             ref={dateRef}
             id="bd"
             type="date"
+            disabled={!ready}
+            aria-busy={!ready}
             value={date}
             min="1900-01-01"
             max={todayISO()}
@@ -253,10 +257,11 @@ export function BirthCardCalculator() {
             className="calc-field scroll-mt-24"
             required
           />
-          <button type="submit" className="accent-button calc-submit">
+          <button type="submit" disabled={!ready} className="accent-button calc-submit">
             Show me my birth card
           </button>
         </div>
+        <noscript><a href="/born-on/">Look up a birthday by month and day</a></noscript>
         <p id="calculator-privacy" className="calc-privacy">
           {CALCULATOR_PRIVACY_MICROCOPY}
         </p>

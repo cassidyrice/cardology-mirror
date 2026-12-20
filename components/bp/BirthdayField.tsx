@@ -11,6 +11,7 @@ import { sanitizeBirthdateISO } from "@/lib/birthdate";
  */
 export function BirthdayField({
   id,
+  ready,
   label,
   value,
   onValid,
@@ -19,6 +20,7 @@ export function BirthdayField({
   autoFocus,
 }: {
   id: string;
+  ready: boolean;
   label: string;
   value: string;
   onValid: (iso: string) => void;
@@ -39,6 +41,8 @@ export function BirthdayField({
       <input
         id={id}
         type="date"
+        disabled={!ready}
+        aria-busy={!ready}
         className="bp-input"
         value={draft}
         min="1900-01-01"
@@ -53,6 +57,7 @@ export function BirthdayField({
           else onClear?.();
         }}
       />
+      <noscript><a href="/born-on/">Look up a birthday by month and day</a></noscript>
       {onClear && draft ? <button type="button" className="bp-clear-date" onClick={() => { setDraft(""); onClear(); }}>Clear birthday</button> : null}
       {draft && (!sanitizeBirthdateISO(draft) || draft > todayISO()) ? (
         <p role="alert" className="bp-hint bp-red">Choose a birthday from 1900 through today.</p>

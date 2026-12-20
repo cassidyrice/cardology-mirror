@@ -130,7 +130,7 @@ export function BlueprintHero() {
           Find your <span className="bp-red">birth card.</span>
         </h1>
         <p className="bp-lead">Enter your birthday for a card and a clue to try today. No account needed.</p>
-        <BirthdayField id="home-birthdate" label="Your birthday" value={ready ? birthdate : ""}
+        <BirthdayField id="home-birthdate" ready={ready} label="Your birthday" value={ready ? birthdate : ""}
           onValid={onValid} onClear={() => setBirthdate("")}
           hint="Saved in this tab and shared when you open the app." />
       </div>

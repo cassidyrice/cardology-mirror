@@ -90,7 +90,8 @@ export function CompatibilityCalculator() {
         <strong>Shared card · {linked[i]?.name}</strong>
         <button type="button" onClick={() => removeCard(i)}>Use a birthday instead</button>
       </div> : <label key={i}>{i && !linked[0] ? "Other birthday" : "Your birthday"}
-        <input id={i ? "db" : "da"} type="date" min="1900-01-01" max={today} aria-describedby="pair-privacy pair-error"
+        <input id={i ? "db" : "da"} type="date" disabled={!shared.ready} aria-busy={!shared.ready}
+          min="1900-01-01" max={today} aria-describedby="pair-privacy pair-error"
           autoComplete="off" value={i ? b : a} onFocus={started} onChange={e => {
             if (i) setB(e.target.value);
             else {

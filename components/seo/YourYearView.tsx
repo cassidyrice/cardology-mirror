@@ -127,6 +127,7 @@ export function YourYearView() {
         <div className="bp-panel bp-reg">
           <BirthdayField
             id="your-year-bd"
+            ready={ready}
             label="Birthday, with the year"
             value={ready ? birthdate : ""}
             onValid={setBirthdate}
