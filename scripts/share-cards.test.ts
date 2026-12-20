@@ -120,7 +120,8 @@ test("birth calculator: share hero is the first frame, Share before Deep Dive", 
   expect(heroUi).toContain("<ShareBirthResultButton");
   expect(heroUi).toContain("hero-card-stage");
   expect(heroUi).toContain("hero-card-float");
-  expect(heroUi).toContain("shareFacePathFromCode");
+  expect(heroUi).toContain("guide[birthCard");
+  expect(heroUi).toContain("__html: face");
   expect(heroUi).not.toContain("renderEmptyBirthSharePng");
   const css = read("app/globals.css");
   expect(css).toContain(".hero-card-stage");
@@ -128,23 +129,13 @@ test("birth calculator: share hero is the first frame, Share before Deep Dive", 
   expect(css).toContain("prefers-reduced-motion");
 });
 
-test("compat calculator: duel share before DeepDiveCta; first birthday seats only", () => {
-  expect(compatCalc).toContain("<CompatShareHero");
-  expect(compatCalc).toContain("firstBirthCard={pair?.a.birthCard}");
-  expect(compatCalc).toContain("secondBirthCard={pair?.b.birthCard}");
-  expect(compatCalc).toContain(
-    "firstLifePathSeatCodes={pair?.a.allCards.map((seat) => seat.card)}",
-  );
-  const shareIdx = compatCalc.indexOf("<CompatShareHero");
-  const diveIdx = compatCalc.indexOf(
-    'placement="compatibility-calculator-result"',
-  );
-  expect(shareIdx).toBeGreaterThan(0);
-  expect(diveIdx).toBeGreaterThan(shareIdx);
-  const heroUi = read("components/share/CompatShareHero.tsx");
-  expect(heroUi).toContain("<ShareCompatDuelButton");
-  expect(heroUi).toContain("firstLifePathSeatCodes");
-  expect(heroUi).toContain("compat-hero-stage");
+test("compat calculator shares a completed pair with the first path only", () => {
+  expect(compatCalc).toContain("<ShareCompatDuelButton");
+  expect(compatCalc).toContain("firstBirthCard={pair.first.birthCard}");
+  expect(compatCalc).toContain("secondBirthCard={pair.second.birthCard}");
+  expect(compatCalc).toContain("firstLifePathSeatCodes={pair.paths[0]}");
+  expect(compatCalc.indexOf("<ShareCompatDuelButton")).toBeGreaterThan(compatCalc.indexOf("<PairConversation"));
+  expect(compatCalc).toContain("first seven positions");
   // Price stays on the CTA, never on the image export path.
   expect(exportSrc).not.toContain("Get Deep Dive");
   expect(drawSrc).not.toContain("Get Deep Dive");
@@ -222,8 +213,9 @@ test("runtime is client canvas + static templates, not Imagen/API", () => {
   expect(shareUi).toContain("sharePngFile");
 });
 
-test("photo-real face PNGs slotted via drawImage (no canvas pips/monograms)", () => {
-  // Runtime draws face PNGs — not Times pips / rank monograms
+test("compiled pip art slotted via drawImage with original PNGs available", () => {
+  expect(drawSrc).toContain("guide[code as keyof typeof guide].face");
+  expect(drawSrc).toContain("pipImage(identity.code)");
   expect(drawSrc).toContain("drawImage");
   expect(drawSrc).toContain("/share-cards/faces/");
   expect(drawSrc).toContain("loadFaceImage");

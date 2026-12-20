@@ -12,19 +12,23 @@ import { middleware } from "../middleware";
 
 const locs = (xml: string) => [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 
-test("all 1431 compatibility pages offer Card Blueprint Daily ($20/month) with zero Stan Store and no retired reading", () => {
+test("all 1431 routes render from one deck, with a testable conversation for each pair", () => {
   const pages = [compatIndexPage(), ...compatSlugs().map(slug => compatPage(slug)!)];
   expect(pages).toHaveLength(1431);
   for (const page of pages) {
-    expect(page.body).toContain("Card Blueprint Daily · $7/month");
-    expect(page.body).toContain("up to 40 questions a day");
-    expect(page.body).toContain('href="/#readings"');
-    expect(page.body).not.toMatch(/\$99|Card Blueprint Reading|data-open-question-track/);
-    expect(page.body).not.toMatch(/Family Snapshot|Collector Pack|free-course/);
-    expect(page.body).not.toMatch(/\$(24|26|39|97|137|179)\b|you \+ 3 family|inbox within 7 days/);
-    expect(page.body).not.toContain("stan.store");
+    const html = renderToStaticMarkup(createElement(WorkerPageView, {page,kind:"compatibility"}));
+    expect(html).not.toMatch(/\$(20|99|24|26|39|97|137|179)\/month|Card Blueprint Reading|stan.store|Chosen Bond|Family Snapshot|Collector Pack/);
+    expect(html).toContain("data-try-app");
+    expect(html).toContain(page.canonical);
+    if (page.cards.length === 2) {
+      expect(html).toContain("$7/month");
+      expect(html).toContain("data-cp-pair");
+      expect((html.match(/class="cp-position"/g) || []).length).toEqual(9);
+      expect((html.match(/<option value=/g) || []).length).toEqual(8);
+      expect(html).toContain("c1="+page.cards[0].slug+"&amp;c2="+page.cards[1].slug);
+    } else expect(html.match(/<b aria-hidden="true">/g)).toHaveLength(52);
   }
-});
+},30000);
 
 test("URL parity: app serves exactly the Worker's sitemap-compatibility.xml set", () => {
   const expected = locs(renderCompatSitemap());
@@ -71,11 +75,15 @@ test("no-JS calculator POST 303s like the Worker", async () => {
   expect(res.headers.get("location")).toBe("https://cardblueprints.com/compatibility/9-of-diamonds-and-jack-of-diamonds");
 });
 
-test("sample compatibility pages render inside the shared header with Readings", () => {
-  for (const page of [compatIndexPage(), compatPage("ace-of-hearts")!, compatPage("ace-of-hearts-and-2-of-hearts")!]) {
-    const html = renderToStaticMarkup(createElement(WorkerPageView, { page, kind: "compatibility" }));
-    expect(html).toContain("data-try-app");
-    expect(html).toContain(page.body.slice(0, 200));
+test("invalid dates and private query parameters never reach the pair page", () => {
+  for (const year of [1900,2023,2024]) {
+    const fields = new FormData();
+    fields.set("a", year + "-02-29");
+    fields.set("b", "06-13");
+    expect(Boolean(compatPathFromForm(fields))).toEqual(year === 2024);
   }
-  expect(compatPage("ace-of-hearts-and-2-of-hearts")!.title).toBe("Ace of Hearts & 2 of Hearts Compatibility: Chosen Bond");
+  expect(compatPage("constructor")).toBeNull();
+  expect(compatPage("ace-of-hearts-and-2-of-hearts-and-3-of-hearts")).toBeNull();
+  const clean = middleware(new NextRequest("https://cardblueprints.com/compatibility/?c1=4-of-diamonds&B1=1990-05-15&dob2=2004-02-29&c2=2004-02-29")) as Response;
+  expect(clean.headers.get("location")).toBe("https://cardblueprints.com/compatibility/?c1=4-of-diamonds");
 });

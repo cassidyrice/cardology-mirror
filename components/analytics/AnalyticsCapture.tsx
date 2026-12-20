@@ -122,7 +122,7 @@ export function AnalyticsCapture() {
       }
       // A public profile or birthday may belong to somebody else. Do not silently
       // substitute a prior calculator entry when the reader opens the app here.
-      if (link.hasAttribute("data-skip-handoff") || /^\/(?:born-on|birth-card)(?:\/|$)/.test(location.pathname)) return;
+      if (link.hasAttribute("data-skip-handoff") || /^\/(?:born-on|birth-card|compatibility|cardology-compatibility|birth-card-compatibility-calculator)(?:\/|$)/.test(location.pathname)) return;
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       if (link.target && link.target !== "_self") return;
       if (openAppWithBirthday(link.dataset.question || "")) event.preventDefault();

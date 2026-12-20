@@ -60,7 +60,9 @@ test("AI Overview hubs answer the page intent early and under a question heading
     expect(source, hub.path).toMatch(
       new RegExp(`<h2\\b[^>]*>\\s*${hub.question.replace(/[?]/g, "\\?")}\\s*</h2>`),
     );
-    expect(source, hub.path).toMatch(/not a forecast|not a prediction/);
+    if (hub.path === "/cardology-compatibility") {
+      expect(source).toContain("Each person decides whether the clue fits.");
+    } else expect(source, hub.path).toMatch(/not a forecast|not a prediction/);
     expect(source, hub.path).not.toContain("Deep Dive");
     expect(source, hub.path).not.toContain("Blueprint Report");
   }

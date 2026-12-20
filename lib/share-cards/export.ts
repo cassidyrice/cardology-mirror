@@ -15,6 +15,7 @@ import {
   drawCardFace,
   drawLabelInBand,
   drawLifePathSeats,
+  drawPairQuestion,
   drawPurposeCue,
   drawShareCta,
   loadFaceImage,
@@ -142,6 +143,7 @@ export async function renderCompatSharePng(
 
   // First birthday only — seats filled for Deep Dive path relevance; never paint price on the image.
   drawLifePathSeats(ctx, seatCodes, seatFaces);
+  drawPairQuestion(ctx, b.code);
   drawShareCta(ctx, layout.canvas.w, layout.ctaY);
 
   const blob = await canvasToPngBlob(canvas);

@@ -26,6 +26,10 @@ function parseCompatDate(v: FormDataEntryValue | null): [number, number] | null 
   if (!m2) return null;
   const m = +m2[1], d = +m2[2];
   if (m < 1 || m > 12 || d < 1 || d > DIM[m - 1]) return null;
+  if (v.trim().split("-").length === 3) {
+    const y = Number(v.trim().slice(0,4));
+    if (!y || (m === 2 && d === 29 && (y % 4 || (!(y % 100) && y % 400)))) return null;
+  }
   return [m, d];
 }
 

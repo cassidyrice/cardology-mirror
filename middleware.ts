@@ -68,7 +68,7 @@ export const RETIRED_PUBLIC_REDIRECTS: Record<string, string> = {
 
 const SENSITIVE_QUERY_KEYS = new Set([
   "bd",
-  "dob",
+  "dob", "b1", "b2", "dob1", "dob2", "bd1", "bd2", "firstbirthdate", "secondbirthdate",
   "birthdate",
   "birth_date",
   "email",
@@ -163,7 +163,9 @@ export function middleware(request: NextRequest) {
   }
 
   for (const key of [...redirectUrl.searchParams.keys()]) {
-    if (SENSITIVE_QUERY_KEYS.has(key.toLowerCase())) {
+    const dateInCard = /^(?:c1|c2|invite)$/i.test(key)
+      && redirectUrl.searchParams.getAll(key).some(value => /^\d{4}-\d{1,2}-\d{1,2}$/.test(value));
+    if (dateInCard || SENSITIVE_QUERY_KEYS.has(key.toLowerCase())) {
       redirectUrl.searchParams.delete(key);
       shouldRedirect = true;
     }
