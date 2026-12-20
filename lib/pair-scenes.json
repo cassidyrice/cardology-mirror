@@ -1,0 +1,822 @@
+{
+  "scenes": [
+    {
+      "name": "Plans changed",
+      "notice": "You have to cancel dinner. One of you starts naming new dates. The other puts the calendar away.",
+      "ask": {
+        "♥": "Was the part you’ll miss dinner itself, the time together, or something else?",
+        "♣": "When I said “another night,” what did you hear me promising?",
+        "♦": "If we only have twenty minutes, what part of our evening would you keep?",
+        "♠": "Should we find another date now or put the calendar away for tonight?"
+      },
+      "paths": [
+        [
+          "They want time together",
+          "Protect a few minutes now if you both can. Put the phones away. Later ask, “Was that the part you missed?”"
+        ],
+        [
+          "They want a firm plan",
+          "Choose one time you can both keep. Check who will confirm it and when. Tomorrow, ask if anything is still unclear."
+        ],
+        [
+          "They correct my guess",
+          "Try “Thanks for correcting me.” Repeat their words and ask “Did I get it this time?” Drop your first guess."
+        ],
+        [
+          "We want to pause",
+          "Leave it here. Check whether you both want to come back to it. A pause tells you nothing about why they paused."
+        ]
+      ],
+      "child": false
+    },
+    {
+      "name": "A job is still waiting",
+      "notice": "The recycling is still by the door. You both say, “I thought you had it.”",
+      "ask": {
+        "♥": "Did it feel like I left you with the whole job? What did I miss?",
+        "♣": "When we said “take care of it,” where did each of us think the job ended?",
+        "♦": "Which part costs you the most time, sorting it or taking it out?",
+        "♠": "Would you like to split the steps or take turns doing the whole thing?"
+      },
+      "paths": [
+        [
+          "We pictured different jobs",
+          "Each describe what “done” looks like. Pick who takes the last step. Check the doorway together next time."
+        ],
+        [
+          "The split feels uneven",
+          "Swap one step for a week, including remembering when to do it. Ask which part still feels uneven."
+        ],
+        [
+          "They correct my guess",
+          "Try “Thanks for correcting me.” Repeat their words and ask “Did I get it this time?” Drop your first guess."
+        ],
+        [
+          "We want to pause",
+          "Leave it here. Check whether you both want to come back to it. A pause tells you nothing about why they paused."
+        ]
+      ],
+      "child": false
+    },
+    {
+      "name": "A quiet homecoming",
+      "notice": "You tell a story about your day. They put their bag down and answer with one word.",
+      "ask": {
+        "♥": "Would company feel good right now, even if we don’t talk?",
+        "♣": "Was there something in my story you wanted to come back to, or should I pause?",
+        "♦": "What would you like to keep the first few minutes at home free for?",
+        "♠": "Would you like to sit down together or take a little time first?"
+      },
+      "paths": [
+        [
+          "They want quiet",
+          "Give the pause you agreed on. When you reconnect, ask if that was enough time."
+        ],
+        [
+          "They want company",
+          "Sit nearby or do something ordinary together. Leave the next sentence to them. Later ask what felt welcome."
+        ],
+        [
+          "They correct my guess",
+          "Try “Thanks for correcting me.” Repeat their words and ask “Did I get it this time?” Drop your first guess."
+        ],
+        [
+          "We want to pause",
+          "Leave it here. Check whether you both want to come back to it. A pause tells you nothing about why they paused."
+        ]
+      ],
+      "child": false
+    },
+    {
+      "name": "One purchase, two opinions",
+      "notice": "One person shows the other a price. One says “worth it.” The other closes the tab.",
+      "ask": {
+        "♥": "What did you picture us enjoying together when you showed me that?",
+        "♣": "When we said “too much,” were we talking about the price or how often we’d use it?",
+        "♦": "What else were you hoping we could use the same money for?",
+        "♠": "Would it help to try a borrowed one together before we decide?"
+      },
+      "paths": [
+        [
+          "We value different things",
+          "Name one thing each of you wants to protect. Repeat theirs back and invite a correction before comparing options."
+        ],
+        [
+          "We need more information",
+          "Agree on the one detail that could change your minds. Get it together, then ask if either view changed."
+        ],
+        [
+          "They correct my guess",
+          "Try “Thanks for correcting me.” Repeat their words and ask “Did I get it this time?” Drop your first guess."
+        ],
+        [
+          "We want to pause",
+          "Leave it here. Check whether you both want to come back to it. A pause tells you nothing about why they paused."
+        ]
+      ],
+      "child": false
+    },
+    {
+      "name": "Plans changed",
+      "notice": "The park trip is off. The shoes stay on. Your child asks a second time when you’re leaving.",
+      "ask": {
+        "♥": "Was there someone you hoped to see? Want to tell me or sit together?",
+        "♣": "What sounded confusing about the change? I can draw what happens next.",
+        "♦": "Which bit of the park trip would you like to keep? We could still have our picnic.",
+        "♠": "Would you like to carry the blanket inside with me, or sit here for a bit?"
+      },
+      "paths": [
+        [
+          "They point to the picnic bag",
+          "Try the picnic on the floor. Leave room for them to say they still miss the park. Later ask, “What should we pack next time?”"
+        ],
+        [
+          "They ask when we can go",
+          "Say what you know, even if that’s “I don’t know yet.” Pick a time to check together and come back when you promised."
+        ],
+        [
+          "They show me something else",
+          "Follow what they showed you. Try “I got that wrong. Show me what you meant.” Let them change the subject or stop."
+        ],
+        [
+          "They pass or stay quiet",
+          "Let the question go. They can answer with a gesture, come back later or pass. Silence leaves the question open."
+        ]
+      ],
+      "child": true
+    },
+    {
+      "name": "Getting started is hard",
+      "notice": "The page is open. The pencil has been sharpened twice. The first box is still empty.",
+      "ask": {
+        "♥": "Would you like me nearby or a little farther away?",
+        "♣": "Would you like to show me where the directions get confusing?",
+        "♦": "Which part would you like to do yourself? You can point to it.",
+        "♠": "Would you like to try one together or watch me do a different example?"
+      },
+      "paths": [
+        [
+          "They ask for an example",
+          "Show one on scrap paper. Leave their own page alone. Ask which part they want to try next."
+        ],
+        [
+          "They ask to try alone",
+          "Give them room. Agree on a signal they can use for help. Later ask whether the space helped."
+        ],
+        [
+          "They show me something else",
+          "Follow what they showed you. Try “I got that wrong. Show me what you meant.” Let them change the subject or stop."
+        ],
+        [
+          "They pass or stay quiet",
+          "Let the question go. They can answer with a gesture, come back later or pass. Silence leaves the question open."
+        ]
+      ],
+      "child": true
+    },
+    {
+      "name": "A quiet homecoming",
+      "notice": "Your child gets home, puts their bag down and walks past the usual snack without answering.",
+      "ask": {
+        "♥": "Want me to sit by you, or would you like some quiet time?",
+        "♣": "Would you like to tell me, draw something or leave it for later?",
+        "♦": "What would you like to have nearby? You can show me.",
+        "♠": "Should I sit here or give you space while I put the bags away?"
+      },
+      "paths": [
+        [
+          "They make room beside them",
+          "Sit where they indicated. Let them lead. Later ask, “Did you like having me there?”"
+        ],
+        [
+          "They move away",
+          "Stop moving closer. Let them know where you’ll be. Later offer one quiet check-in and let them pass."
+        ],
+        [
+          "They show me something else",
+          "Follow what they showed you. Try “I got that wrong. Show me what you meant.” Let them change the subject or stop."
+        ],
+        [
+          "They pass or stay quiet",
+          "Let the question go. They can answer with a gesture, come back later or pass. Silence leaves the question open."
+        ]
+      ],
+      "child": true
+    },
+    {
+      "name": "Taking turns",
+      "notice": "A game ends and your child holds onto the controller. Someone else is waiting.",
+      "ask": {
+        "♥": "Was there a part you really wanted me to see before your turn ended?",
+        "♣": "What did you think “one turn” meant? Let’s hear what each person thought.",
+        "♦": "What would feel fair for both turns? Each of you can show me.",
+        "♠": "Would you like to hand it over or set it down for the next player?"
+      },
+      "paths": [
+        [
+          "They show unfinished work",
+          "Acknowledge the part they wanted you to see. If it can be saved, help them save it and keep the next person’s turn."
+        ],
+        [
+          "They ask when it’s their turn again",
+          "Make the order visible with tokens or names. Ask each player to point to who goes next. Check the order after one round."
+        ],
+        [
+          "They show me something else",
+          "Follow what they showed you. Try “I got that wrong. Show me what you meant.” Let them change the subject or stop."
+        ],
+        [
+          "They pass or stay quiet",
+          "Let the question go. They can answer with a gesture, come back later or pass. Silence leaves the question open."
+        ]
+      ],
+      "child": true
+    }
+  ],
+  "starts": {
+    "A♥": "Ask once. Count to five before adding another question.",
+    "2♥": "Offer your own view in one sentence, then leave room for a different one.",
+    "3♥": "Try saying the part you usually turn into a joke.",
+    "4♥": "Say which part of the plan can still stay the same.",
+    "5♥": "Offer one change. Wait before suggesting a second one.",
+    "6♥": "Check what you can actually promise before you offer help.",
+    "7♥": "Notice the first explanation you invent. See what they say before you trust it.",
+    "8♥": "Leave one real choice to them. Notice whether you reach in to decide.",
+    "9♥": "Let them finish the last sentence before you wrap things up.",
+    "10♥": "Check whose turn it is to speak. Leave space for the quietest person.",
+    "J♥": "Invite them to show you another way to do it.",
+    "Q♥": "Ask before stepping in to help. Leave space for a no.",
+    "K♥": "Say which decision is yours and which one they can make.",
+    "A♣": "Ask once. Count to five before adding another question.",
+    "2♣": "Offer your own view in one sentence, then leave room for a different one.",
+    "3♣": "Try saying the part you usually turn into a joke.",
+    "4♣": "Say which part of the plan can still stay the same.",
+    "5♣": "Offer one change. Wait before suggesting a second one.",
+    "6♣": "Check what you can actually promise before you offer help.",
+    "7♣": "Notice the first explanation you invent. See what they say before you trust it.",
+    "8♣": "Leave one real choice to them. Notice whether you reach in to decide.",
+    "9♣": "Let them finish the last sentence before you wrap things up.",
+    "10♣": "Check whose turn it is to speak. Leave space for the quietest person.",
+    "J♣": "Invite them to show you another way to do it.",
+    "Q♣": "Ask before stepping in to help. Leave space for a no.",
+    "K♣": "Say which decision is yours and which one they can make.",
+    "A♦": "Ask once. Count to five before adding another question.",
+    "2♦": "Offer your own view in one sentence, then leave room for a different one.",
+    "3♦": "Try saying the part you usually turn into a joke.",
+    "4♦": "Say which part of the plan can still stay the same.",
+    "5♦": "Offer one change. Wait before suggesting a second one.",
+    "6♦": "Check what you can actually promise before you offer help.",
+    "7♦": "Notice the first explanation you invent. See what they say before you trust it.",
+    "8♦": "Leave one real choice to them. Notice whether you reach in to decide.",
+    "9♦": "Let them finish the last sentence before you wrap things up.",
+    "10♦": "Check whose turn it is to speak. Leave space for the quietest person.",
+    "J♦": "Invite them to show you another way to do it.",
+    "Q♦": "Ask before stepping in to help. Leave space for a no.",
+    "K♦": "Say which decision is yours and which one they can make.",
+    "A♠": "Ask once. Count to five before adding another question.",
+    "2♠": "Offer your own view in one sentence, then leave room for a different one.",
+    "3♠": "Try saying the part you usually turn into a joke.",
+    "4♠": "Say which part of the plan can still stay the same.",
+    "5♠": "Offer one change. Wait before suggesting a second one.",
+    "6♠": "Check what you can actually promise before you offer help.",
+    "7♠": "Notice the first explanation you invent. See what they say before you trust it.",
+    "8♠": "Leave one real choice to them. Notice whether you reach in to decide.",
+    "9♠": "Let them finish the last sentence before you wrap things up.",
+    "10♠": "Check whose turn it is to speak. Leave space for the quietest person.",
+    "J♠": "Invite them to show you another way to do it.",
+    "Q♠": "Ask before stepping in to help. Leave space for a no.",
+    "K♠": "Say which decision is yours and which one they can make."
+  },
+  "later": {
+    "♥": [
+      "Think of a feeling you noticed. Who made the first move?",
+      "Think of a feeling you noticed. Did both people get a turn?",
+      "Think of a feeling you noticed. What did a gesture say that words missed?",
+      "Think of a feeling you noticed. What stayed the same when the plan changed?",
+      "Think of a feeling you noticed. Which small change helped, if any?",
+      "Think of a feeling you noticed. What did you promise, and did you follow through?",
+      "Think of a feeling you noticed. What did you assume before you checked?",
+      "Think of a feeling you noticed. Who got to make the last choice?",
+      "Think of a feeling you noticed. What told you it was time to stop?",
+      "Think of a feeling you noticed. Whose voice did you hear less of?",
+      "Think of a feeling you noticed. What did you try that neither of you had planned?",
+      "Think of a feeling you noticed. What kind of help did they actually welcome?",
+      "Think of a feeling you noticed. Where did you leave the decision to them?"
+    ],
+    "♣": [
+      "Think of a word that mattered. Who made the first move?",
+      "Think of a word that mattered. Did both people get a turn?",
+      "Think of a word that mattered. What did a gesture say that words missed?",
+      "Think of a word that mattered. What stayed the same when the plan changed?",
+      "Think of a word that mattered. Which small change helped, if any?",
+      "Think of a word that mattered. What did you promise, and did you follow through?",
+      "Think of a word that mattered. What did you assume before you checked?",
+      "Think of a word that mattered. Who got to make the last choice?",
+      "Think of a word that mattered. What told you it was time to stop?",
+      "Think of a word that mattered. Whose voice did you hear less of?",
+      "Think of a word that mattered. What did you try that neither of you had planned?",
+      "Think of a word that mattered. What kind of help did they actually welcome?",
+      "Think of a word that mattered. Where did you leave the decision to them?"
+    ],
+    "♦": [
+      "Think of what felt worth keeping. Who made the first move?",
+      "Think of what felt worth keeping. Did both people get a turn?",
+      "Think of what felt worth keeping. What did a gesture say that words missed?",
+      "Think of what felt worth keeping. What stayed the same when the plan changed?",
+      "Think of what felt worth keeping. Which small change helped, if any?",
+      "Think of what felt worth keeping. What did you promise, and did you follow through?",
+      "Think of what felt worth keeping. What did you assume before you checked?",
+      "Think of what felt worth keeping. Who got to make the last choice?",
+      "Think of what felt worth keeping. What told you it was time to stop?",
+      "Think of what felt worth keeping. Whose voice did you hear less of?",
+      "Think of what felt worth keeping. What did you try that neither of you had planned?",
+      "Think of what felt worth keeping. What kind of help did they actually welcome?",
+      "Think of what felt worth keeping. Where did you leave the decision to them?"
+    ],
+    "♠": [
+      "Think of something you did. Who made the first move?",
+      "Think of something you did. Did both people get a turn?",
+      "Think of something you did. What did a gesture say that words missed?",
+      "Think of something you did. What stayed the same when the plan changed?",
+      "Think of something you did. Which small change helped, if any?",
+      "Think of something you did. What did you promise, and did you follow through?",
+      "Think of something you did. What did you assume before you checked?",
+      "Think of something you did. Who got to make the last choice?",
+      "Think of something you did. What told you it was time to stop?",
+      "Think of something you did. Whose voice did you hear less of?",
+      "Think of something you did. What did you try that neither of you had planned?",
+      "Think of something you did. What kind of help did they actually welcome?",
+      "Think of something you did. Where did you leave the decision to them?"
+    ]
+  },
+  "positions": {
+    "A♥": [
+      "Whose name comes to mind before you even unlock your phone?",
+      "What little thing did you save to show someone later?",
+      "When did you get as far as typing “Hey” and stop?",
+      "Which new acquaintance would you like to see a second time?",
+      "What happens to the urge to call when you have only five minutes?",
+      "Who did you almost invite before remembering you rarely talk?",
+      "What reply did you imagine before you even sent the hello?"
+    ],
+    "2♥": [
+      "What word came right after “Whatever you want” in your head?",
+      "Which small choice did you both get a say in?",
+      "When did you push for a choice after saying you had no preference?",
+      "What did the other person suggest that neither of you had tried?",
+      "When there was time for only one thing, who chose?",
+      "What happened the last time you swapped who made the plans?",
+      "What did you think they wanted before you asked?"
+    ],
+    "3♥": [
+      "What feeling disappeared when you shortened the message?",
+      "Which small gesture got a bigger smile than the words beside it?",
+      "What came out in your tone before you found the words?",
+      "Which compliment drew out a story you hadn’t heard?",
+      "When you were in a hurry, how much warmth made it into your reply?",
+      "What happened when you showed appreciation in a different way?",
+      "How would your last “fine” sound without your expression?"
+    ],
+    "4♥": [
+      "Which ordinary phrase sounds wrong when it’s missing from a goodbye?",
+      "When did a familiar routine make you feel expected?",
+      "What did you do first when a standing plan changed?",
+      "Which small ritual would you like to make room for more often?",
+      "When there wasn’t time for the whole ritual, which part mattered?",
+      "Who suggested a different way to spend your usual time together?",
+      "What did you think a missed goodnight meant before you checked?"
+    ],
+    "5♥": [
+      "Which sentence came around twice in the same disagreement?",
+      "When did a change of scenery make it easier to reconnect?",
+      "What happened to the conversation when you raised your voice or slowed it down?",
+      "What new thing did you learn by asking a different question?",
+      "When you asked for space, did you agree on when to come back?",
+      "What surprised you when you broke a familiar pattern together?",
+      "Did you picture a fresh start or a way out of an awkward conversation?"
+    ],
+    "6♥": [
+      "Whose first words broke the silence after a disagreement?",
+      "What small gesture did you recognize as a peace offering?",
+      "Who took the first step toward putting something right?",
+      "Which unexpected offer made a difficult conversation easier?",
+      "What did you apologize for that you couldn’t actually control?",
+      "What happened when the other person chose how to make amends?",
+      "Which apology did you hear in your head before anyone spoke?"
+    ],
+    "7♥": [
+      "Which words in the message tell you how they feel?",
+      "When someone was quiet, what else did you notice about how they treated you?",
+      "What did you nearly send while you waited for an answer?",
+      "What explanation did you hear that you hadn’t considered?",
+      "How many times did you check for a reply before the agreed time?",
+      "What surprised you about their reason for going quiet?",
+      "What story appeared in the gap between “read” and a reply?"
+    ],
+    "8♥": [
+      "Which words changed the mood in the room?",
+      "What happened when you asked whether they wanted ideas or company?",
+      "How quickly did you reach for a solution when someone got upset?",
+      "Who joined the conversation after someone made it easier to speak?",
+      "When you couldn’t fix things, what did you still have to offer?",
+      "Which feeling changed when you let it last a little longer?",
+      "Whose mood did you expect to improve after giving advice?"
+    ],
+    "9♥": [
+      "Whose expression did you hear yourself using today?",
+      "What familiar act of care did you learn from someone you miss?",
+      "What did you reach for just after a goodbye?",
+      "Which old tradition did you introduce to somebody new?",
+      "What part of a goodbye did you leave out because time was short?",
+      "Which familiar song landed differently this time?",
+      "When you picture going back, which exact minute do you imagine?"
+    ],
+    "10♥": [
+      "Whose voice did you hear only after everyone else had spoken?",
+      "Who made a place for the person who arrived last?",
+      "When everyone needed something at once, who got your attention first?",
+      "Who made the circle a little bigger by inviting someone along?",
+      "When seats ran short, whose place disappeared?",
+      "What changed when someone else hosted the gathering?",
+      "Who did you assume felt included before you checked?"
+    ],
+    "J♥": [
+      "Which joke had a little request hiding inside it?",
+      "What private joke helped someone feel remembered?",
+      "When did you make a joke just as things got tense?",
+      "Which playful invitation made a real plan possible?",
+      "When did “just kidding” end a conversation you wanted to continue?",
+      "What happened when someone took your joke seriously?",
+      "What reply were you secretly hoping the joke would bring?"
+    ],
+    "Q♥": [
+      "What did they ask for in their own words?",
+      "How did their idea of comfort compare with your first guess?",
+      "What were you halfway through doing before anyone asked for help?",
+      "Which offer gave someone more room to choose for themselves?",
+      "When you were tired too, what kind of help could you still give freely?",
+      "Which offer did someone turn down, and what did they ask for instead?",
+      "What did you picture them needing before you heard their answer?"
+    ],
+    "K♥": [
+      "How long did you spend answering “How are you?” before asking it back?",
+      "Who got to hear how your day really went?",
+      "When a hard decision came up, whose feelings did you check first?",
+      "Who offered support when you let one more detail slip out?",
+      "When did you say “I’m fine” because someone else needed you?",
+      "What changed when you let another person lead a difficult conversation?",
+      "How did you picture people responding if you asked for help?"
+    ],
+    "A♣": [
+      "Which word made you nod and quietly wonder what it meant?",
+      "What question helped someone tell you more about themselves?",
+      "When did you interrupt your own guessing to ask a question?",
+      "Which small question opened up a whole new subject?",
+      "What did you leave unasked because everyone else seemed to understand?",
+      "Which odd detail made you look something up?",
+      "What answer had you imagined before anyone explained it?"
+    ],
+    "2♣": [
+      "What were their last five words before you replied?",
+      "When did someone’s way of listening change what you shared?",
+      "At what word did you start preparing your reply?",
+      "Which idea got better when someone else added a detail?",
+      "Who got the last sentence when time ran out?",
+      "What happened when you let the usual second speaker go first?",
+      "How did the ending you expected compare with what they actually said?"
+    ],
+    "3♣": [
+      "Which example helped two separate ideas click together?",
+      "What story helped someone close to you understand your point?",
+      "When three ideas competed for attention, which did you explain first?",
+      "Which unexpected connection gave you a new idea?",
+      "What did you keep when the whole idea had to fit in one sentence?",
+      "Which detour led you back to the original question?",
+      "When you opened another tab, what were you hoping to find?"
+    ],
+    "4♣": [
+      "Who said “That’s how we do it,” and what reason followed?",
+      "Which unwritten rule did you both seem to know?",
+      "When a rule got in the way, what did you do first?",
+      "Which familiar rule made a new decision easier?",
+      "What problem does the rule you followed today still prevent?",
+      "When did someone try a different method and get the same result?",
+      "What did you expect would happen if the usual order changed?"
+    ],
+    "5♣": [
+      "What changed between your first search and your third?",
+      "Which conversation gave you a different way to see a familiar disagreement?",
+      "When did you switch explanations just as someone asked for an example?",
+      "What unexpected source changed the question you were asking?",
+      "When time ran out, which answer did you keep coming back to?",
+      "Which unfamiliar point of view made you reopen a settled question?",
+      "What answer are you hoping the next search will turn up?"
+    ],
+    "6♣": [
+      "What was the first sentence you said to yourself after a mistake?",
+      "Which words would you soften if a friend were listening?",
+      "When someone challenged your idea, did you ask for evidence from both sides?",
+      "What changed when you gave your own idea the benefit of the doubt?",
+      "Which standard did you hold yourself to when time was tight?",
+      "What looked different when you swapped names in the same story?",
+      "What would you expect a fair observer to say about that mistake?"
+    ],
+    "7♣": [
+      "What word did you change for the third time before sending?",
+      "Whose opinion did you picture while polishing the message?",
+      "What finally made you show someone the unfinished version?",
+      "Which useful suggestion arrived only after someone saw the draft?",
+      "What did you leave alone when there was no time for another edit?",
+      "Which rough idea got a response you hadn’t expected?",
+      "What reaction were you rehearsing when you changed the wording?"
+    ],
+    "8♣": [
+      "Which exact phrase followed you out of the conversation?",
+      "What did you wish someone close to you had understood?",
+      "When did you come up with a sharper reply after the conversation ended?",
+      "Which part of the replay gave you an idea worth trying?",
+      "How much of the last ten minutes went to an old conversation?",
+      "What changed when you replayed the exchange from the other chair?",
+      "Which part of the argument happened only in your head?"
+    ],
+    "9♣": [
+      "What did you add after they said “I understand”?",
+      "When a friend chose differently, what advice did you feel tempted to repeat?",
+      "What made you start explaining the same point a second time?",
+      "Which idea grew in a direction you hadn’t suggested?",
+      "If you had one sentence left, what would you leave them with?",
+      "When did someone use your idea in an unexpected way?",
+      "What response did you picture getting at the end of your explanation?"
+    ],
+    "10♣": [
+      "Which phrase from your story did someone pass along?",
+      "Whose version of a shared memory did you hear for the first time?",
+      "When several people spoke at once, whose idea got picked up?",
+      "Which detail drew a new person into the discussion?",
+      "Who got to summarize the conversation when time was short?",
+      "What changed when someone else told the same story?",
+      "What did you think everyone had agreed on before you checked?"
+    ],
+    "J♣": [
+      "What question was still hanging in the air after the laugh?",
+      "Which clever remark helped someone say something difficult?",
+      "When did you reach for a comeback before you had an answer?",
+      "Which unexpected comparison helped an idea make sense?",
+      "What did you say when a joke didn’t buy you any extra time?",
+      "Which offhand comment turned into a useful suggestion?",
+      "How did the line you rehearsed compare with the one that came out?"
+    ],
+    "Q♣": [
+      "Which word did they correct when you told their story back?",
+      "When you paused, what did the person beside you add?",
+      "What did you almost say for them?",
+      "Which follow-up drew out a detail you would have missed?",
+      "What did you still want to ask when the conversation had to end?",
+      "Which answer changed your idea of what they needed?",
+      "What had you filled in before hearing the rest of the story?"
+    ],
+    "K♣": [
+      "Who offered the first opinion, and what did the next speaker add?",
+      "How easy was it for someone close to you to disagree?",
+      "When your idea was challenged, what did you ask before defending it?",
+      "Whose suggestion expanded the plan you brought into the room?",
+      "What happened to the second idea after someone called the first one final?",
+      "What changed when you gave your opinion last?",
+      "Which answer did you assume the group wanted to hear?"
+    ],
+    "A♦": [
+      "Which word in the description made you stop scrolling?",
+      "Who did you picture sharing the thing you wanted?",
+      "What went into your cart before you checked the price?",
+      "Which new possibility first made the purchase look worthwhile?",
+      "When space or money was tight, which wish stayed on the list?",
+      "What did you unexpectedly want after seeing someone else use it?",
+      "What scene played in your head the moment you thought “I want that”?"
+    ],
+    "2♦": [
+      "What did each person mean by “Let’s split it”?",
+      "Who put in time that never appeared on the receipt?",
+      "When the bill arrived, who reached for it first?",
+      "What became possible when you pooled what you each had?",
+      "When one person had less to spare, how did the split change?",
+      "Which contribution did you notice only when you swapped jobs?",
+      "What did you assume the other person could comfortably afford?"
+    ],
+    "3♦": [
+      "What reason did you give when someone asked which one you preferred?",
+      "Whose taste broke the tie between two choices?",
+      "When you had to pick quickly, which feature decided it?",
+      "What third choice appeared once you named what mattered most?",
+      "When you couldn’t have all three features, which did you give up first?",
+      "How did you feel when one option suddenly sold out?",
+      "Which part of the picture in your head belonged to both options?"
+    ],
+    "4♦": [
+      "When someone said “affordable,” what number did you each have in mind?",
+      "Which shared expense made home feel more predictable for both of you?",
+      "When a planned expense came due, did you hesitate to use the money?",
+      "Which small amount set aside regularly gave you a choice later?",
+      "When you used savings for their exact purpose, did the smaller balance still feel like a setback?",
+      "What happened to your usual spending rule when the schedule changed?",
+      "What did you picture going wrong when the balance dipped below a familiar number?"
+    ],
+    "5♦": [
+      "How many different names did you give the same $20 in your plan?",
+      "What did you move around to make time for someone you care about?",
+      "After you shifted money between categories, what could you actually do?",
+      "Which change freed up a resource you could use somewhere else?",
+      "When the same $20 moved twice, which decision was still waiting?",
+      "What was the first thing you rearranged after an unexpected expense?",
+      "Which part of a fresh budget looked different only on paper?"
+    ],
+    "6♦": [
+      "Which favor made you think “It’s their turn”?",
+      "When did a thank-you feel like enough in return?",
+      "Who acted first when the shared supplies ran low?",
+      "Which unexpected offer evened out a lopsided exchange?",
+      "What did you keep giving after you ran short of it yourself?",
+      "How did the exchange feel when the usual giver got to receive?",
+      "What did you hope would come back when you offered the favor?"
+    ],
+    "7♦": [
+      "Which words did you use to describe your work before anyone reacted?",
+      "Whose praise changed how valuable your effort felt?",
+      "What did you nearly change after an offer got no reply?",
+      "Which invitation felt worth your time even before you knew the reward?",
+      "When you had less time, which detail was still worth doing carefully?",
+      "What did someone value in your work that you had barely counted?",
+      "What did you imagine a quiet response said about the value of your work?"
+    ],
+    "8♦": [
+      "What number came after “just one more”?",
+      "Which plan with someone got shorter when you raised your target?",
+      "What did you start doing the moment you reached your goal?",
+      "Which extra effort opened up a choice you actually wanted?",
+      "When you hit the limit you set, what made you stop or keep going?",
+      "What changed when you tried finishing at the original target?",
+      "What did you imagine you would do once you had enough?"
+    ],
+    "9♦": [
+      "What story did you tell when someone asked why you still had it?",
+      "Which gift is hard to part with because of who gave it?",
+      "What did you take back out of the giveaway pile?",
+      "What could you use once you cleared the space?",
+      "If you could keep one thing from that box, what would you reach for?",
+      "What old possession found a completely different use?",
+      "What would a photo of the object leave out?"
+    ],
+    "10♦": [
+      "How did each person describe what the shared goal was for?",
+      "Who got the first turn enjoying what you worked toward together?",
+      "What did everyone do the moment you reached the target?",
+      "Which contribution let the group do more than anyone could alone?",
+      "When there wasn’t enough to go around, how did you decide who went first?",
+      "What new use did someone find for the thing you built together?",
+      "Whose version of the reward were you picturing?"
+    ],
+    "J♦": [
+      "What did you offer just after saying “I can throw in…”?",
+      "Which extra did someone enjoy more than the gift you planned?",
+      "What did you promise before checking how long it would take?",
+      "Which odd combination of skills turned out to be useful to someone?",
+      "How much of your spare time did the “free extra” actually take?",
+      "What did someone suggest trading that you hadn’t considered?",
+      "How did you picture them reacting to the bigger offer?"
+    ],
+    "Q♦": [
+      "When you said “There’s enough for everyone,” did you count yourself?",
+      "Who remembered to put a portion aside for you?",
+      "When supplies ran low, whose share did you adjust first?",
+      "Which little reserve gave someone an unexpected chance to join in?",
+      "What did you save for yourself before you knew what would be left?",
+      "How did the count change when someone else divided things up?",
+      "What did you expect would be left once everyone had enough?"
+    ],
+    "K♦": [
+      "Which small purchase still prompts a call asking for permission?",
+      "Who gets a say in the plan for a shared resource?",
+      "What decision stopped moving while everyone waited for you?",
+      "Which resource became more useful when someone else got access to it?",
+      "What limit could everyone name without having to check with you?",
+      "What worked differently when another person held the keys?",
+      "What did you imagine would happen if someone else chose how to spend it?"
+    ],
+    "A♠": [
+      "Which verb came after “I’ll start as soon as…”?",
+      "Who made the first two minutes of a hard task easier?",
+      "What was the first mark you made on the actual work?",
+      "What did one small attempt reveal that planning hadn’t?",
+      "Which missing tool or fact stopped the first attempt?",
+      "Where did you start when the usual first step wasn’t available?",
+      "How did the first real minute compare with the one you imagined?"
+    ],
+    "2♠": [
+      "What step did your partner ask you to show again?",
+      "When did working side by side make an ordinary job more enjoyable?",
+      "At what point did you reach over to take the task back?",
+      "Which task can two people do now that only one knew how to do before?",
+      "When time got tight, who finished the other person’s part?",
+      "What changed when you swapped tools or places?",
+      "What did you assume the other person already knew how to do?"
+    ],
+    "3♠": [
+      "Which detail was easier to show than to explain?",
+      "What did someone close to you notice first about the thing you made?",
+      "Where did your hands stop to make a choice the plan left open?",
+      "What new use did you see once you could hold a rough version?",
+      "What did you leave out to make a version you could finish today?",
+      "Which accident in the first attempt gave you an idea for the next one?",
+      "What looked different on the page than it did in your head?"
+    ],
+    "4♠": [
+      "Which step did you skip over when explaining your routine?",
+      "What regular job do you do so someone else can count on it?",
+      "When the day got busy, which step did you protect?",
+      "Which routine freed up time for something you wanted to try?",
+      "When you missed the usual hour, what part of the routine survived?",
+      "What still worked when you changed the order of two steps?",
+      "What did you assume would happen if you missed one day?"
+    ],
+    "5♠": [
+      "What words went through your head just before you switched tasks?",
+      "Whose request made you drop what you were doing?",
+      "How many jobs did you touch in the last ten minutes?",
+      "Which change of task helped you come back with a solution?",
+      "What was still open after the busiest part of your day?",
+      "Which interruption accidentally broke a logjam?",
+      "Which job looked easier from across the room?"
+    ],
+    "6♠": [
+      "What did you promise before you looked at your calendar?",
+      "Whose regular chore did you quietly pick up?",
+      "When someone needed help right away, what did you set down?",
+      "Which shared responsibility freed up time for both of you?",
+      "What was already in the hour you offered someone else?",
+      "Which task still got done when the usual person was away?",
+      "How long did you picture that “quick favor” taking?"
+    ],
+    "7♠": [
+      "How did you describe the last mistake when you explained the job?",
+      "Who made it easier to try again after a rough attempt?",
+      "Which step did you approach more slowly the second time?",
+      "What could you try on a small scale before doing the whole job?",
+      "Which check caught a problem in time to fix it?",
+      "What went differently when you changed the setup for another try?",
+      "Which part of the next attempt did you picture going wrong?"
+    ],
+    "8♠": [
+      "What question arrived just as everyone was packing up?",
+      "Who had to hurry to keep up with your pace?",
+      "When you sped up, which part did someone have to redo?",
+      "What useful suggestion surfaced when you left five seconds of silence?",
+      "When the deadline got close, which check got squeezed out?",
+      "What changed when someone else set the pace?",
+      "How did your estimate of everyone’s progress compare with what was finished?"
+    ],
+    "9♠": [
+      "Whose words told you the job was done?",
+      "Who did you want beside you when you finished?",
+      "What did you reach to change just before handing the work over?",
+      "Which part of the finished job gave you an idea for the next one?",
+      "What did you leave unfinished when you reached the agreed stopping point?",
+      "What happened when you tried stopping one edit earlier?",
+      "How did the real ending compare with the finish you had pictured?"
+    ],
+    "10♠": [
+      "Which new request jumped ahead of the tasks already on your list?",
+      "Whose plans filled the hour that opened up?",
+      "When several jobs needed attention, which one got your hands first?",
+      "What could the group finish once everyone knew who was doing what?",
+      "When the schedule filled up, whose break disappeared?",
+      "What did you do with the first ten minutes after a cancellation?",
+      "How much empty space did you picture in tomorrow’s schedule?"
+    ],
+    "J♠": [
+      "Which shortcut did you show someone without mentioning it was your invention?",
+      "What small workaround made a job easier for someone you care about?",
+      "Which tool did you grab for a job it wasn’t designed to do?",
+      "What everyday trick turned out to work on a bigger job?",
+      "How long did you spend improving the shortcut compared with doing the task?",
+      "What did you make work when the usual tool was missing?",
+      "Which part of the clever setup worked better in your head?"
+    ],
+    "Q♠": [
+      "What offer would you make to a friend facing the task you put off?",
+      "What did you set up so someone else could start more easily?",
+      "Whose work did you help start before touching your own?",
+      "What got easier when you worked alongside someone doing a different task?",
+      "What help could you give in the time you actually had?",
+      "What happened when you gave yourself the setup you usually provide for others?",
+      "Which part did you assume they couldn’t manage alone?"
+    ],
+    "K♠": [
+      "Which instruction came back as the same question twice?",
+      "Who told you how the plan would affect the people doing the work?",
+      "When the job stalled, what did you check before giving another instruction?",
+      "Which decision could someone else make once they had the right information?",
+      "What waited because only one person had the key or permission?",
+      "What changed when the person closest to the work chose the next step?",
+      "Which part did you assume was done before you went to look?"
+    ]
+  }
+}

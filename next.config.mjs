@@ -1,6 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  ...(process.env.NEXT_PUBLIC_CB_LOCAL_REVIEW === "1" ? { devIndicators: false } : {}),
   poweredByHeader: false,
   // middleware.ts owns trailing-slash policy (301s), incl. the canonical
   // /born-on/ index that must keep its slash.

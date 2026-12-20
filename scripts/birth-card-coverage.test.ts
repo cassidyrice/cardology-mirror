@@ -118,8 +118,9 @@ describe("birth-card GSC coverage", () => {
 
   test("mirror sources do not point date pages at /birth-card/{month}-{day}", () => {
     expect(DATE_TEMPLATE_RE.test(CARD_PAGE)).toBe(false);
-    expect(CARD_PAGE).toContain("`/born-on/${date.slug}`");
-    expect(CARD_PAGE).toContain("${SITE_URL}/born-on/${date.slug}");
+    expect(CARD_PAGE).toContain("`/born-on/${d.slug}`");
+    expect(CARD_PAGE).not.toContain("function BirthdatePage");
+    expect(readFileSync(join(ROOT, "middleware.ts"), "utf8")).toContain("legacyBirthdayPath(pathname)");
 
     const leftovers: string[] = [];
     for (const file of walkSourceFiles(join(ROOT, "app"))) {

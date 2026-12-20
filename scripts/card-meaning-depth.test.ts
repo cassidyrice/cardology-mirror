@@ -1,34 +1,31 @@
-import { expect, test } from "bun:test";
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import {expect,test} from "bun:test";
+import {renderToStaticMarkup} from "react-dom/server";
+import BirthCardPage from "../app/birth-card/[slug]/page";
+import {allCardSeo,birthDatesForCard} from "../lib/seo-cards";
+import guide from "../lib/reading-guide.json";
 
-const source = readFileSync(
-  join(import.meta.dir, "..", "app", "birth-card", "[slug]", "page.tsx"),
-  "utf8",
-);
-
-test("drawn-card money and advice sections render on all card pages", () => {
-  expect(source).toContain('<h3 className="mt-4 font-serif text-base text-brand-ink">In money and work</h3>');
-  expect(source).toContain('<h3 className="mt-4 font-serif text-base text-brand-ink">As advice</h3>');
-  expect(source).toContain("function moneyReadingText(card: CardSeo): string");
-  expect(source).toContain("function adviceReadingText(card: CardSeo): string");
-});
-
-test("FAQ mirrors the money section and disambiguates tarot", () => {
-  expect(source).toContain("mean for money and career?`, a: moneyReadingText(card)");
-  expect(source).toContain("a tarot card?`, a: tarotFaqText(card)");
-  expect(source).toContain('hearts: "Cups"');
-  expect(source).toContain('clubs: "Wands"');
-  expect(source).toContain('diamonds: "Pentacles"');
-  expect(source).toContain('spades: "Swords"');
-});
-
-test("every suit has distinct money and advice themes", () => {
-  for (const fn of ["moneyTheme", "adviceTheme"]) {
-    expect(source).toContain(`function ${fn}(card: CardSeo): string`);
-    const body = source.split(`function ${fn}`)[1].split("\n}\n")[0];
-    for (const suit of ["hearts", "clubs", "diamonds", "spades"]) {
-      expect(body).toContain(`case "${suit}"`);
+test("each card has its own practical questions, calendar and three same-rank comparisons", async () => {
+  const work=new Set<string>(), love=new Set<string>(), dates=new Set<string>();
+  for(const card of allCardSeo()) {
+    const item=guide[card.code as keyof typeof guide];
+    const html=renderToStaticMarkup(await BirthCardPage({params:Promise.resolve({slug:card.slug})}));
+    const section=html.split('<section id="practice"')[1].split("</section>")[0];
+    for(const line of [item.practice.relationship,item.practice.work,...item.practice.reflection]) {
+      expect(section).toContain(line);
     }
+    expect(html).toContain(item.clue.help);
+    expect(html).toContain(item.clue.snag);
+    expect(html).toContain(item.secondLook);
+    const rankLinks=html.split('id="same-rank"')[1].split("</section>")[0];
+    expect(rankLinks.match(/<a href=/g)).toHaveLength(3);
+    for(const other of allCardSeo().filter(c=>c.rank===card.rank && c.code!==card.code))
+      expect(rankLinks).toContain(`href="/birth-card/${other.slug}"`);
+    for (const date of birthDatesForCard(card)) {
+      dates.add(date.slug);
+      expect(html).toContain(`href="/born-on/${date.slug}"`);
+    }
+    work.add(item.practice.work);
+    love.add(item.practice.relationship);
   }
+  expect([work.size,love.size,dates.size]).toEqual([52,52,365]);
 });

@@ -16,7 +16,8 @@ const source = readFileSync(
 
 test("Life Path board has 14 seats from the engine, not a hardcoded 13", () => {
   expect(LIFE_PATH_ROLES).toHaveLength(14);
-  expect(source).toContain("active.allCards");
+  expect(source).toContain("p.allCards.slice(0,9)");
+  expect(source).toContain("pair.first.allCards.slice(9)");
   expect(source).not.toMatch(/13-seat|13 seats/);
 });
 
@@ -32,27 +33,14 @@ test("hit seat on A's board matches compareLifePathProfiles.aSeesB", () => {
   expect(a.allCards).toHaveLength(14);
 });
 
-test("compatibility result sells Deep Dive $9, not Blueprint $13", () => {
-  expect(source).toContain("DeepDiveCta");
-  expect(source).toContain('placement="compatibility-calculator-result"');
-  expect(source).toContain('source="birth-card-compatibility-calculator"');
-  expect(source).not.toContain("Get My Blueprint");
-  expect(source).not.toContain("personal-card-blueprint");
-  expect(source).not.toContain("instantReportBySlug");
-  expect(source).not.toContain("personalCheckoutHref");
+test("a change of pair resets the conversation without sending birthdays to checkout", () => {
+  expect(source).toContain("key={pair.cards.map");
+  expect(source).toContain("PairConversation paths={pair.paths}");
+  expect(source).not.toMatch(/DeepDiveCta|personalCheckoutHref|birthdateA=|Get My Blueprint/);
 });
 
-test("PairResult remounts on new dates and checkout uses compared first birthday", () => {
-  expect(source).toContain("key={`${pair.a.birthdate}:${pair.b.birthdate}`}");
-  expect(source).toContain("birthdateA={pair.a.birthdate}");
-  expect(source).not.toContain("birthdateA={a}");
+test("share uses just the first nine seats, and only card codes", () => {
+  expect(source).toContain("firstLifePathSeatCodes={pair.paths[0]}");
+  expect(source).toContain("firstBirthCard={pair.first.birthCard}");
+  expect(source).toContain("secondBirthCard={pair.second.birthCard}");
 });
-
-test("compat duel share sits before DeepDiveCta and uses first-birthday seats", () => {
-  expect(source).toContain("CompatShareHero");
-  expect(source).toContain("firstLifePathSeatCodes={pair?.a.allCards.map((seat) => seat.card)}");
-  expect(source.indexOf("<CompatShareHero")).toBeLessThan(
-    source.indexOf('placement="compatibility-calculator-result"'),
-  );
-});
-

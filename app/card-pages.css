@@ -105,3 +105,26 @@
 .deck-suit { text-align: center; font-size: var(--step-small); font-weight: 600; }
 .video-frame { background: var(--board); }
 .video-play { display: flex; height: 3.5rem; width: 3.5rem; align-items: center; justify-content: center; border-radius: var(--radius-pill); background: var(--scrim); }
+
+/* Read one concrete situation, then follow the date or the rank. */
+.card-page .cb-clue .bp-specimen-joker { font-size: 2.1rem; }
+.card-page .card-section > h2.card-h2 { font-size:clamp(1.36rem, 3vw, 1.65rem); font-weight:720; line-height:1.18; letter-spacing:-.028em; }
+.card-page .cb-profile-nav { display:flex; flex-wrap:wrap; gap:0 1.2rem; padding-top: .5rem; border-top:1px solid #dcdce0; }
+.card-page :is(.cb-profile-nav, .cb-ruling-list) a { display:inline-flex; align-items:center; min-height:44px; color:#961127; font-weight:650; text-decoration:underline; text-underline-offset:.2em; }
+.card-page :is(#practice,#birthdays,#same-rank) { scroll-margin-top:6rem; line-height:1.56; }
+.card-page .cb-practice h3 { font-size:1.09rem; font-weight:700; margin:1.25rem 0 .3rem; }
+.card-page .cb-practice p + p { margin-top:.55rem; }
+.card-page .cb-ruling-list { margin:1rem 0; }
+.card-page .cb-ruling-list > div { border-top:1px solid #dcdce0; display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1.2fr); gap:1rem; padding:.65rem 0; }
+.card-page .cb-ruling-list :is(dt,dd) { display:flex; flex-direction:column; align-items:flex-start; }
+.card-page .cb-ruling-list span { display:block; font-size:.92rem; color:#4d4e55; }
+.card-page .cb-ruling-list dd span { padding-top:.5rem; }
+.card-page .cb-rank-list { display:grid; margin-top:.7rem; }
+.card-page .cb-rank-list a { display:flex; gap:1.1rem; align-items:center; padding:.75rem 0; }
+.card-page .cb-rank-list strong { color:#971326; text-decoration:underline; text-underline-offset:.2em; }
+.cb-rank-example { display:block; flex:0 0 56px; }
+.cb-rank-example svg { display:block; width:56px; height:auto; }
+.card-page :is(.cb-profile-faq, .cb-alternate-reading) summary { display:flex; justify-content:space-between; gap:1rem; align-items:center; min-height:52px; border-top:1px solid #dcdce0; padding: .7rem 0; font-weight:650; }
+.card-page .cb-profile-faq details[open] p { padding-bottom:1rem; }
+.card-page :is(.cb-profile-nav,.cb-ruling-list,.cb-rank-list,.cb-profile-faq) :focus-visible {outline:3px solid #921327; outline-offset:2px;}
+@media(max-width:360px) { .card-page .cb-ruling-list > div {gap:.65rem;} }

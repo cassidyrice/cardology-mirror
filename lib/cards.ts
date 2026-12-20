@@ -17,10 +17,10 @@ export const SUIT_GLYPH: Record<Suit, string> = {
 };
 
 export const SUIT_DOMAIN: Record<Suit, string> = {
-  hearts: "Relationships & emotion",
-  diamonds: "Values & resources",
-  clubs: "Mind & communication",
-  spades: "Work, will & transformation",
+  hearts: "Feelings and relationships",
+  diamonds: "Values and resources",
+  clubs: "Thought and communication",
+  spades: "Work and action",
 };
 
 // Suit colors for the dark in-app screens, where these read at full strength.

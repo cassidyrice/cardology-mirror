@@ -14,9 +14,9 @@ test("birth-card pages close with related reads and one soft reading line", () =
   const reads = meaning.indexOf("<EndOfPageReads");
   expect(faq).toBeGreaterThan(0);
   expect(reads).toBeGreaterThan(faq);
-  expect(meaning.match(/<DeepDiveCta\b/g)).toHaveLength(1);
-  expect(meaning).toContain('placement="birth-card-meaning-above-fold"');
-  expect(meaning).toContain("A mirror, not a forecast.");
+  expect(meaning).not.toContain("<DeepDiveCta");
+  expect(meaning).toContain("showRelatedOffer={false}");
+  expect(meaning).toContain("Keep either question, change it or set both aside.");
   expect(meaning).not.toContain("Deep Dive");
   expect(meaning).not.toContain("sticky");
   expect(meaning).not.toContain('role="dialog"');
@@ -25,7 +25,9 @@ test("birth-card pages close with related reads and one soft reading line", () =
 });
 
 test("compatibility continues from the birthday already stored in this tab", () => {
-  expect(compat).toContain("readCheckoutBirthdate()");
+  expect(compat).toContain("const shared = useBirthday()");
+  expect(compat).toContain("shared.setBirthdate(");
+  expect(readFileSync(join(root, "lib/use-birthday.ts"), "utf8")).toContain("readCheckoutBirthdate()");
   expect(compat).not.toMatch(/\?birthdate=/);
   expect(compat).not.toMatch(/\?bd=/);
 });

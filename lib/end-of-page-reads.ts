@@ -24,25 +24,25 @@ export function endOfPageReads(card: CardSeo, siblings: CardSeo[]): EndOfPageRea
     ...sameSuit.map((c) => ({
       href: `/birth-card/${c.slug}`,
       label: `${c.label} meaning`,
-      note: `same ${suitWord(card).toLowerCase()} suit, different habits`,
+      note: `same ${suitWord(card).toLowerCase()} suit, different rank`,
       external: false,
     })),
     {
       href: "/planetary-ruling-card",
       label: "Planetary ruling card",
-      note: "the second layer on this birth card, the one you skipped",
+      note: "why birthdays that share a card can have different ruling cards",
       external: false,
     },
     {
       href: compatHubHref(card),
       label: `${card.label} compatibility`,
-      note: "who this card keeps choosing",
+      note: "a question to explore together",
       external: true,
     },
     {
       href: "/what-is-cardology",
       label: "What is Cardology",
-      note: "the birthday-to-card map, minus the mysticism",
+      note: "how a birthday maps to a playing card",
       external: false,
     },
   ];

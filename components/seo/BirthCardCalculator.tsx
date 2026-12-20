@@ -20,16 +20,16 @@ import {
   calculateBirthCardRevealFromIsoDate,
   type BirthCardReveal,
 } from "@/lib/birth-card-calculator";
-import { storeCheckoutBirthdate } from "@/lib/checkout-birthdate";
+import { CardClue } from "@/components/bp/CardClue";
+import guide from "@/lib/reading-guide.json";
+import { readCheckoutBirthdate, storeCheckoutBirthdate } from "@/lib/checkout-birthdate";
 import { dailyAppUtmUrl } from "@/lib/daily-app";
 import { CycleShiftOptIn } from "@/components/seo/CycleShiftOptIn";
 import {
   CALCULATOR_PRIVACY_MICROCOPY,
 } from "@/lib/deep-dive";
-// The 7KB authored source of card-bible watchFor lines, not the 271KB bible (client bundle).
-import CARD_VOICE from "@/scripts/card-bible-voice.json";
 import { testimonialByline, testimonialForCard } from "@/lib/testimonials";
-import THREE_LENS from "@/lib/card-meanings.json";
+
 
 // Result-only UI: loaded on demand so it stays out of the first-paint bundle.
 const CurrentPeriod = dynamic(() => import("./CurrentPeriod").then((m) => m.CurrentPeriod));
@@ -105,11 +105,13 @@ export function BirthCardCalculator() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const q = params.get("birthdate") || params.get("bd") || params.get("dob");
-    if (!q) return;
+    if (!q) {
+      setDate(readCheckoutBirthdate());
+      return;
+    }
     const calculated = calculateBirthCardRevealFromIsoDate(q);
     window.history.replaceState({}, "", window.location.pathname);
-    if (!calculated) return;
-    storeCheckoutBirthdate(q);
+    if (!calculated || !storeCheckoutBirthdate(q)) return;
     setDate(q);
     setReveal(calculated);
     setTouched(true);
@@ -198,7 +200,7 @@ export function BirthCardCalculator() {
     };
   }, [reveal, birthCard, stickyDismissed]);
 
-  const showStickyBar = Boolean(reveal && birthCard && !stickyDismissed && stickyPastPitch);
+  const showStickyBar = Boolean(reveal && birthCard && !isJokerResult && !stickyDismissed && stickyPastPitch);
 
   useEffect(() => {
     if (typeof document === "undefined") return;
@@ -220,23 +222,6 @@ export function BirthCardCalculator() {
 
   return (
     <div className="calc">
-      {/* The same card, inline, where the rail is not shown (below 1024px). */}
-      <div className="calc-inline-card" data-has-card={birthCard ? "true" : "false"}>
-        <BirthShareHero
-          birthCard={birthCard}
-          action={
-            reveal && birthCard ? (
-              <CalculatorNextStep
-                containerRef={mobilePitchRef}
-                cardName={resolvedCardName}
-                isJoker={isJokerResult}
-                variant={ctaVariant}
-              />
-            ) : undefined
-          }
-        />
-      </div>
-
       <form
         onSubmit={onSubmit}
         className="calc-form"
@@ -252,12 +237,18 @@ export function BirthCardCalculator() {
             id="bd"
             type="date"
             value={date}
+            min="1900-01-01"
+            max={todayISO()}
             onFocus={() =>
               trackClientFunnelEventOnce("calculator_started", {
                 placement: "calculator-input",
               })
             }
-            onChange={(e) => setDate(e.target.value)}
+            onChange={(e) => {
+              setDate(e.target.value);
+              storeCheckoutBirthdate("");
+              delete window.__cardBlueprintsElroyBirthdate;
+            }}
             aria-describedby="calculator-privacy"
             className="calc-field scroll-mt-24"
             required
@@ -292,16 +283,36 @@ export function BirthCardCalculator() {
             ctaVariant={ctaVariant}
             onReset={() => {
               setReveal(null);
+              setDate("");
+              storeCheckoutBirthdate("");
+              delete window.__cardBlueprintsElroyBirthdate;
               setTouched(false);
               setStickyPastPitch(false);
               announceCard(null);
               setTimeout(() => dateRef.current?.focus(), 0);
             }}
           />
-          <CycleShiftOptIn birthdate={date} birthCardLabel={resolvedCardName} />
+      {/* The same card, inline, where the rail is not shown (below 1024px). */}
+      <div className="calc-inline-card" data-has-card={birthCard ? "true" : "false"}>
+        <BirthShareHero
+          birthCard={birthCard}
+          action={
+            reveal && birthCard && !isJokerResult ? (
+              <CalculatorNextStep
+                containerRef={mobilePitchRef}
+                cardName={resolvedCardName}
+                isJoker={isJokerResult}
+                variant={ctaVariant}
+              />
+            ) : undefined
+          }
+        />
+      </div>
+
+          {!isJokerResult && <CycleShiftOptIn birthdate={date} birthCardLabel={resolvedCardName} />}
         </>
       )}
-      {reveal && birthCard && !stickyDismissed ? (
+      {reveal && birthCard && !isJokerResult && !stickyDismissed ? (
         <div
           className="calc-sticky-bar"
           data-testid="calculator-sticky-bar"
@@ -315,7 +326,6 @@ export function BirthCardCalculator() {
             <a
               href={dailyAppUtmUrl("calculator_result", `sticky_${ctaVariant}`)}
               data-daily-app-link
-              data-skip-handoff
               data-placement="calculator-sticky"
               className="accent-button calc-sticky-btn"
               tabIndex={showStickyBar ? undefined : -1}
@@ -400,52 +410,50 @@ function BirthCardResultCard({
   const { result } = reveal;
   const isJoker = result.birthCard === "Joker";
   const bc = parseCard(result.birthCard);
-  const cardName = bc?.label ?? (isJoker ? "The Joker" : result.birthCard);
+  const cardName = guide[result.birthCard as keyof typeof guide]?.name ?? bc?.label ?? "The Joker";
   const slug = birthCardSlug(result.birthCard);
-  const watchFor = slug ? (CARD_VOICE.watchFor as Record<string, string>)[slug] : undefined;
   const t = testimonialForCard(bc?.label);
   let i = 0;
   const rise = () => ({ "data-rise": "", style: { "--rise-i": i++ } as React.CSSProperties });
 
   return (
     <div className="calc-result" data-in-view="true">
-      {/* On desktop the rail shows the card; the name and the paid step live here. */}
+      {isJoker ? (
+        <section><h2>The Joker · 0</h2><p>December 31 sits outside the 52-card deck. There is no annual spread for this birthday.</p></section>
+      ) : <CardClue key={reveal.birthdate} code={result.birthCard} label={`Your birth card · ${result.birthCard}`} />}
       <div className="calc-result-head">
-        <h2 className="calc-result-name" {...rise()}>{bc?.label ?? (isJoker ? "The Joker" : result.birthCard)}</h2>
-        {result.rulingCards.length > 0 && (
+        {!isJoker && result.rulingCards.length > 0 && (
           <p className="calc-ruling" {...rise()}>
             Ruling card{result.rulingCards.length > 1 ? "s" : ""}:{" "}
             {result.rulingCards.map((c, index) => (
               <span key={c}>
                 {index > 0 ? ", " : ""}
-                <span className={paperSuitClass(c)}>{parseCard(c)?.label ?? c}</span>
+                <span className={paperSuitClass(c)}>{guide[c as keyof typeof guide]?.name ?? parseCard(c)?.label ?? c}</span>
               </span>
             ))}
           </p>
         )}
       </div>
-      {!isJoker && <OneLineRead code={result.birthCard} rise={rise} />}
-      {!isJoker && watchFor && (
-        <p className="calc-watch" {...rise()}>{watchFor}</p>
-      )}
-      <div className="calc-desktop-next" {...rise()}>
-        <CalculatorNextStep cardName={cardName} isJoker={isJoker} variant={ctaVariant} />
-      </div>
+      {!isJoker && <CurrentPeriod birthdate={date || reveal.birthdate} />}
+      {!isJoker && <div className="calc-desktop-next" {...rise()}>
+        <CalculatorNextStep cardName={cardName} isJoker={false} variant={ctaVariant} />
+      </div>}
       <nav aria-label="What to do next" className="calc-now" {...rise()}>
         <p className="calc-now-title">Now what</p>
         <ol>
+          {isJoker && <li><Link href="/birth-card/joker" className="editorial-link">Explore the Joker</Link></li>}
           {slug && (
             <li>
               <Link href={`/birth-card/${slug}`} className="editorial-link">
-                Read your {bc?.label ?? "birth card"} meaning. It knows things
+                Read the full {cardName} profile
               </Link>
             </li>
           )}
-          <li>
+          {!isJoker && <li>
             <Link href="/birth-card-compatibility-calculator#da" className="editorial-link">
-              Compare with the person you keep checking
+              Compare two birthdays
             </Link>
-          </li>
+          </li>}
           {!isJoker && (
             <li>
               <Link
@@ -458,7 +466,7 @@ function BirthCardResultCard({
                   })
                 }
               >
-                See your whole year. Plan accordingly
+                See all seven periods
               </Link>
             </li>
           )}
@@ -467,14 +475,13 @@ function BirthCardResultCard({
           </li>
         </ol>
       </nav>
-      {!isJoker && <div {...rise()}><CurrentPeriod birthdate={date || reveal.birthdate} /></div>}
-      <figure className="calc-quote" {...rise()}>
+      {!isJoker && <figure className="calc-quote" {...rise()}>
         <blockquote>&ldquo;{t.quote}&rdquo;</blockquote>
         <figcaption>
           <span aria-label="5 out of 5 stars">★★★★★</span> {testimonialByline(t)}
           <span className="calc-quote-note">Real customer words, shared with permission. Individual reflections, not typical-results claims.</span>
         </figcaption>
-      </figure>
+      </figure>}
       <p className="calc-reset" {...rise()}>
         <button type="button" className="editorial-link" onClick={onReset}>
           Wrong birthday? Change it
@@ -484,20 +491,7 @@ function BirthCardResultCard({
   );
 }
 
-type Lens = { name: string; under: string; sweet_spot: string; over: string };
-const LENSES = THREE_LENS as Record<string, Lens>;
 
-/** Free one-line read of the card's pattern, shown with the card result. */
-function OneLineRead({ code, rise }: { code: string; rise: () => Record<string, unknown> }) {
-  const lens = LENSES[code];
-  if (!lens) return null;
-  return (
-    <div className="calc-read" {...rise()}>
-      <p className="calc-read-line">{lens.sweet_spot}</p>
-      <p className="calc-read-shadow"><strong>Shadow.</strong> {lens.under}</p>
-    </div>
-  );
-}
 
 function paperSuitClass(code: string): string {
   const card = parseCard(code);

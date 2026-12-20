@@ -9,7 +9,7 @@ type Props = {
 export function TableScroll({ label, children, className = "" }: Props) {
   return (
     <div
-      className={`table-scroll overflow-x-auto ${className}`.trim()}
+      className={`table-scroll relative overflow-x-auto ${className}`.trim()}
       tabIndex={0}
       role="region"
       aria-label={label}

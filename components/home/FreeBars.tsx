@@ -82,14 +82,11 @@ const BARS = [
 export function FreeBars() {
   return (
     <>
-      <p className="free-eyebrow" data-rise style={{ "--rise-i": 0 } as React.CSSProperties}>
-        The Reference Library · Free
-      </p>
       <h2 id="home-free-title" className="free-heading" data-rise style={{ "--rise-i": 1 } as React.CSSProperties}>
-        Everything in the deck, tucked neatly out of your way.
+        Explore the free library.
       </h2>
       <p className="free-lead" data-rise style={{ "--rise-i": 2 } as React.CSSProperties}>
-        52 card meanings · 366 calendar birthdays · 1,378 two-card pairings · free timing tools. Open whichever drawer you want, or jump anywhere from <strong>The Library</strong> menu at the top.
+        Look up a card, explore all 366 birthdays or compare two cards.
       </p>
       <div className="free-bars" data-rise style={{ "--rise-i": 3 } as React.CSSProperties}>
         {BARS.map((bar) => (

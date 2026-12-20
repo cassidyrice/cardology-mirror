@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 
+import { todayISO } from "@/lib/cards";
 import { sanitizeBirthdateISO } from "@/lib/birthdate";
 
 /**
@@ -13,6 +14,7 @@ export function BirthdayField({
   label,
   value,
   onValid,
+  onClear,
   hint,
   autoFocus,
 }: {
@@ -20,13 +22,14 @@ export function BirthdayField({
   label: string;
   value: string;
   onValid: (iso: string) => void;
+  onClear?: () => void;
   hint?: string;
   autoFocus?: boolean;
 }) {
   const [draft, setDraft] = useState(value);
 
   // Keep in step when the shared birthday changes elsewhere on the page.
-  useEffect(() => setDraft(value), [value]);
+  useEffect(() => setDraft(old => value || (old && (!sanitizeBirthdateISO(old) || old > todayISO()) ? old : "")), [value]);
 
   return (
     <div className="bp-field">
@@ -39,16 +42,21 @@ export function BirthdayField({
         className="bp-input"
         value={draft}
         min="1900-01-01"
-        max="2099-12-31"
+        max={todayISO()}
         autoComplete="bday"
         autoFocus={autoFocus}
         aria-describedby={hint ? `${id}-hint` : undefined}
         onChange={(e) => {
           setDraft(e.target.value);
           const iso = sanitizeBirthdateISO(e.target.value);
-          if (iso) onValid(iso);
+          if (iso && iso <= todayISO()) onValid(iso);
+          else onClear?.();
         }}
       />
+      {onClear && draft ? <button type="button" className="bp-clear-date" onClick={() => { setDraft(""); onClear(); }}>Clear birthday</button> : null}
+      {draft && (!sanitizeBirthdateISO(draft) || draft > todayISO()) ? (
+        <p role="alert" className="bp-hint bp-red">Choose a birthday from 1900 through today.</p>
+      ) : null}
       {hint ? (
         <p id={`${id}-hint`} className="bp-hint">
           {hint}

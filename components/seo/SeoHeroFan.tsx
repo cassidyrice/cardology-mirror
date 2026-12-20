@@ -1,10 +1,6 @@
-import { shareFacePathFromCode } from "@/lib/share-cards";
+import guide from "@/lib/reading-guide.json";
 
-/**
- * Real-card hero art for SEO landing pages: a small fan of photo-real card
- * faces (same assets as the share cards). Server-safe, fixed dimensions so
- * it never shifts layout, eager-loaded because it sits above the fold.
- */
+/** Use the same pip patterns as the calculator, app and library. */
 export function SeoHeroFan({
   codes = ["Q♥", "8♦", "A♠"],
   className = "",
@@ -18,19 +14,13 @@ export function SeoHeroFan({
       aria-hidden="true"
     >
       {codes.map((code, i) => {
-        const src = shareFacePathFromCode(code);
+        const src = guide[code as keyof typeof guide]?.face;
         if (!src) return null;
         const rotate = i === 0 ? "-rotate-12" : i === 2 ? "rotate-12" : "rotate-0";
         const z = i === 1 ? "z-10" : "z-0";
         const overlap = i === 0 ? "translate-x-4" : i === 2 ? "-translate-x-4" : "";
         return (
-          <img
-            key={code}
-            src={src}
-            alt=""
-            width={84}
-            height={126}
-            loading="eager"
+          <span key={code} style={{display:"block", width:84, height:118}} dangerouslySetInnerHTML={{__html:src}}
             className={`seo-fan-card relative ${z} ${rotate} ${overlap}`}
           />
         );

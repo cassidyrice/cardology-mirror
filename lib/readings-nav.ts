@@ -22,7 +22,7 @@ export const READING_REPLY_TIME = "Email replies usually arrive within 48 hours.
 /** Full line for the FAQ and contact pages; the home page shows only READING_REPLY_TIME. */
 export const READING_RESPONSE_TIME = `${READING_REPLY_TIME} Past reading orders are still answered.`;
 /** What the app gives free, and what costs money. Matches the app's own paywall. */
-export const DAILY_APP_FREE_LINE = `Your cards and your people list are free. Asking questions is ${DAILY_APP_PRICE}. Cancel anytime.`;
+export const DAILY_APP_FREE_LINE = `Free accounts include your cards, birthday comparisons and two text questions total. Membership is ${DAILY_APP_PRICE} for My Life Book, the full Year, compatibility readings, journaling and up to ${DAILY_APP_DAILY_QUESTIONS} text questions and 5 live voice sessions per day.`;
 
 export type ManualReading = {
   id: "card-blueprint-daily";
@@ -43,13 +43,13 @@ export const READINGS_NAV: readonly ManualReading[] = [
     price: DAILY_APP_PRICE,
     href: DAILY_APP_HREF,
     checkoutHref: DAILY_APP_URL,
-    who: `Up to ${DAILY_APP_DAILY_QUESTIONS} questions a day · Your cards and your people`,
-    description:
-      "A daily assistant built on your exact spread. It knows today's card, your week, your 52-day period and your year. Ask a real question and get a plain answer. Add the people who matter and it flags the days your cards collide.",
+    who: "Keep your cards handy and check what you notice over time.",
+    description: "See your current period, try a clue, compare birthdays or ask the Coach a question about your cards.",
     includes: [
-      `Up to ${DAILY_APP_DAILY_QUESTIONS} questions a day, answered from the cards you hold that day`,
-      "An important-people list with alerts when your cards meet theirs",
-      "Any date, any year of your life, any card",
+      `Up to ${DAILY_APP_DAILY_QUESTIONS} text questions a day with membership`,
+      "My Life Book chapters about work, money and relationships",
+      "A birthday year in seven periods",
+      "Journal entries linked to your cards",
     ],
     delivery: "Opens on your phone. Cancel anytime.",
   },

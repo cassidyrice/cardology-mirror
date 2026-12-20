@@ -1,3 +1,4 @@
+import { DAILY_APP_PRICE } from "@/lib/daily-app";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -39,7 +40,7 @@ export default function RefundPolicy() {
         <section className="border border-brand-line bg-brand-paper-deep p-5">
           <p className="font-serif text-lg text-brand-ink">
             Card Blueprints sells one product: Card Blueprint Daily, a
-            subscription app billed at $20 per month through Stripe. You can
+            subscription app billed at {DAILY_APP_PRICE} through Stripe. You can
             cancel at any time from the Account screen in the app (Manage or
             cancel subscription). Cancelling stops the next renewal, and you
             keep access until the end of the month you already paid for. We do

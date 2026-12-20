@@ -169,7 +169,7 @@ export function SiteFooter({ bare = false }: { bare?: boolean }) {
               color: bare ? "var(--ink-soft)" : "var(--on-dark-soft)",
             }}
           >
-            <span style={{ color: "var(--accent)", fontWeight: 600 }}>Book</span>{" "}
+            <span style={{ color: bare ? "var(--ink)" : "var(--on-dark)", fontWeight: 600 }}>Book</span>{" "}
             <span aria-hidden="true">·</span>{" "}
             <strong
               style={{
@@ -223,6 +223,7 @@ export function SiteFooter({ bare = false }: { bare?: boolean }) {
             <Link href="/privacy-policy#privacy-choices">Privacy choices</Link>
             <Link href="/terms-of-service">Terms</Link>
             <Link href="/refund-policy">Refunds</Link>
+            <Link href="/my-purchases">My purchases</Link>
           </div>
           <p className="footer-quiet-right">
             Playing-card math, traditional interpretations, and room for you to disagree.

@@ -59,7 +59,7 @@ test("birth-card meaning and Joker pages share the grounded Famous people block"
   expect(joker).toContain("FamousPeopleBlock");
   expect(joker).toContain('famousForCard("Joker")');
 
-  expect(block).toContain("calendar coordinate, not a forecast");
+  expect(block).toContain("Their different lives leave room for more than one reading.");
   expect(block).toContain("Wikidata CC0 (P569 day precision)");
   expect(block).toContain("Wikipedia CC BY-SA 4.0");
   expect(block).toContain('data-slot="sources"');

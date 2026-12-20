@@ -1214,3 +1214,37 @@ ul.offer-includes { list-style: disc; padding-left: 1.2em; display: grid; gap: 0
   background: var(--paper);
   border: 1px solid var(--line);
 }
+
+.blueprint-header-inner .bp-lockup {gap:8px}
+.blueprint-header-inner .bp-lockup-text {display:flex}
+.blueprint-header-inner .bp-lockup-name {font-size:1.14rem;font-weight:750;letter-spacing:-.035em;text-transform:none}
+.blueprint-header-inner .bp-lockup-tag {display:none}
+.blueprint-header-inner a.blueprint-try-app {color:#fff;background:#a20d27;border-color:#a20d27;border-radius:8px}
+.blueprint-header-inner a.blueprint-try-app:is(:focus-visible,:hover){background:#161618;color:white}
+@media (max-width:640px){
+ .blueprint-header-inner .bp-lockup-name {font-size:clamp(.91rem,4vw,1.08rem)}
+ .blueprint-header-inner .bp-lockup {gap:4px}
+ .blueprint-header-inner .bp-lockup > :first-child {width:18px;height:20px}
+ .blueprint-header-inner a.blueprint-try-app,.blueprint-mobile-menu summary {padding:0 10px;font-size:.94rem}
+ .blueprint-header-inner .blueprint-mobile-actions {gap:4px}
+}
+@media (max-width:359px){
+ .blueprint-header-inner .bp-lockup-name {width:72px;white-space:normal;display:block}
+ .blueprint-header-inner .blueprint-mobile-menu>summary {padding-inline:4px}
+ .blueprint-header-inner a.blueprint-try-app {padding-inline:8px}
+}
+
+.blueprint-content .card-page .card-title h1,.blueprint-content .calc-page-head h1 {font-weight:750;line-height:1.08;letter-spacing:-.045em;text-wrap:pretty}
+.blueprint-content .card-title .card-title-lead,.blueprint-content .calc-page-head .calc-page-lead,.blueprint-content .card-page .card-answer {margin:0;padding:0;border:0;background:none;font-size:1.08rem;line-height:1.45;max-width:56ch}
+.blueprint-content .calc-page-head,.blueprint-content .card-title {display:grid;gap:12px}
+.blueprint-content .calc-page-tool {margin-top:24px}
+.blueprint-content .calc-result {margin-top:16px}
+.blueprint-content .cb-clue .cb-eyebrow {color:#a20d27}
+.blueprint-content .cb-clue .cb-clue-head h2 {line-height:1.12;letter-spacing:-.035em}
+.blueprint-content .cb-clue :is(p,blockquote){max-width:none}
+@media(max-width:640px){
+ .blueprint-content .calc-page-head h1,.blueprint-content .card-page .card-title h1{font-size:clamp(1.94rem,8.5vw,3.4rem)}
+ .blueprint-content .calc-page-head,.blueprint-content .card-title {padding-bottom:0;margin-bottom:18px}
+ .blueprint-content .card-page .card-answer {margin-bottom:18px}
+ .blueprint-content .calc .calc-result-head {display:block}
+}

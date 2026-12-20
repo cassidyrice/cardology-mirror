@@ -2,13 +2,12 @@ import type { Metadata } from "next";
 
 import { SeoShell } from "@/components/seo/SeoShell";
 import { YourYearView } from "@/components/seo/YourYearView";
-import { allPeriodCardSeeds } from "@/lib/period-card-seeds";
 import { SITE_NAME } from "@/lib/site";
 
 const canonicalPath = "/your-year";
 const title = "Your Year in Cards: Free 52-Day Planetary Timing Spread";
 const description =
-  "The seven planetary seasons of your Cardology year. Where you are, what's next, today's card. Free, from your birthday. No spoilers, just cards.";
+  "Find your current 52-day period and explore all seven cards from one birthday to the next. Try a clue for each card in this free calendar.";
 
 export const dynamic = "force-static";
 
@@ -33,8 +32,6 @@ export const metadata: Metadata = {
 };
 
 export default function YourYearPage() {
-  const seeds = allPeriodCardSeeds();
-
   return (
     <SeoShell
       crumb={[
@@ -44,17 +41,16 @@ export default function YourYearPage() {
       ]}
     >
       <header className="flex flex-col gap-4 pb-2">
-        <p className="bp-label">Your year · seven 52-day periods</p>
+        <p className="bp-label">Your birthday year</p>
         <h1 className="bp-display">
           Which period are you in <span className="bp-red">right now?</span>
         </h1>
         <p className="bp-lead">
-          Six 52-day seasons, then Neptune through the eve of your next birthday.
-          You are somewhere in there. Let&rsquo;s find out where.
+          The first six periods last 52 days each. Neptune ends the day before your next birthday. Choose any card to try its clue.
         </p>
       </header>
 
-      <YourYearView seeds={seeds} />
+      <YourYearView />
     </SeoShell>
   );
 }

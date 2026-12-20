@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { CardBack } from "@/components/cards/CardBack";
 import { ShareBirthResultButton } from "@/components/share/ShareCardCanvas";
 import { parseCard } from "@/lib/cards";
-import { shareFacePathFromCode } from "@/lib/share-cards";
+import guide from "@/lib/reading-guide.json";
 
 /**
  * The calculator's card on its board. Face down until there is a birthday;
@@ -29,7 +29,7 @@ export function BirthShareHero({
     : birthCard
       ? parseCard(birthCard)?.label
       : null;
-  const face = birthCard ? shareFacePathFromCode(birthCard) : null;
+  const face = birthCard ? guide[birthCard as keyof typeof guide]?.face : null;
 
   return (
     <div className="calc-card" data-has-card={birthCard ? "true" : "false"}>
@@ -50,13 +50,7 @@ export function BirthShareHero({
             <div className="flip-inner h-full w-full">
               <div className="flip-face h-full w-full">
                 {face ? (
-                  <img
-                    src={face}
-                    alt={label ? `${label} playing card` : "Birth card"}
-                    width={624}
-                    height={936}
-                    className="hero-card-face"
-                  />
+                  <div className="hero-card-face" dangerouslySetInnerHTML={{ __html: face }} />
                 ) : (
                   <div className="hero-card-face calc-card-joker" role="img" aria-label="The Joker">
                     Joker

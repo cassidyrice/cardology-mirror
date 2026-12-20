@@ -13,7 +13,7 @@ export interface PeriodWindow {
 }
 
 export interface CycleInfo {
-  birthdayThisCycle: Date; // the birthday that opened the current 364-day cycle
+  birthdayThisCycle: Date; // the birthday that opened this birthday year
   windows: PeriodWindow[];
   // index of the period containing `today` (0..6); clamped to range.
   currentIndex: number;
@@ -35,42 +35,27 @@ function atMidnight(d: Date): Date {
   return new Date(d.getFullYear(), d.getMonth(), d.getDate());
 }
 
-// Most recent birthday on or before `ref`.
-function mostRecentBirthday(month: number, day: number, ref: Date): Date {
-  const y = ref.getFullYear();
-  let bday = new Date(y, month - 1, day);
-  if (atMidnight(bday) > atMidnight(ref)) {
-    bday = new Date(y - 1, month - 1, day);
-  }
-  return atMidnight(bday);
+function birthday(year: number, month: number, day: number): Date {
+  return new Date(year, month - 1, Math.min(day, new Date(year, month, 0).getDate()));
+}
+
+function ordinal(d: Date): number {
+  return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / MS_PER_DAY;
 }
 
 export function buildCycle(birthdate: string, today: Date = new Date()): CycleInfo {
   const { month, day } = parseBirthdate(birthdate);
-  const birthdayThisCycle = mostRecentBirthday(month, day, today);
-
-  const windows: PeriodWindow[] = PLANET_ORDER.map((planet, index) => {
+  const year = today.getFullYear() - Number(birthday(today.getFullYear(), month, day) > atMidnight(today));
+  const birthdayThisCycle = birthday(year, month, day);
+  const windows = PLANET_ORDER.map((planet, index) => {
     const start = new Date(birthdayThisCycle);
     start.setDate(start.getDate() + index * PERIOD_DAYS);
-    const end = new Date(start);
-    end.setDate(end.getDate() + PERIOD_DAYS);
-    return { planet, index, start, end, durationDays: PERIOD_DAYS };
+    const end = index === PLANET_ORDER.length - 1 ? birthday(year + 1, month, day) : new Date(start);
+    if (index !== PLANET_ORDER.length - 1) end.setDate(start.getDate() + PERIOD_DAYS);
+    return { planet, index, start, end, durationDays: ordinal(end) - ordinal(start) };
   });
-
-  const t = atMidnight(today).getTime();
-  let currentIndex = windows.findIndex(
-    (w) => t >= atMidnight(w.start).getTime() && t < atMidnight(w.end).getTime(),
-  );
-  if (currentIndex < 0) {
-    // Past the 7th period (the ~10 leftover days before next birthday) — pin to Neptune.
-    currentIndex = t < atMidnight(windows[0].start).getTime() ? 0 : windows.length - 1;
-  }
-
-  const daysIntoCurrent = Math.max(
-    0,
-    Math.round((t - atMidnight(windows[currentIndex].start).getTime()) / MS_PER_DAY),
-  );
-
+  const currentIndex = windows.findIndex(w => today >= w.start && today < w.end);
+  const daysIntoCurrent = ordinal(today) - ordinal(windows[currentIndex].start);
   return { birthdayThisCycle, windows, currentIndex, daysIntoCurrent };
 }
 

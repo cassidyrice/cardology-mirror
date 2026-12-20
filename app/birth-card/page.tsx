@@ -1,3 +1,4 @@
+import guide from "@/lib/reading-guide.json";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { OfferCta } from "@/components/seo/OfferCta";
@@ -115,20 +116,16 @@ export default function BirthCardIndex() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }} />
       <div className="card-page">
       <header className="card-title">
-        <SeoHeroFan codes={["A♥", "A♣", "A♠"]} className="card-title-fan" />
+        <SeoHeroFan codes={["4♦", "5♦", "6♦"]} className="card-title-fan" />
         <h1 className="rise">The 52 Cardology Birth Card Meanings</h1>
-        <p className="card-title-lead rise-2">Playing cards, not tarot. One card per birthday, for life.</p>
+        <p className="card-title-lead rise-2">Follow one rank across four suits, or see what changes from Ace to King.</p>
       </header>
       <div className="card-answer rise-3" data-ai-summary>
         <p className="type-eyebrow mb-2 !text-brand-bronze">The short answer</p>
         <p className="prose-reading text-brand-ink-soft">
           A Cardology birth card is the one playing card your birthday maps to in a
-          fixed 52-card system. Same birthday, same card for life. This is a standard
-          playing deck. Not tarot. Not a paper birthday card. Not cardiology either,
-          so your heart is fine. The meaning is a mirror of your default pattern, not a forecast.
-          Each interpretation combines a suit (Hearts, Clubs, Diamonds or Spades) with a rank from
-          Ace to King. Browse all 52 meanings below, or use the free calculator if
-          you do not know your card yet. December 31 is the Joker exception and gets its own{" "}
+          fixed 52-card system. A reading is not a forecast. Try the example, look for a moment
+          in your own life and decide whether the pattern fits. December 31 has its own{" "}
           <Link href="/birth-card/joker" className="editorial-link">
             Joker birth card guide
           </Link>
@@ -139,11 +136,11 @@ export default function BirthCardIndex() {
         <h2 className="card-h2">How do I find my birth card?</h2>
         <p className="prose-reading mt-3 text-brand-ink-soft">
           Month and day are enough. The free calculator returns the fixed playing
-          card. The year is for timing layers, not the birth card. Keep your birth year to yourself.
+          card. The calculator also asks for a year so it can show the current period.
         </p>
         <p className="prose-reading mt-3 text-brand-ink-soft">
           Open the meaning on this page once you have the card. To see how two
-          cards collide, read{" "}
+          cards relate, read{" "}
           <Link href="/cardology-compatibility" className="editorial-link">
             Cardology compatibility
           </Link>
@@ -239,11 +236,11 @@ export default function BirthCardIndex() {
       <DeckMatrix />
 
       <section className="card-section" aria-labelledby="read-card-meaning">
-        <h2 id="read-card-meaning" className="card-h2">How to read a card meaning without making it your whole personality</h2>
+        <h2 id="read-card-meaning" className="card-h2">How to read the pips</h2>
         <ol className="prose-reading mt-4 list-decimal space-y-2 pl-5">
-          <li>Start with the suit. Hearts for emotion. Clubs for mind and communication. Diamonds for values. Spades for work and transformation.</li>
-          <li>Read the rank next to the suit. An Ace starts something in that area. A King asks how you lead in it, or whether you just like the chair.</li>
-          <li>Hold the interpretation up to one thing that happened this week. Keep the question that explains your choices. Drop what does not fit. Do not argue with the part that does.</li>
+          <li>Read the suit first. Hearts cover feelings and relationships, Clubs thought and communication, Diamonds values and resources, and Spades work and action.</li>
+          <li>Count the pips. Four corners can suggest structure. A fifth pip makes a center to turn around. Is something moving forward, or just spinning?</li>
+          <li>Jack, Queen and King have 11, 12 and 13 pips. The full deck runs from Ace of Hearts at 1 to King of Spades at 52.</li>
         </ol>
       </section>
 
@@ -257,16 +254,9 @@ export default function BirthCardIndex() {
               {g.cards.map((c) => (
                 <li key={c.slug}>
                   <Link href={`/birth-card/${c.slug}`} className="card-tile">
-                    <img
-                      src={`/share-cards/faces/${c.slug}.png`}
-                      alt={`${c.label} playing card`}
-                      width={1000}
-                      height={1500}
-                      loading="lazy"
-                      decoding="async"
-                    />
+                    <span className="deck-face" aria-hidden="true" dangerouslySetInnerHTML={{__html:guide[c.code as keyof typeof guide].face}} />
                     <span className="card-tile-name">{c.label} meaning</span>
-                    {c.title && <span className="card-tile-title">{c.title}</span>}
+                    <span className="card-tile-title">{guide[c.code as keyof typeof guide].theme}</span>
                   </Link>
                 </li>
               ))}

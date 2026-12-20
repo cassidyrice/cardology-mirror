@@ -1,3 +1,5 @@
+import guide from "@/lib/reading-guide.json";
+import scenes from "@/lib/pair-scenes.json";
 import { parseCard, type Suit } from "@/lib/cards";
 import { cardSlugFromCode } from "@/lib/blueprint";
 import {
@@ -71,7 +73,7 @@ export function shareFacePathFromCode(code: string): string | null {
 }
 
 /**
- * Slot a photo-real face PNG into the card slot.
+ * Slot the same face as the calculator into the card slot.
  * Soft drop shadow + rounded clip — NO canvas pip/monogram face drawing.
  * Joker uses /share-cards/faces/joker.png (jester art) — never a silent King of Spades.
  */
@@ -95,7 +97,7 @@ export function drawCardFace(
   ctx.fillStyle = CARD_FACE_BG;
   ctx.fill();
 
-  // Clear shadow; clip to rounded rect and draw the face PNG
+  // Clear shadow; clip to rounded rect and draw the face
   ctx.shadowColor = "transparent";
   ctx.shadowBlur = 0;
   ctx.shadowOffsetX = 0;
@@ -239,8 +241,8 @@ export function drawPurposeCue(
 }
 
 /**
- * Fill the duel template's 7 Life Path seats with photo-real face chips
- * (circular clip of the face PNG). Never paint a silent K♠ into a Joker seat.
+ * Fill the duel template's 7 Life Path seats with the same pip patterns as the cards
+ * (fit each pattern inside its circle). Never paint a silent K♠ into a Joker seat.
  */
 export function drawLifePathSeats(
   ctx: CanvasRenderingContext2D,
@@ -271,9 +273,9 @@ export function drawLifePathSeats(
     ctx.beginPath();
     ctx.arc(x, y, rr, 0, Math.PI * 2);
     ctx.clip();
-    // Cover the circle with the face art (centered crop)
-    const side = rr * 2;
-    ctx.drawImage(face, x - rr, y - rr, side, side);
+    // Inscribe the 5:7 face so the outer pips stay visible.
+    const unit = 2 * rr / Math.hypot(5, 7);
+    ctx.drawImage(face, x - unit*2.5, y - unit*3.5, unit*5, unit*7);
     ctx.restore();
 
     ctx.beginPath();
@@ -292,6 +294,42 @@ export function createShareCanvas(w: number, h: number): HTMLCanvasElement {
   return canvas;
 }
 
+/** The export always uses the public dinner example. Private choices and
+ * responses never enter the canvas. The seven slots stay in their original arc.
+ */
+export function drawPairQuestion(ctx: CanvasRenderingContext2D, second: string) {
+  const {ask} = scenes.scenes[0];
+  const question = ask[second.slice(-1) as keyof typeof ask];
+  if (!question) return;
+  const middle = SHARE_LAYOUT.compatDuel.canvas.w / 2;
+  ctx.save();
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = "#961127";
+  ctx.font = "600 30px Arial, sans-serif";
+  ctx.fillText("DINNER PLANS CHANGED", middle, 1000);
+  ctx.fillStyle = "#201e1d";
+  ctx.font = "normal 54px Georgia, serif";
+  const lines: string[] = [];
+  let line = "";
+  for (const word of assertShareLabelSafe(question).split(" ")) {
+    const next = line ? line + " " + word : word;
+    if (ctx.measureText(next).width > 880) {
+      lines.push(line);
+      line = word;
+    } else line = next;
+  }
+  lines.push(line);
+  lines.forEach((text, i) => ctx.fillText(text, middle, 1142 + (i - (lines.length - 1)/2) * 65));
+  ctx.font = "normal 31px Georgia, serif";
+  ctx.fillStyle = "#554e46";
+  ctx.fillText("First card’s path · Moon through Saturn", middle, 1555);
+  ctx.font = "bold 36px Georgia, serif";
+  ctx.fillStyle = "#961127";
+  ctx.fillText("Take turns. What would each of you say?", middle, 1705);
+  ctx.restore();
+}
+
 export async function loadTemplateImage(src: string): Promise<HTMLImageElement> {
   const img = new Image();
   img.decoding = "async";
@@ -304,24 +342,20 @@ export async function loadTemplateImage(src: string): Promise<HTMLImageElement> 
   return img;
 }
 
-/** Load a photo-real face PNG for a share identity. */
-export async function loadFaceImage(
-  identity: ShareCardIdentity,
-): Promise<HTMLImageElement> {
-  return loadTemplateImage(shareFacePath(identity));
+// No network request is needed to reproduce the deck. The only inline art
+// accepted here is the compiled reading guide. The Joker keeps its own face.
+function pipImage(code: string): Promise<HTMLImageElement> | undefined {
+  if (!Object.hasOwn(guide, code)) return;
+  const svg = guide[code as keyof typeof guide].face.replace("<svg ", '<svg width="900" height="1260" ');
+  return loadTemplateImage("data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg));
 }
 
-/** Load a photo-real face PNG from an engine card code. */
-export async function loadFaceImageFromCode(
-  code: string,
-): Promise<HTMLImageElement | null> {
-  const path = shareFacePathFromCode(code);
-  if (!path) return null;
-  try {
-    return await loadTemplateImage(path);
-  } catch {
-    return null;
-  }
+export function loadFaceImage(identity: ShareCardIdentity): Promise<HTMLImageElement> {
+  return pipImage(identity.code) ?? loadTemplateImage(shareFacePath(identity));
+}
+
+export async function loadFaceImageFromCode(code: string): Promise<HTMLImageElement | null> {
+  return pipImage(code) ?? null;
 }
 
 export { SHARE_LAYOUT, suitColor };

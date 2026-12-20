@@ -39,9 +39,9 @@ export function calculatorPrimaryButtonLabel(cardName: string, isJoker: boolean)
 }
 
 const CALCULATOR_BENEFITS = [
-  "Today's card for you, with a morning prompt and a night prompt.",
-  "Your personal Blueprint, and Best Days for what you're planning.",
-  "A free question about your own cards when you sign up.",
+  "Return to your birth card, ruling cards and current period.",
+  "Compare two birthdays.",
+  "Try two text questions in total with a free account.",
 ] as const;
 
 /**
@@ -70,6 +70,7 @@ export function StanReadingCta({
 }) {
   if (calculatorCard) {
     const isJoker = Boolean(calculatorCard.isJoker);
+    if (isJoker) return <a href="/birth-card/joker" className="editorial-link">Read about the Joker</a>;
     const variant: CalculatorCtaVariant = calculatorCard.variant ?? "a";
     const headline = calculatorPanelHeadline(calculatorCard.cardName, isJoker, variant);
     const buttonText = calculatorPrimaryButtonLabel(calculatorCard.cardName, isJoker);
@@ -93,14 +94,13 @@ export function StanReadingCta({
           <a
             href={primaryHref}
             data-daily-app-link
-            data-skip-handoff
             data-placement="calculator-cta-primary"
             className="accent-button calc-pitch-btn text-center"
           >
             {buttonText}
           </a>
           <p className="calc-pitch-sub">
-            Free account. The daily AI companion is $7/month.
+            Opening the app sends your birthday to it. Membership is {DAILY_APP_PRICE} for My Life Book, the full Year, journaling, compatibility and daily Coach access.
           </p>
           <p className="calc-pitch-course-line">
             Rather learn it yourself?{" "}

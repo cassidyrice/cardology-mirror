@@ -142,9 +142,9 @@ export function ShareCompatDuelButton({
       disabled={status === "busy"}
       className={className}
       data-share-kind="compat-duel"
-      aria-label="Copy or share compatibility duel image"
+      aria-live="polite"
     >
-      {statusLabel(status)}
+      {status === "idle" ? "Share a card image" : statusLabel(status)}
     </button>
   );
 }

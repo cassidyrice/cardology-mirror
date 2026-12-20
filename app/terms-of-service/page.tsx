@@ -1,3 +1,4 @@
+import { DAILY_APP_PRICE } from "@/lib/daily-app";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -59,7 +60,7 @@ export default function TermsOfService() {
           <h2 className="font-serif text-2xl text-brand-ink">Paid products</h2>
           <ul className="mt-3 space-y-2">
             <li className="border-t border-brand-line pt-2">
-              <strong>Card Blueprint Daily ($20 per month)</strong> — a
+              <strong>Card Blueprint Daily ({DAILY_APP_PRICE})</strong> — a
               subscription that renews every month until you cancel. It lets you
               ask up to 40 questions a day inside the app. Answers are generated
               by an AI model from the Card Blueprints engine and card text for

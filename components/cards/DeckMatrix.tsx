@@ -1,4 +1,5 @@
 import Link from "next/link";
+import guide from "@/lib/reading-guide.json";
 import { cardsBySuit, type CardSeo } from "@/lib/seo-cards";
 import { SUIT_COLOR_PAPER } from "@/lib/cards";
 import { TableScroll } from "@/components/seo/TableScroll";
@@ -15,19 +16,8 @@ function byRank(a: CardSeo, b: CardSeo): number {
 }
 
 function MiniFace({ card }: { card: CardSeo }) {
-  return (
-    <span className="deck-face">
-      <img
-        src={`/share-cards/faces/${card.slug}.png`}
-        alt=""
-        width={1000}
-        height={1500}
-        loading="lazy"
-        decoding="async"
-        className="h-full w-full object-cover"
-      />
-    </span>
-  );
+  const record = guide[card.code as keyof typeof guide];
+  return <span aria-hidden="true" className="deck-face" dangerouslySetInnerHTML={{ __html: record.face }} />;
 }
 
 export function DeckMatrix() {

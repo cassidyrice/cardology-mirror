@@ -1,3 +1,4 @@
+import { CardClue } from "@/components/bp/CardClue";
 import { DAILY_APP_NAME, dailyAppUtmUrl } from "@/lib/daily-app";
 import {
   DAILY_APP_FREE_LINE,
@@ -8,43 +9,19 @@ import {
 } from "@/lib/readings-nav";
 
 const USES: Array<{ name: string; line: string }> = [
-  { name: "Plan your week", line: "Know what today\u2019s card and your period are pushing you toward." },
-  { name: "Before a big talk", line: "Ask how to handle a boss, a partner or a hard call." },
-  { name: "Your people", line: "Add their birthdays and see the days your cards collide." },
+  { name: "Today", line: "Try a question from your current period." },
+  { name: "Blueprint", line: "Try your birth card clue free. Members can explore work, money and relationships in My Life Book." },
+  { name: "Year", line: "Members can follow seven periods and keep notes with each card." },
+  { name: "People", line: "Compare birthdays and ask which examples fit." },
+  { name: "Math", line: "See how the same number changes across four suits." },
 ];
 
-/** Real app preview media slot: screenshot placeholder (/images/app-dashboard.png) with room for an optional short looping video. */
 function AppPreviewMedia() {
-  return (
-    <figure className="bp-app-media">
-      <figcaption className="bp-label">Inside {DAILY_APP_NAME}</figcaption>
-      <div className="bp-app-media-frame">
-        <img
-          src="/images/app-dashboard.png"
-          alt="Card Blueprint Daily app dashboard showing your birth card, active 52-day period, and daily AI companion"
-          className="bp-app-screenshot"
-          loading="lazy"
-        />
-        {/* Optional short looping video slot: replace/enable once a short loop MP4 is added at /videos/app-dashboard-loop.mp4
-        <video
-          className="bp-app-loop-video"
-          autoPlay
-          loop
-          muted
-          playsInline
-          poster="/images/app-dashboard.png"
-          aria-label="Short walkthrough of Card Blueprint Daily"
-        >
-          <source src="/videos/app-dashboard-loop.mp4" type="video/mp4" />
-        </video>
-        */}
-      </div>
-      <div className="bp-app-video-slot" data-optional-video-slot="true" hidden />
-    </figure>
-  );
+  return <div className="cb-offer-example">
+    <CardClue code="5♦" label="Example · May 14" />
+  </div>;
 }
 
-/** The home-page offer: Card Blueprint Daily, the only product. */
 export function ManualReadingOffers() {
   return (
     <>

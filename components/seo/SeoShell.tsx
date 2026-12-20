@@ -24,6 +24,7 @@ export function SeoShell({
   stage,
   pageGroup,
   hideTopAppBanner = false,
+  showRelatedOffer = true,
 }: {
   children: ReactNode;
   crumb?: { label: string; href: string }[];
@@ -33,6 +34,8 @@ export function SeoShell({
   pageGroup?: string;
   /** Keep core interactive tools (e.g. calculator) above the fold by omitting the top promo banner. */
   hideTopAppBanner?: boolean;
+  /** Suppress the related promotion and sticky lookup on reference pages and unsupported birthdays. */
+  showRelatedOffer?: boolean;
 }) {
   const breadcrumbJsonLd = buildBreadcrumbJsonLd(
     crumb?.map(({ label, href }) => ({ name: label, href })) ?? [],
@@ -43,7 +46,6 @@ export function SeoShell({
   return (
     <div className="paper-shell landing-oracle relative min-h-dvh bg-brand-paper text-brand-ink">
       <SiteHeader />
-      {!hideTopAppBanner && <AppHeroBanner utmCampaign={videoCampaign} />}
 
       <main
         id="main-content"
@@ -84,10 +86,11 @@ export function SeoShell({
       </main>
 
       <div className={`relative mx-auto w-full px-5 pb-20 sm:px-8 md:pb-16 lg:px-12 ${stage ? "max-w-[var(--container)]" : "max-w-5xl"}`}>
-        <AnalogAlgorithmVideo utmCampaign={videoCampaign} />
+        {!hideTopAppBanner && <AppHeroBanner utmCampaign={videoCampaign} />}
+        {showRelatedOffer && <AnalogAlgorithmVideo utmCampaign={videoCampaign} />}
         <SiteFooter bare />
       </div>
-      {!hideTopAppBanner && <MobileStickyCta utmCampaign={videoCampaign} />}
+      {!hideTopAppBanner && showRelatedOffer && <MobileStickyCta utmCampaign={videoCampaign} />}
     </div>
   );
 }

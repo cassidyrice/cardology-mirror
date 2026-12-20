@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { CardSpecimen } from "@/components/bp/CardSpecimen";
 import { BlueprintHero } from "@/components/bp/BlueprintHero";
 import { Gem, type GemSuit } from "@/components/bp/Gem";
 import { PlanetGlyph } from "@/components/bp/PlanetGlyph";
@@ -9,6 +10,7 @@ import { TestimonialsSection } from "@/components/home/TestimonialsSection";
 import { ManualReadingOffers } from "@/components/offers/ManualReadingOffers";
 import { SiteFooter } from "@/components/seo/SiteFooter";
 import { SiteHeader } from "@/components/seo/SiteHeader";
+import { DAILY_APP_FREE_LINE } from "@/lib/readings-nav";
 import { DAILY_APP_PRICE, dailyAppUtmUrl } from "@/lib/daily-app";
 import { PLANET_ORDER, type PlanetName } from "@/lib/types";
 
@@ -16,7 +18,7 @@ import "./landing.css";
 
 const HOME_TITLE = "Card Blueprints: Free Birth Card Lookup & the Card Blueprint Daily App";
 const HOME_DESCRIPTION =
-  "Find your playing-card birth card free in seconds. Then ask your cards anything with Card Blueprint Daily ($7/month): up to 40 questions a day from your exact spread.";
+  "Find your birth card, read its pip pattern and try a clue from everyday life. See your ruling cards and current period free, with no sign-up.";
 
 export const metadata: Metadata = {
   title: { absolute: HOME_TITLE },
@@ -47,10 +49,10 @@ export const metadata: Metadata = {
 export const revalidate = 86_400;
 
 const SUITS: Array<{ suit: GemSuit; name: string; range: string; theme: string }> = [
-  { suit: "heart", name: "Hearts", range: "01–13", theme: "Love, family, feeling" },
-  { suit: "club", name: "Clubs", range: "14–26", theme: "Mind, ideas, words" },
-  { suit: "diamond", name: "Diamonds", range: "27–39", theme: "Values, money, worth" },
-  { suit: "spade", name: "Spades", range: "40–52", theme: "Work, health, wisdom" },
+  { suit: "heart", name: "Hearts", range: "01–13", theme: "Feelings and relationships" },
+  { suit: "club", name: "Clubs", range: "14–26", theme: "Thought and communication" },
+  { suit: "diamond", name: "Diamonds", range: "27–39", theme: "Values and resources" },
+  { suit: "spade", name: "Spades", range: "40–52", theme: "Work and action" },
 ];
 
 const PERIOD_THEME: Record<PlanetName, string> = {
@@ -71,11 +73,8 @@ export default function Home() {
         <BlueprintHero />
 
         <section id="readings" className="bp-section bp-readings" aria-labelledby="home-reading-title">
-          <div className="bp-rule-head">
-            <span className="bp-label">Card Blueprint Daily · $7/month</span>
-          </div>
           <h2 id="home-reading-title" className="bp-h2">
-            Ask your cards anything. Every day.
+            Bring a question to your cards.
           </h2>
           <ManualReadingOffers />
         </section>
@@ -83,28 +82,32 @@ export default function Home() {
         <TestimonialsSection />
 
         <section id="how-it-works" className="bp-section" aria-labelledby="home-find-birth-card">
-          <div className="bp-rule-head">
-            <span className="bp-label">How it works</span>
-          </div>
-          <div className="bp-split bp-split--solo">
+          <div className="bp-split cb-pattern-pair">
             <div className="bp-split-copy">
               <h2 id="home-find-birth-card" className="bp-h2">
                 How do I find my birth card?
               </h2>
               <p>
-                Your birthday maps to one playing card in a 52-card deck. It is a fixed mirror, not a prediction:
-                the same date always gives the same card. Month and day set the card; your birth year adds the
-                timing, seven 52-day planetary periods that start on each birthday.
+                Your birthday maps to one playing card in a 52-card deck. Your month and day select the card, except for December 31, the Joker. The year you were born tells us which spread to use now.
+                Each birthday starts seven periods. The first six last 52 days each. The seventh runs
+                through the day before your next birthday. A reading is not a prediction. Decide for yourself which clues fit.
               </p>
               <p className="bp-formula">
                 <span className="bp-label">Solar value</span>
                 <span className="bp-mono">55 − (2 × month + day)</span>
               </p>
               <p className="bp-quiet bp-mono">
-                Dec 13 → 55 − (24 + 13) = 18 → 18th card → <span className="bp-red">5 of Clubs</span>
+                May 15 → 55 − (10 + 15) = 30 → <span className="bp-red">Four of Diamonds</span>
               </p>
               <Link href="/methodology">Check the math</Link>
             </div>
+            <figure className="cb-rank-change">
+              <div>
+                <CardSpecimen code="4♦" size="md" />
+                <CardSpecimen code="5♦" size="md" />
+              </div>
+              <figcaption>Four corners suggest a steady frame. Add one diamond and the pattern has a center to turn around. Where could a familiar routine use a change?</figcaption>
+            </figure>
           </div>
 
           <details className="bp-fold">
@@ -121,7 +124,7 @@ export default function Home() {
                 </li>
               ))}
               <li>
-                <span className="bp-label">00</span>
+                <span className="bp-label">0</span>
                 <span className="bp-deck-joker" aria-hidden="true">★</span>
                 <span className="bp-deck-name">Joker</span>
                 <span className="bp-quiet">December 31 only</span>
@@ -134,7 +137,7 @@ export default function Home() {
                 <PlanetGlyph planet={planet} size={26} />
                 <span className="bp-deck-name">{planet}</span>
                 <span className="bp-quiet">{PERIOD_THEME[planet]}</span>
-                <span className="bp-label">Day {String(i * 52).padStart(3, "0")}</span>
+                <span className="bp-label">Day {i * 52 + 1}</span>
               </li>
             ))}
             </ol>
@@ -149,7 +152,7 @@ export default function Home() {
             <h2 id="home-videos-title" className="bp-h2">
               See the app and the 52-card engine.
             </h2>
-            <a href={dailyAppUtmUrl("home", "analog_section")} className="bp-label underline underline-offset-4">
+            <a href={dailyAppUtmUrl("home", "analog_section")} data-daily-app-link data-placement="home-section" className="bp-label underline underline-offset-4">
               Open Card Blueprint Daily ({DAILY_APP_PRICE}) ↗
             </a>
           </div>
@@ -228,7 +231,7 @@ export default function Home() {
               ))}
             </div>
             <h2 id="home-start-title" className="bp-h2">
-              Ten seconds. One card. Free.
+              Find a card for another birthday.
             </h2>
             <div className="bp-actions">
               <a href="#home-birthdate" className="bp-button">
@@ -243,7 +246,7 @@ export default function Home() {
                 Start free in the app
               </a>
             </div>
-            <p className="bp-quiet bp-cta-fine">Your cards and your people list are free. Asking questions is {DAILY_APP_PRICE}.</p>
+            <p className="bp-quiet bp-cta-fine">{DAILY_APP_FREE_LINE}</p>
           </div>
         </section>
       </main>

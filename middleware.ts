@@ -2,6 +2,7 @@ import { canonicalCompatPairPath, compatPathFromForm } from "@/lib/compat-routin
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
+import { legacyBirthdayPath } from "@/lib/worker-seo-routes";
 import { legacyCardDestination } from "@/lib/legacy-card-redirects";
 import { applySecurityHeaders } from "@/lib/security-headers";
 
@@ -67,7 +68,7 @@ export const RETIRED_PUBLIC_REDIRECTS: Record<string, string> = {
 
 const SENSITIVE_QUERY_KEYS = new Set([
   "bd",
-  "dob",
+  "dob", "b1", "b2", "dob1", "dob2", "bd1", "bd2", "firstbirthdate", "secondbirthdate",
   "birthdate",
   "birth_date",
   "email",
@@ -155,14 +156,16 @@ export function middleware(request: NextRequest) {
     shouldRedirect = true;
   }
 
-  const cardDestination = legacyCardDestination(pathname);
+  const cardDestination = legacyCardDestination(pathname) ?? legacyBirthdayPath(pathname);
   if (cardDestination) {
     redirectUrl.pathname = cardDestination;
     shouldRedirect = true;
   }
 
   for (const key of [...redirectUrl.searchParams.keys()]) {
-    if (SENSITIVE_QUERY_KEYS.has(key.toLowerCase())) {
+    const dateInCard = /^(?:c1|c2|invite)$/i.test(key)
+      && redirectUrl.searchParams.getAll(key).some(value => /^\d{4}-\d{1,2}-\d{1,2}$/.test(value));
+    if (dateInCard || SENSITIVE_QUERY_KEYS.has(key.toLowerCase())) {
       redirectUrl.searchParams.delete(key);
       shouldRedirect = true;
     }
@@ -182,8 +185,11 @@ export function middleware(request: NextRequest) {
   // headers collected before the middleware runs (verified against the
   // compiled next-on-pages worker 2026-07-12) — headers set on the
   // middleware response itself are merged after that reset and do land.
+  // The Pages adapter uses slashless static artifact names. During Next
+  // development the router already matches the directory. Rewriting to the
+  // slashless route re-enters the canonical redirect and loops indefinitely.
   const response =
-    rawPath === "/born-on/" || rawPath === "/compatibility/"
+    process.env.NODE_ENV !== "development" && (rawPath === "/born-on/" || rawPath === "/compatibility/")
       ? NextResponse.rewrite(new URL(rawPath.slice(0, -1), request.url))
       : NextResponse.next();
   applySecurityHeaders(response.headers);

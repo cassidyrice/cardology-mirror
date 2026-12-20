@@ -1,60 +1,55 @@
 import type { Metadata } from "next";
+import { SITE_NAME, SITE_URL } from "./site";
+import routing from "./compat-routing.json";
+import guide from "./reading-guide.json";
 
-import {
-  renderCardHub,
-  renderCompatIndex,
-  renderPairPage,
-  SLUG_TO_CARD,
-  ORDER,
-  cardSlug,
-  canonicalPair,
-  pairSlug,
-  type WorkerPage,
-} from "@/lib/worker-port/cardology-unlock.mjs";
-import { bornOnMetadata } from "@/lib/born-on";
-import { cardBySlug } from "@/lib/seo-cards";
+export type PairCard = { code: string; name: string; suit: string; slug: string };
+export type CompatPage = { title: string; description: string; canonical: string; cards: PairCard[] };
 
-// /compatibility pages, rendered at build time by the verbatim port of the
-// cardology-unlock Worker's compatibility.js (same body, title, description,
-// canonical and JSON-LD the Worker served).
-export type CompatPage = { title: string; description: string; canonical: string; jsonld: unknown; body: string };
+export const pairCards = Object.entries(guide).map(([code, {name, suit, number}]) =>
+  ({ code, name, suit, slug: routing.order[number - 1] })
+).sort((a,b) => routing.order.indexOf(a.slug) - routing.order.indexOf(b.slug));
+const bySlug = new Map(pairCards.map(card => [card.slug,card]));
+export const cardForSlug = (slug: string) => bySlug.get(slug);
 
-function toPage(p: WorkerPage): CompatPage {
-  return { title: p.title, description: p.desc, canonical: p.canonical, jsonld: p.jsonld, body: p.body };
-}
-
-/** Every /compatibility/<slug> URL the Worker served 200 for (hubs + canonical pairs). */
 export function compatSlugs(): string[] {
-  const hubs = ORDER.map(cardSlug);
-  const pairs: string[] = [];
-  for (let i = 0; i < ORDER.length; i++) {
-    for (let j = i; j < ORDER.length; j++) pairs.push(pairSlug(ORDER[i], ORDER[j]));
-  }
-  return [...hubs, ...pairs];
+  const hubs = routing.order;
+  return [...hubs,...hubs.flatMap((a,i) => hubs.slice(i).map(b => a + "-and-" + b))];
 }
 
+const directory = SITE_URL + "/compatibility/";
 export function compatIndexPage(): CompatPage {
-  return toPage(renderCompatIndex());
+  return {
+    title: "Birth card compatibility by card",
+    description: "Choose two birth cards. Explore a real situation together and see where the nine positions in your Life Paths overlap.",
+    canonical: directory,
+    cards: []
+  };
 }
 
 export function compatPage(slug: string): CompatPage | null {
-  if (slug.includes("-and-")) {
-    const [sa, sb] = slug.split("-and-");
-    const a = SLUG_TO_CARD[sa], b = SLUG_TO_CARD[sb];
-    if (!a || !b) return null;
-    const [ca, cb] = canonicalPair(a, b);
-    if (pairSlug(ca, cb) !== slug) return null;
-    return toPage(renderPairPage(ca, cb));
-  }
-  const card = SLUG_TO_CARD[slug];
-  return card ? toPage(renderCardHub(card)) : null;
+  const parts = slug.split("-and-");
+  const a = bySlug.get(parts[0]);
+  if (!a || parts.length > 2) return null;
+  if (parts.length === 1) return {
+    title: a.name + " compatibility",
+    description: `Compare the ${a.name} with any of the 52 birth cards, including another ${a.name}. Try a conversation about a moment you both remember.`,
+    canonical: directory + slug, cards: [a]
+  };
+  const b = bySlug.get(parts[1]);
+  if (!b || routing.order.indexOf(a.slug) > routing.order.indexOf(b.slug)) return null;
+  return {
+    title: a === b ? `Sharing the ${a.name} birth card` : `${a.name} and ${b.name} compatibility`,
+    description: `Compare the ${a.name} and ${b.name} through eight everyday situations. Take turns asking a question and explore nine Life Path positions.`,
+    canonical: directory + slug, cards: [a,b]
+  };
 }
 
-export const compatMetadata = (page: CompatPage): Metadata => bornOnMetadata(page);
-
-/** The card (hub) or pair of cards (pair page) a /compatibility slug names, for the pinned stage. */
-export function compatCards(slug: string): { slug: string; label: string }[] {
-  const slugs = slug.includes("-and-") ? slug.split("-and-") : [slug];
-  const cards = slugs.map((part) => cardBySlug(part)).filter((c): c is NonNullable<typeof c> => Boolean(c));
-  return cards.length === slugs.length ? cards.map((c) => ({ slug: c.slug, label: c.label })) : [];
+export function compatMetadata({title,description,canonical}: CompatPage): Metadata {
+  const images = [SITE_URL + "/og/cardology-compatibility.png"];
+  return {
+    title, description, alternates: {canonical},
+    openGraph: {siteName:SITE_NAME, title, description, url:canonical, images},
+    twitter: {card:"summary_large_image", title, description, images}
+  };
 }
