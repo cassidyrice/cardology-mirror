@@ -2,6 +2,7 @@ import { CardSpecimen } from "@/components/bp/CardSpecimen";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { AboveFoldAppCta } from "@/components/seo/AboveFoldAppCta";
 import { AnalogAlgorithmVideo } from "@/components/seo/AnalogAlgorithmVideo";
 import { AppHeroBanner } from "@/components/seo/AppHeroBanner";
 import { MobileStickyCta } from "@/components/seo/MobileStickyCta";
@@ -73,6 +74,10 @@ export function SeoShell({
               </span>
             ))}
           </nav>
+        )}
+
+        {!hideTopAppBanner && (
+          <AboveFoldAppCta utmCampaign={videoCampaign} />
         )}
 
         {stage ? (
